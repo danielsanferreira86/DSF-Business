@@ -1,0 +1,30 @@
+{
+  "sqlserver": [
+    "accepted",
+    "ck_historico_script_checksum",
+    "ck_historico_script_checksum",
+    "accepted",
+    "ck_historico_script_codigo",
+    "ck_historico_script_codigo",
+    "ck_historico_script_provedor",
+    "ck_historico_script_provedor",
+    "ck_historico_script_utc",
+    "ux_implantacao_singleton",
+    "ux_pessoa_papel_ativo",
+    "ux_historico_script_mi_sucesso"
+  ],
+  "postgresql": [
+    "accepted",
+    "ck_historico_script_checksum",
+    "ck_historico_script_checksum",
+    "accepted",
+    "ck_historico_script_codigo",
+    "ck_historico_script_codigo",
+    "ck_historico_script_provedor",
+    "ck_historico_script_provedor",
+    "accepted",
+    "ux_implantacao_singleton",
+    "ux_pessoa_papel_ativo",
+    "ux_historico_script_mi_sucesso"
+  ]
+}

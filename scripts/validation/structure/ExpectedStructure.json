@@ -1,0 +1,5009 @@
+{
+  "revision": "MI00010",
+  "tables": {
+    "core.implantacao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, UQ quando presente"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "situacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "implantado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.configuracao_implantacao": {
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, PK/FK → `core.implantacao`"
+      },
+      "perfil_implantacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "estrategia_identificacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.capacidade": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.implantacao_capacidade": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.implantacao`"
+      },
+      "capacidade_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.capacidade`"
+      },
+      "habilitada": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "habilitada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "habilitada_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.modulo": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "obrigatorio": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permite_web": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permite_mobile": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.modulo_dependencia": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "modulo_requerido_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "core.implantacao_modulo": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.implantacao`"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "autorizado": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "autorizado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "autorizado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.historico_script": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, UQ quando presente"
+      },
+      "codigo_script": {
+        "type": "VARCHAR(7)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "categoria": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "provedor": {
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(250)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "checksum": {
+        "type": "VARCHAR(64)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "versao_aplicacao": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "iniciado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "finalizado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "duracao_ms": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "resultado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "identidade_tecnica": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "historico_atualizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `core.historico_atualizacao`"
+      },
+      "correlacao_uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "mensagem_erro": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      }
+    },
+    "core.historico_atualizacao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, UQ quando presente"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.implantacao`"
+      },
+      "versao_anterior": {
+        "type": "VARCHAR(50)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "versao_nova": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "revisao_banco_anterior": {
+        "type": "VARCHAR(7)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "revisao_banco_nova": {
+        "type": "VARCHAR(7)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "build": {
+        "type": "VARCHAR(50)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "commit_hash": {
+        "type": "VARCHAR(64)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "iniciada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "finalizada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "identidade_tecnica": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "resultado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "correlacao_uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "mensagem_erro": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      }
+    },
+    "core.historico_carga_dados": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, UQ quando presente"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.implantacao`"
+      },
+      "codigo_carga": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "tipo_carga": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "origem": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "entidade": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criterios": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "iniciada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "finalizada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "identidade_tecnica": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "quantidade_processada": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "quantidade_inserida": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "quantidade_atualizada": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "quantidade_ignorada": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "quantidade_falha": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "resultado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "historico_script_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `core.historico_script`"
+      },
+      "correlacao_uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "mensagem_erro": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      }
+    },
+    "core.parametro_categoria": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.parametro_definicao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "categoria_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.parametro_categoria`"
+      },
+      "codigo": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "tipo_dado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "valor_padrao": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "valor_minimo": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "valor_maximo": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "obrigatorio": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "sensivel": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "editavel": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exige_reinicio": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exige_justificativa": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permissao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.permissao`"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.parametro_escopo": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "parametro_definicao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.parametro_definicao`"
+      },
+      "tipo_escopo": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.parametro_valor": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "parametro_definicao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.parametro_definicao`"
+      },
+      "tipo_escopo": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.implantacao`"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.empresa`"
+      },
+      "estabelecimento_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.estabelecimento`"
+      },
+      "valor": {
+        "type": "TEXT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.parametro_opcao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "parametro_definicao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.parametro_definicao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ordem": {
+        "type": "INTEGER",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "core.preferencia_usuario": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "parametro_definicao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.parametro_definicao`"
+      },
+      "valor": {
+        "type": "TEXT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pais": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "iso2": {
+        "type": "VARCHAR(2)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "iso3": {
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "iso_numerico": {
+        "type": "VARCHAR(3)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "bacen": {
+        "type": "VARCHAR(4)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "telefonico": {
+        "type": "VARCHAR(10)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "origem_dados": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "fonte_referencia": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "validado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "situacao_validacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.estado": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "pais_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pais`"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "sigla": {
+        "type": "VARCHAR(10)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "codigo_oficial": {
+        "type": "VARCHAR(30)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "origem_dados": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "fonte_referencia": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "validado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "situacao_validacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.cidade": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "pais_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pais`"
+      },
+      "estado_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.estado`"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "codigo_oficial": {
+        "type": "VARCHAR(30)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "origem_dados": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "fonte_referencia": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "validado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "situacao_validacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pessoa": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "tipo_pessoa": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome_exibicao": {
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "observacoes": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pessoa_fisica": {
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, PK/FK → `cadastro.pessoa`"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "nome_completo": {
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "cpf": {
+        "type": "VARCHAR(11)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nome_social": {
+        "type": "VARCHAR(200)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "data_nascimento": {
+        "type": "DATE",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nacionalidade_pais_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.pais`"
+      },
+      "identidade_genero_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.identidade_genero`"
+      },
+      "identidade_genero_autodeclarada": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      }
+    },
+    "cadastro.pessoa_juridica": {
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, PK/FK → `cadastro.pessoa`"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "razao_social": {
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome_fantasia": {
+        "type": "VARCHAR(200)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "cnpj": {
+        "type": "VARCHAR(14)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "data_abertura": {
+        "type": "DATE",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "natureza_juridica_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.natureza_juridica`"
+      }
+    },
+    "cadastro.pessoa_endereco": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "tipo_endereco_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.tipo_endereco`"
+      },
+      "pais_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pais`"
+      },
+      "cidade_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.cidade`"
+      },
+      "codigo_postal": {
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "logradouro": {
+        "type": "VARCHAR(200)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "numero": {
+        "type": "VARCHAR(20)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "complemento": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "bairro": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "referencia": {
+        "type": "VARCHAR(250)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "latitude": {
+        "type": "DECIMAL(10,7)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "longitude": {
+        "type": "DECIMAL(10,7)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "principal": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pessoa_contato": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "tipo_contato_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.tipo_contato`"
+      },
+      "descricao": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "valor": {
+        "type": "VARCHAR(250)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "principal": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "verificado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pessoa_documento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "tipo_documento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.tipo_documento`"
+      },
+      "numero": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "orgao_emissor": {
+        "type": "VARCHAR(100)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "pais_emissor_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.pais`"
+      },
+      "estado_emissor_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.estado`"
+      },
+      "cidade_emissora_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.cidade`"
+      },
+      "data_emissao": {
+        "type": "DATE",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "data_validade": {
+        "type": "DATE",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pessoa_relacionamento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "pessoa_origem_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "pessoa_destino_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "tipo_relacionamento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.tipo_relacionamento`"
+      },
+      "data_inicio": {
+        "type": "DATE",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "data_fim": {
+        "type": "DATE",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "observacoes": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pessoa_papel": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "papel_pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.papel_pessoa`"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.empresa`"
+      },
+      "data_inicio": {
+        "type": "DATE",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "data_fim": {
+        "type": "DATE",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.pessoa_atividade_economica": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "atividade_economica_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.atividade_economica`"
+      },
+      "principal": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.tipo_endereco": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.tipo_contato": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "tipo_validacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permite_verificacao": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "cadastro.tipo_documento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "permite_pessoa_fisica": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permite_pessoa_juridica": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exige_pais_emissor": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exige_estado_emissor": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exige_orgao_emissor": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exige_data_emissao": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exige_data_validade": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "estrategia_validacao": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "estrategia_unicidade": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "cadastro.tipo_relacionamento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "tipo_pessoa_origem": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "tipo_pessoa_destino": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "simetrico": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      }
+    },
+    "cadastro.papel_pessoa": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "permite_pessoa_fisica": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permite_pessoa_juridica": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "cadastro.unidade_medida": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "simbolo": {
+        "type": "VARCHAR(10)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "grandeza": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permite_fracionamento": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "casas_decimais_maximas": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.moeda": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "codigo_iso": {
+        "type": "VARCHAR(3)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "codigo_iso_numerico": {
+        "type": "VARCHAR(3)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "simbolo": {
+        "type": "VARCHAR(10)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "casas_decimais": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.atividade_economica": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "pais_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pais`"
+      },
+      "atividade_superior_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.atividade_economica`"
+      },
+      "sistema_classificacao": {
+        "type": "VARCHAR(30)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "codigo": {
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nivel": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.natureza_juridica": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "pais_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pais`"
+      },
+      "codigo": {
+        "type": "VARCHAR(20)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(250)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.feriado": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "pais_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pais`"
+      },
+      "estado_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.estado`"
+      },
+      "cidade_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.cidade`"
+      },
+      "data_feriado": {
+        "type": "DATE",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "abrangencia": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "tipo_feriado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "cadastro.identidade_genero": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ordem_exibicao": {
+        "type": "INTEGER",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.organizacao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.implantacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.empresa": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome_exibicao": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.estabelecimento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.empresa`"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `cadastro.pessoa`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome_exibicao": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "tipo_estabelecimento": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "fuso_horario": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.empresa_modulo": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.empresa`"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "habilitado": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 0"
+      },
+      "habilitado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "habilitado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.grupo_compartilhamento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.grupo_compartilhamento_membro": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "grupo_compartilhamento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.grupo_compartilhamento`"
+      },
+      "estabelecimento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.estabelecimento`"
+      },
+      "inicio_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "fim_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.dominio_compartilhamento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "organizacional.politica_compartilhamento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.organizacao`"
+      },
+      "dominio_compartilhamento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.dominio_compartilhamento`"
+      },
+      "estrategia": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.empresa`"
+      },
+      "estabelecimento_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.estabelecimento`"
+      },
+      "grupo_compartilhamento_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.grupo_compartilhamento`"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.usuario": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "pessoa_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `cadastro.pessoa`"
+      },
+      "categoria_usuario": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "login": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome_exibicao": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "email_autenticacao": {
+        "type": "VARCHAR(250)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "senha_hash": {
+        "type": "VARCHAR(500)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "situacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "exigir_troca_senha": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "senha_alterada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ultimo_acesso_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.perfil": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "codigo": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(100)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.permissao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "codigo": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "permite_web": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "permite_mobile": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "sensivel": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "delegavel": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "privilegio_nativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "seguranca.usuario_perfil": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "perfil_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.perfil`"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.empresa`"
+      },
+      "estabelecimento_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.estabelecimento`"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.perfil_permissao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "perfil_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.perfil`"
+      },
+      "permissao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.permissao`"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.usuario_empresa": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.empresa`"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.usuario_estabelecimento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "estabelecimento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `organizacional.estabelecimento`"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.usuario_sessao": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, UQ quando presente"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "dispositivo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario_dispositivo`"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.empresa`"
+      },
+      "estabelecimento_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.estabelecimento`"
+      },
+      "canal_acesso": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "endereco_ip": {
+        "type": "VARCHAR(45)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "user_agent": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "iniciada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ultima_atividade_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "expira_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "encerrada_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "motivo_encerramento": {
+        "type": "SMALLINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "revogada_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "seguranca.usuario_dispositivo": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, UQ quando presente"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "identificador_dispositivo": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome_dispositivo": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "plataforma": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "canal_acesso": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "confiavel": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "primeiro_acesso_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ultimo_acesso_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "revogado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "seguranca.usuario_mfa": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "tipo_fator": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "segredo_protegido": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "confirmado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "revogado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      }
+    },
+    "seguranca.usuario_historico_acesso": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "sessao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario_sessao`"
+      },
+      "dispositivo_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario_dispositivo`"
+      },
+      "tipo_evento": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "resultado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ocorrido_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "endereco_ip": {
+        "type": "VARCHAR(45)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "correlacao_uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "seguranca.usuario_token": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `seguranca.usuario`"
+      },
+      "sessao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario_sessao`"
+      },
+      "token_anterior_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario_token`"
+      },
+      "tipo_token": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "token_hash": {
+        "type": "VARCHAR(500)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "expira_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "utilizado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "revogado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      }
+    },
+    "auditoria.evento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, UQ quando presente"
+      },
+      "correlacao_uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `core.implantacao`"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "empresa_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.empresa`"
+      },
+      "estabelecimento_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.estabelecimento`"
+      },
+      "usuario_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "sessao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario_sessao`"
+      },
+      "dispositivo_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario_dispositivo`"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `core.modulo`"
+      },
+      "tipo_evento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `auditoria.tipo_evento`"
+      },
+      "origem": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "canal_acesso": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "entidade": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "registro_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "registro_uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "operacao": {
+        "type": "VARCHAR(50)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "resultado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "justificativa": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "endereco_ip": {
+        "type": "VARCHAR(45)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "identidade_tecnica": {
+        "type": "VARCHAR(150)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "versao_aplicacao": {
+        "type": "VARCHAR(50)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "ocorrido_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "auditoria.evento_detalhe": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "evento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `auditoria.evento`"
+      },
+      "campo": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "tipo_dado": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "valor_anterior": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "valor_novo": {
+        "type": "TEXT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "valor_protegido": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ordem": {
+        "type": "INTEGER",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      }
+    },
+    "auditoria.tipo_evento": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.modulo`"
+      },
+      "codigo": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "nome": {
+        "type": "VARCHAR(150)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "descricao": {
+        "type": "VARCHAR(500)",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "nivel_minimo": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criticidade": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "obrigatorio": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "ativo": {
+        "type": "BOOLEAN",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    },
+    "auditoria.politica_auditoria": {
+      "id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": true,
+        "rule": "NN, PK, identidade"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional, UQ quando presente"
+      },
+      "implantacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `core.implantacao`"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `organizacional.organizacao`"
+      },
+      "tipo_evento_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK → `auditoria.tipo_evento`"
+      },
+      "nivel_auditoria": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN"
+      },
+      "criado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "alterado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional/condicional"
+      },
+      "alterado_por_id": {
+        "type": "BIGINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional, FK → `seguranca.usuario`"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, default 1"
+      }
+    }
+  }
+}

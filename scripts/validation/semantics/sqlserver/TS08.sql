@@ -1,0 +1,21 @@
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_NULLS ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET ARITHABORT ON;
+SET NUMERIC_ROUNDABORT OFF;
+SET NOCOUNT ON; SET XACT_ABORT OFF;
+IF DB_NAME() COLLATE Latin1_General_100_BIN2 <> 'dsf_business_test' OR ORIGINAL_LOGIN() <> 'dsf_test_migrator' OR SUSER_SNAME() <> 'dsf_test_migrator' OR USER_NAME() <> 'dsf_test_migrator' OR ISNULL(CONVERT(nvarchar(128),SERVERPROPERTY('InstanceName')),'') <> 'SQLEXPRESS' OR ISNULL(IS_SRVROLEMEMBER('sysadmin'),1) <> 0 OR ISNULL(IS_MEMBER('db_owner'),1) <> 0 THROW 51000,'Wrong target',1;
+IF (SELECT COUNT(*) FROM core.historico_script) <> 10 OR EXISTS(SELECT 1 FROM core.implantacao) THROW 51001,'Unexpected TEST baseline',1;
+BEGIN TRANSACTION;
+
+BEGIN TRY
+INSERT INTO core.historico_script(uuid,codigo_script,categoria,provedor,descricao,checksum,versao_aplicacao,iniciado_em_utc,finalizado_em_utc,duracao_ms,resultado,correlacao_uuid) VALUES (NEWID(),'SE99999',2,'sqlserver ','DSF semantic test','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','test','2026-01-01T00:00:00+00:00','2026-01-01T00:00:00+00:00',0,2,NEWID());
+PRINT 'DSF_RESULT|TS08|accepted';
+END TRY BEGIN CATCH
+IF ERROR_NUMBER() NOT IN (547,2601,2627) THROW;
+PRINT CONCAT('DSF_RESULT|TS08|',ERROR_MESSAGE());
+END CATCH;
+IF @@TRANCOUNT > 0 ROLLBACK;
+PRINT 'DSF_ROLLBACK|TS08';

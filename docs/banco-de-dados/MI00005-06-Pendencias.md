@@ -1,0 +1,3 @@
+# MI00005–06 — Pendências de integridade
+
+Estrutura derivada das tabelas do DSF-0004. FKs de usuários aguardam MI00007. Regras de agregado PF/PJ exclusivo, tipo do pai, existência de matriz, correspondência matriz/PJ, autorização de módulos, capacidade multi-organização, catálogos globais/organizacionais, consistência geográfica de documentos, períodos sobrepostos, conflitos de políticas e isolamento de leitura/escrita exigem validação adicional. Principal de contato e estratégia de unicidade documental permanecem em aberto conforme modelo lógico. FKs de empresa e estabelecimento apontam para o subtipo PJ, com organização composta. Índice de matriz garante no máximo uma ativa, não existência. Não há seeds nem alterações nas migrations anteriores.

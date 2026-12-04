@@ -36,6 +36,8 @@ empresariais, ERP, DMS e aplicacoes operacionais.
 
 - [Versionamento do banco](docs/banco-de-dados/DSF-0006-Versionamento-do-Banco.md)
 
+- [Homologação estrutural](docs/banco-de-dados/DSF-0007-Homologacao-Estrutural.md)
+
 ## Estrutura
 
 | Diretorio | Responsabilidade |
@@ -52,7 +54,7 @@ empresariais, ERP, DMS e aplicacoes operacionais.
 
 ## Situacao
 
-Em desenvolvimento — provisionamento local DEV/TEST homologado; Migrator homologado em TEST até MI00002; fechamento Git pendente.
+Em desenvolvimento — provisionamento local DEV/TEST homologado; estrutura MI00010 homologada em TEST nos dois provedores (63 tabelas e 24/24 testes semânticos reportados); fechamento Git pendente.
 
 ## Validação
 
@@ -71,7 +73,11 @@ dotnet test .\DSF-Business.slnx --tl:off
 .\scripts\database\Invoke-DsfDatabaseMigrator.ps1 -Provider SqlServer -Environment Test -Mode Plan
 ```
 
-Para PostgreSQL, usar `-Provider PostgreSql`. Apply modifica o banco TEST; somente após revisão do Plan. Validate não conecta. Executor de homologação v1.1.0 requer adaptação à MI00002 antes de nova regressão. Consulte DSF-0006.
+Para PostgreSQL, usar `-Provider PostgreSql`. Apply modifica o banco TEST; somente após revisão do Plan. Validate não conecta. Executor de homologação v1.1.0 requer adaptação à MI00010 antes de nova regressão. Consulte DSF-0006.
+
+## Auditoria estrutural
+
+Consulte DSF-0007 para os comandos, evidências e limites da baseline MI00010. DEV ainda não recebeu as migrations.
 
 ## Propriedade intelectual
 

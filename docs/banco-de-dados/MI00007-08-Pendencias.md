@@ -1,0 +1,2 @@
+# Pendencias MI00007-08
+Estrutura inicial baseada no DSF-0004. Validar na etapa de integridade: unicidade de login e perfis por escopo, limites de administradores, isolamento de atribuicoes e sessoes, unicidade de parametros por escopo efetivo, combinacoes de escopo e heranca, protecao de privilegios nativos, MFA, tokens e append-only. Nenhuma regra de autenticacao ou criptografia e implementada por estas tabelas. Sem seeds. Revisar FK de pessoa fisica para administradores vinculados e coerencia de organizacao.

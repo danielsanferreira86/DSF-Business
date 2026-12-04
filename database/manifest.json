@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "database_revision": "MI00002",
+  "database_revision": "MI00010",
   "scripts": [
     {
       "code": "MI00001",
@@ -37,6 +37,166 @@
         "postgresql": {
           "path": "postgresql/migrations/MI00002.sql",
           "sha256": "dc84836600b2c36735dd5048364f6c1299d4bdac842d3c691b25e6333874c8b5"
+        }
+      }
+    },
+    {
+      "code": "MI00003",
+      "category": "MI",
+      "description": "Modulos e dependencias",
+      "dependencies": [
+        "MI00002"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00003.sql",
+          "sha256": "6e86d17b30a9ae21cb1ac258b3adfa08bdada258031fd0054179629e740109bd"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00003.sql",
+          "sha256": "7b7c218e797bcd6bc5ad0b51be5524cb712e9d86bebfa8fa55107e26b03ea184"
+        }
+      }
+    },
+    {
+      "code": "MI00004",
+      "category": "MI",
+      "description": "Cadastros auxiliares e geograficos",
+      "dependencies": [
+        "MI00003"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00004.sql",
+          "sha256": "4cebb51c5e68b5324f856ecc1a7a14d04446825b305fdbe959b3b13fe5682563"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00004.sql",
+          "sha256": "4c5bfc8ea4575a77316d580f9897ed538e4295e41e53b058633fe159156371d5"
+        }
+      }
+    },
+    {
+      "code": "MI00005",
+      "category": "MI",
+      "description": "Pessoas e organizacao",
+      "dependencies": [
+        "MI00004"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00005.sql",
+          "sha256": "0afad14d5dd60a07a62da67aa5470ee2cf800bbe5cbb5d0ca62e51006bf87517"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00005.sql",
+          "sha256": "504f3742a4d03e901c8001003d14ab8c3c2d80784d3cafc18a5e2f8ff54074a4"
+        }
+      }
+    },
+    {
+      "code": "MI00006",
+      "category": "MI",
+      "description": "Compartilhamento e modulos empresariais",
+      "dependencies": [
+        "MI00005"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00006.sql",
+          "sha256": "e6803e524e6fa93844a8ce6d831e0f5e6c3213204324a11a83169fdbe6fd1b82"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00006.sql",
+          "sha256": "81f089bff973b1847612a33a9a9fe650de906b8147bec2a7199a88e3d41614f2"
+        }
+      }
+    },
+    {
+      "code": "MI00007",
+      "category": "MI",
+      "description": "Seguranca e controle de acesso",
+      "dependencies": [
+        "MI00006"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00007.sql",
+          "sha256": "64b1c619a0a05f44f00244534244750954e5d18a7acb80c0bbfbf34ba0fdf737"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00007.sql",
+          "sha256": "3c7915b11b065e605ff11d57e7b65f2f166c65f3cb766ba31e1b31ca7055dbd4"
+        }
+      }
+    },
+    {
+      "code": "MI00008",
+      "category": "MI",
+      "description": "Parametrizacao e historicos",
+      "dependencies": [
+        "MI00007"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00008.sql",
+          "sha256": "f02451637df310c4edb0de5b056e11fdefaf3778ce227dbfa75112408f442bb3"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00008.sql",
+          "sha256": "5d3ba7ec786f7cd7c141cb96a773f6b6fc88a8e8c8686b81f2684277d58e99bc"
+        }
+      }
+    },
+    {
+      "code": "MI00009",
+      "category": "MI",
+      "description": "Estrutura de auditoria",
+      "dependencies": [
+        "MI00008"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00009.sql",
+          "sha256": "ccf9fca5bdfd5b60813070299a3f0d89093851dc4a5227e5dc11a13f0a48a66e"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00009.sql",
+          "sha256": "224f06b0cba9cf95456bfb80de773fc3ecf5d06ca1df0d4e573049750dec6993"
+        }
+      }
+    },
+    {
+      "code": "MI00010",
+      "category": "MI",
+      "description": "Correcao semantica do provedor DSF-OC-00016",
+      "dependencies": [
+        "MI00009"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00010.sql",
+          "sha256": "3cf43c4d9722a189257698afdb3a79b774a9e0c2f126cb5bcb68216e4bde360d"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00010.sql",
+          "sha256": "d22937ff0b51cb5c2470fb748d100e17da6058aedfa3a1a1d4a4e12c3d40fd8a"
         }
       }
     }

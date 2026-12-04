@@ -7,10 +7,26 @@ documentadas neste arquivo.
 
 ### Planned
 
-- Migrations estruturais restantes (ST.01.06.06).
-- Adaptar executor de homologação à revisão MI00002 e evoluir Migrator.
+- Restrições e índices (ST.01.06.07), auditoria, seeds e integridade.
+- Adaptar executor de homologação à revisão MI00010 e evoluir Migrator.
 - Integração dos oito testes negativos ao Validation Manager.
 - Identificação persistente dos ambientes e controles de produção.
+
+## [baseline-structure-v0.1.0] - 2026-12-04 (fechamento Git pendente)
+
+### Added
+
+- MI00003–MI00010 nos dois provedores; 63 tabelas por banco TEST.
+- Auditor estrutural, testes semânticos v0.1.3 e DSF-0007.
+
+### Fixed
+
+- DSF-OC-00012 a DSF-OC-00017, detalhadas no DSF-0007.
+
+### Validation
+
+- Inventário MI00010 conforme; 575 comparações semânticas, 40 com revisão manual.
+- 24/24 testes complementares, históricos preservados e ExitCode 0, conforme confirmação local. Sem aplicação em DEV.
 
 ## [baseline-migrator-v0.1.0] - 2026-12-04
 

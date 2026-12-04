@@ -1,0 +1,15 @@
+{
+  "stats": {
+    "sqlserver": {
+      "tables": 63,
+      "columns": 813,
+      "extra": []
+    },
+    "postgresql": {
+      "tables": 63,
+      "columns": 813,
+      "extra": []
+    }
+  },
+  "differences": []
+}

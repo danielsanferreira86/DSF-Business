@@ -1,0 +1,15 @@
+BEGIN;
+SET LOCAL TIME ZONE 'UTC';
+DO $$ DECLARE actual text; state text; BEGIN
+IF current_database() <> 'dsf_business_test' OR current_user <> 'dsf_test_migrator' OR session_user <> current_user OR inet_server_port() IS DISTINCT FROM 5432 OR inet_server_addr() IS NULL OR inet_server_addr() NOT IN ('127.0.0.1'::inet,'::1'::inet) OR EXISTS(SELECT 1 FROM pg_roles WHERE rolname=current_user AND (rolsuper OR rolcreatedb OR rolcreaterole OR rolbypassrls OR rolreplication)) THEN RAISE EXCEPTION 'Wrong target'; END IF;
+IF (SELECT count(*) FROM core.historico_script) <> 10 OR EXISTS(SELECT 1 FROM core.implantacao) THEN RAISE EXCEPTION 'Unexpected TEST baseline'; END IF;
+
+BEGIN
+INSERT INTO core.historico_script(uuid,codigo_script,categoria,provedor,descricao,checksum,versao_aplicacao,iniciado_em_utc,finalizado_em_utc,duracao_ms,resultado,correlacao_uuid) VALUES (gen_random_uuid(),'MI99999',2,'postgresql','DSF semantic test','aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa','test','2026-01-01T00:00:00+00:00','2026-01-01T00:00:00+00:00',0,2,gen_random_uuid());
+
+actual := 'accepted';
+EXCEPTION WHEN check_violation OR unique_violation THEN GET STACKED DIAGNOSTICS actual = CONSTRAINT_NAME, state = RETURNED_SQLSTATE; END;
+RAISE NOTICE 'DSF_RESULT|TS05|%', actual;
+END $$;
+ROLLBACK;
+SELECT 'DSF_ROLLBACK|TS05';
