@@ -1,0 +1,44 @@
+{
+  "format_version": 1,
+  "database_revision": "MI00002",
+  "scripts": [
+    {
+      "code": "MI00001",
+      "category": "MI",
+      "description": "Bootstrap estrutural",
+      "dependencies": [],
+      "transactional": true,
+      "bootstrap": true,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00001.sql",
+          "sha256": "55d315043a4d7950d159c99514623c1d828ceb775efaf318ec52caddd8c698e5"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00001.sql",
+          "sha256": "d517c360fca9f8ddda8061276e4cfee52a8bebc62a965a33fb025d376d6c39fe"
+        }
+      }
+    },
+    {
+      "code": "MI00002",
+      "category": "MI",
+      "description": "Estrutura de implantacao",
+      "dependencies": [
+        "MI00001"
+      ],
+      "transactional": true,
+      "bootstrap": false,
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/migrations/MI00002.sql",
+          "sha256": "83aa12b9209cbffe5ecbc3d110ea9e6a5f5ea7b4bbbf7152efb018ff63a399c5"
+        },
+        "postgresql": {
+          "path": "postgresql/migrations/MI00002.sql",
+          "sha256": "dc84836600b2c36735dd5048364f6c1299d4bdac842d3c691b25e6333874c8b5"
+        }
+      }
+    }
+  ]
+}

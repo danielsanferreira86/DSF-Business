@@ -100,6 +100,10 @@ O `scripts/validation/Invoke-DsfValidation.ps1` v1.0.0 centraliza os modos Quick
 
 A pasta `/_local/` na raiz deve ser ignorada pelo Git. Subpastas: `exports`, `backups`, `logs`, `reports`, `temp`. Verificar `git check-ignore` e ausência de arquivos rastreados com `git ls-files -- _local`. Não guardar credenciais nessa pasta; DPAPI permanece em `%LOCALAPPDATA%/DSF/Business/secrets`. Evidências históricas de idempotência permanecem em `%LOCALAPPDATA%/DSF/Business/validation/idempotency`. Não mover automaticamente arquivos existentes. Revisar exportações antes de compartilhar; gitignore não é controle de acesso. Documentação oficial permanece em `docs/`.
 
+## 9. Solução .NET e ferramentas
+
+`DSF-Business.slnx` reúne Migrator e testes. Usar SDK definido em global.json. Preferir `--tl:off` para visualizar progresso; `--no-restore` somente após restore válido. Auditoria: `dotnet list .\DSF-Business.slnx package --vulnerable --include-transitive`. Não suprimir avisos de segurança. Ferramentas independentes em `tools/`; testes em `tests/`. Não versionar bin/obj.
+
 ## Histórico
 
 | Versão | Data | Alteração |
@@ -107,3 +111,5 @@ A pasta `/_local/` na raiz deve ser ignorada pelo Git. Subpastas: `exports`, `ba
 | 0.1.0 | 04/12/2026 | Consolidação ST.01.02 e ST.01.03 |
 | 0.2.0 | 04/12/2026 | Consolidação ST.01.05 e adendos; conferência documental pendente |
 | 0.3.0 | 04/12/2026 | Entregas agrupadas, Validation Manager, convenção _local e atualização do estado do provisionamento |
+
+| 0.4.0 | 04/12/2026 | Solução SLNX e comandos .NET |

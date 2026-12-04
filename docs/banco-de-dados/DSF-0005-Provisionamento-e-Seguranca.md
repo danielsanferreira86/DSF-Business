@@ -92,3 +92,7 @@ Snapshots BEFORE/AFTER de segurança por `Get-DsfSqlServerSecuritySnapshot.ps1` 
 ## 8. Encerramento e próximos passos
 
 Provisionamento funcional homologado; fechamento documental e commit/tag dependem da execução local. Pendências: integrar TN01–08 ao centralizador, automatizar consulta independente de resíduos, ACL e política de segredos de produção, identificação persistente de ambiente, revisão de segurança contínua. Não considerar a homologação local uma certificação de produção. Próxima etapa ST.01.06.05: manifesto, migrations, seeds, histórico, checksums e compatibilidade. Nenhum executor alterado nesta entrega.
+
+## 9. Integração com versionamento
+
+Provisionamento permanece separado das migrations. Migrator utiliza credencial TEST existente, sem fallback administrativo. MI00001 e MI00002 homologadas em TEST nos dois provedores; DEV permanece provisionado sem migrations nesta etapa. Consulte DSF-0006. A tag de provisionamento foi publicada conforme confirmação local.

@@ -34,6 +34,8 @@ empresariais, ERP, DMS e aplicacoes operacionais.
 
 - [Provisionamento e segurança](docs/banco-de-dados/DSF-0005-Provisionamento-e-Seguranca.md)
 
+- [Versionamento do banco](docs/banco-de-dados/DSF-0006-Versionamento-do-Banco.md)
+
 ## Estrutura
 
 | Diretorio | Responsabilidade |
@@ -44,12 +46,13 @@ empresariais, ERP, DMS e aplicacoes operacionais.
 | database | Scripts e migrations |
 | docs | Documentacao versionada |
 | scripts | Automacoes |
+| tools | Ferramentas independentes .NET |
 | tests | Testes automatizados |
 | _local | Arquivos auxiliares locais, ignorados pelo Git |
 
 ## Situacao
 
-Em desenvolvimento — provisionamento local DEV/TEST homologado; infraestrutura de migrations é a próxima etapa.
+Em desenvolvimento — provisionamento local DEV/TEST homologado; Migrator homologado em TEST até MI00002; fechamento Git pendente.
 
 ## Validação
 
@@ -60,6 +63,15 @@ Windows PowerShell 5.1, a partir da raiz:
 ```
 
 Modos adicionais: Guard, SqlServer, PostgreSql e Quick (com -Suite). Regressão Full homologada: 260/260; oito cenários negativos adicionais homologados separadamente. Consulte DSF-0005 para pré-requisitos e limitações. Credenciais fora do repositório.
+
+## Migrator
+
+```powershell
+dotnet test .\DSF-Business.slnx --tl:off
+.\scripts\database\Invoke-DsfDatabaseMigrator.ps1 -Provider SqlServer -Environment Test -Mode Plan
+```
+
+Para PostgreSQL, usar `-Provider PostgreSql`. Apply modifica o banco TEST; somente após revisão do Plan. Validate não conecta. Executor de homologação v1.1.0 requer adaptação à MI00002 antes de nova regressão. Consulte DSF-0006.
 
 ## Propriedade intelectual
 

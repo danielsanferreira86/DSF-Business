@@ -7,9 +7,25 @@ documentadas neste arquivo.
 
 ### Planned
 
-- Infraestrutura de versionamento do banco (ST.01.06.05).
+- Migrations estruturais restantes (ST.01.06.06).
+- Adaptar executor de homologação à revisão MI00002 e evoluir Migrator.
 - Integração dos oito testes negativos ao Validation Manager.
 - Identificação persistente dos ambientes e controles de produção.
+
+## [baseline-migrator-v0.1.0] - 2026-12-04
+
+### Added
+
+- Manifesto SHA256, MI00001 e MI00002 para ambos os provedores, Migrator .NET 10 e solução SLNX.
+- Executor de homologação v1.1.0 e documentação DSF-0006.
+
+### Fixed
+
+- DSF-OC-00009 a 00011, conforme DSF-0006.
+
+### Validation
+
+- 6 testes unitários, 22 + 8 verificações integradas, matriz 24/24 incluindo MI00002 real em TEST, conforme homologação local. Tag prevista para fechamento.
 
 ## [baseline-database-v0.1.0] - 2026-12-04
 
