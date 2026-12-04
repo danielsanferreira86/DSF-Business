@@ -1,7 +1,7 @@
 ---
 id: DSF-0002
 title: "Padrões de desenvolvimento"
-version: "0.2.0"
+version: "0.3.0"
 status: em-conferencia-documental
 category: desenvolvimento
 created: 2026-12-04
@@ -10,7 +10,7 @@ reviewed: 2026-12-04
 
 # DSF Business — Padrões de desenvolvimento
 
-Baseline aprovada em ST.01.02 e ST.01.03. Implementação e testes pendentes.
+Baseline de padrões aprovada; provisionamento DEV/TEST homologado. Implementação física das entidades pendente.
 
 ## 1. Nomenclatura
 
@@ -69,11 +69,11 @@ Quantidade efetiva = mínimo entre precisão da empresa, unidade e capacidade f�
 
 ## 5. Persistência e migrações
 
-Dapper com SQL parametrizado e diferenças encapsuladas por provedor. Concorrência otimista por versao BIGINT e escopo; operações críticas atômicas, bloqueios quando necessários, idempotência. Scripts equivalentes em database/sqlserver e database/postgresql, subpastas migrations, seeds, maintenance, validation. Padrão aprovado MI00001.sql, SE00001.sql, MT00001.sql, VD00001.sql; checksum, imutabilidade após distribuição, cargas idempotentes e recuperação controlada. ADR-017 rege o processo. Credenciais estruturais separadas da API. Testar ambos os bancos antes de homologar.
+Dapper com SQL parametrizado e diferenças encapsuladas por provedor. Concorrência otimista por versao BIGINT e escopo; operações críticas atômicas, bloqueios quando necessários, idempotência. Scripts equivalentes em database/sqlserver e database/postgresql, subpastas provisioning, migrations, seeds, maintenance, validation. Padrão aprovado MI00001.sql, SE00001.sql, MT00001.sql, VD00001.sql; checksum, imutabilidade após distribuição, cargas idempotentes e recuperação controlada. ADR-017 rege o processo. Credenciais estruturais separadas da API. Testar ambos os bancos antes de homologar.
 
 ## 6. Pendências
 
-Versões mínimas, conectividade, collation/normalização, limites físicos específicos, política final de arredondamento, nomes de procedures e equivalência das constraints serão homologados na ST.01.05–10. Nenhum DDL executado.
+Versões mínimas, conectividade, collation/normalização, limites físicos específicos, política final de arredondamento, nomes de procedures e equivalência das constraints serão homologados na ST.01.05–10. Na baseline original, nenhum DDL de entidades de negócio havia sido executado. O provisionamento e o DDL temporário de validação foram homologados posteriormente.
 
 ## Consolidação ST.01.05 — 04/12/2026
 
@@ -90,9 +90,20 @@ Baseline lógica aprovada por blocos; conferência documental e homologação f�
 - Roadmap pós-Starter Kit: catálogo oficial de tributos nacionais, estaduais e municipais, protegido e versionado; regras do contratante separadas, vigência e fotografia fiscal histórica. Avaliar fontes oficiais e API da Receita Federal; não confirmada API unificada. Nenhuma tabela fiscal nesta baseline.
 
 
+## 7. Entregas agrupadas e homologação
+
+Adotado em 04/12/2026: implementar por funcionalidade, executar testes seletivos nas alterações, homologar integrações em conjunto e reservar regressão completa para marcos e releases. Preservar cobertura, segurança e rastreabilidade. Testes parametrizados e reutilizáveis; não repetir suítes inalteradas sem motivo técnico. Correções exigem testes afetados e dependências relevantes. Documentação e commits por entrega funcional. Não paralelizar suítes que disputam objetos ou bancos sem isolamento comprovado.
+
+O `scripts/validation/Invoke-DsfValidation.ps1` v1.0.0 centraliza os modos Quick, Guard, SqlServer, PostgreSql e Full. Quick exige `-Suite`; Full cobre 260 cenários previstos. Oito cenários negativos adicionais foram homologados separadamente. Contagem do centralizador baseada nas suítes com ExitCode 0; não é contagem independente de asserts. Consulte DSF-0005.
+
+## 8. Arquivos auxiliares locais
+
+A pasta `/_local/` na raiz deve ser ignorada pelo Git. Subpastas: `exports`, `backups`, `logs`, `reports`, `temp`. Verificar `git check-ignore` e ausência de arquivos rastreados com `git ls-files -- _local`. Não guardar credenciais nessa pasta; DPAPI permanece em `%LOCALAPPDATA%/DSF/Business/secrets`. Evidências históricas de idempotência permanecem em `%LOCALAPPDATA%/DSF/Business/validation/idempotency`. Não mover automaticamente arquivos existentes. Revisar exportações antes de compartilhar; gitignore não é controle de acesso. Documentação oficial permanece em `docs/`.
+
 ## Histórico
 
 | Versão | Data | Alteração |
 |---|---|---|
 | 0.1.0 | 04/12/2026 | Consolidação ST.01.02 e ST.01.03 |
 | 0.2.0 | 04/12/2026 | Consolidação ST.01.05 e adendos; conferência documental pendente |
+| 0.3.0 | 04/12/2026 | Entregas agrupadas, Validation Manager, convenção _local e atualização do estado do provisionamento |

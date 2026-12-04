@@ -71,3 +71,6 @@ Desktop.ini
 .vscode/*
 !.vscode/extensions.json
 !.vscode/tasks.json
+
+# Arquivos auxiliares locais
+/_local/
