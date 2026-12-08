@@ -27,24 +27,15 @@ builder.Services.AddBusinessInfrastructure(
 
 var app = builder.Build();
 
-try
+var rejection = await StartupRejection.ValidateAsync(
+    () => app.Services.GetRequiredService<StartupConfigurationValidator>()
+        .Validate(app.Environment.EnvironmentName),
+    app.Logger,
+    app.DisposeAsync,
+    Console.Error);
+
+if (rejection is not null)
 {
-    var startupValidator = app.Services
-        .GetRequiredService<StartupConfigurationValidator>();
-
-    startupValidator.Validate(
-        app.Environment.EnvironmentName);
-}
-catch
-{
-    app.Logger.LogCritical(
-        "Inicialização bloqueada. " +
-        "As configurações ou credenciais da aplicação são inválidas.");
-
-    await app.DisposeAsync();
-
-    Environment.ExitCode = 1;
-
     return;
 }
 

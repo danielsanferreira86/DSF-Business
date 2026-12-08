@@ -1,3 +1,4 @@
+using DSF.Core.Infrastructure.Configuration.Options;
 using DSF.Core.Infrastructure.Configuration.Validation;
 using DSF.Core.Infrastructure.DependencyInjection;
 using DSF.Core.Infrastructure.Security.Credentials;
@@ -34,6 +35,25 @@ public sealed class StartupConfigurationValidatorTests
                 ValidateScopes = true,
                 ValidateOnBuild = true
             });
+    }
+
+    [Theory]
+    [InlineData("SqlServer")]
+    [InlineData("PostgreSql")]
+    public void DisabledEnvironment_ShouldRemainPrimaryWhenDatabaseOptionsAreAlsoInvalid(string provider)
+    {
+        var values = TestConfiguration.CreateValues("Development", provider);
+        values["Environment:Enabled"] = "false";
+        values["Database:ExpectedEnvironmentId"] = Guid.Empty.ToString();
+        var credential = new FakeDatabaseCredentialProvider();
+        using var services = CreateProvider(values, credential);
+        var validator = services.GetRequiredService<StartupConfigurationValidator>();
+
+        var rejection = Assert.Throws<OptionsValidationException>(() => validator.Validate("Development"));
+
+        Assert.Equal(typeof(EnvironmentOptions), rejection.OptionsType);
+        Assert.Equal("O ambiente não está explicitamente habilitado.", Assert.Single(rejection.Failures));
+        Assert.Equal(0, credential.Calls);
     }
 
     [Theory]

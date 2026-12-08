@@ -101,3 +101,18 @@ Os resultados das suítes não devem ser somados indiscriminadamente à regress�
 - [Termo de Homologação DSF-TH-ST020508-05B](../homologacao/DSF-TH-ST020508-05B.md).
 - Integração real da inicialização da API pendente de autorização específica.
 - Fechamento Git homologado em 07/12/2026, com commit 6f4e0fb e sincronização remota confirmada.
+
+## MT.01.03 — Situação após a H.13.06 (08/12/2026)
+
+O responsável homologou a H.13.06. A MT.01.03 aguarda exclusivamente a auditoria e o encerramento definitivo da H.14. A MT.01.04 permanece como próxima etapa de modernização. [DSF-TH-MT0103, revisão 1.0](../homologacao/DSF-TH-MT0103.md)
+
+| Pendência ou ressalva | Situação preservada |
+|---|---|
+| Atualizações NuGet e xUnit v3 | A centralização manteve os grafos equivalentes. A atualização efetiva das versões, a revisão das exceções por consumidor e a migração para xUnit v3 permanecem para etapas posteriores. |
+| RT01 | Aviso de artefatos do VSTest encaminhado à MT.01.07. |
+| RT02–RT04 | Corrida entre HasExited e Kill analisada estaticamente; timeout pós-Kill não induzido; inventário independente de descendentes não realizado. |
+| RT05–RT06 | Regressão homologada de 281/281, anteriormente 279/279. Os subcasos complementares continuam agregados a F05. |
+| RT07 | Causa exata da falha histórica original inconclusiva. O mecanismo de falha do EventLog foi demonstrado na reprodução controlada. |
+| RT08 e Azure | Conectividade real com os bancos e publicação framework-dependent no Azure permanecem sujeitas a homologações próprias. |
+
+A suíte Api registrou 17/17, a Executor 12/12 e a Full 29/29. A estabilidade somou 170/170 execuções em dez rodadas. Esses resultados e as ressalvas aceitas estão vinculados à [DSF-OC-00030](../banco-de-dados/DSF-OC-00030-Ocorrencia-e-Correcao-F05.md).

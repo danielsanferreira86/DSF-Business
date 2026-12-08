@@ -1,0 +1,150 @@
+# DSF-0009 — Gerenciamento Centralizado de Dependências
+
+| Identificação | Informação |
+|---|---|
+| Projeto | DSF Business Starter Kit |
+| Etapa | MT.01.03 |
+| Revisão | 0.1 |
+| Data | 08/12/2026 |
+| Autor | Daniel Santos Ferreira |
+| Situação | Em revisão documental |
+
+## 1. Objetivo
+
+Estabelecer o gerenciamento centralizado de versões NuGet (Central Package Management — CPM), preservando as versões resolvidas e a compatibilidade com .NET 10.
+
+## 2. Escopo
+
+A solução DSF-Business.slnx contém 12 projetos: sete de backend, quatro de testes e um migrador. O ExecutorProbe é auxiliar, externo à solução. A CPM não abrange dependências npm do frontend.
+
+## 3. Referências
+
+- Directory.Packages.props
+- global.json
+- DSF-Business.slnx
+- DSF-0007 — Configuração e Injeção de Dependências
+- DSF-0008 — Validação de Inicialização da API
+- Evidências MT.01.03 e termo de homologação a elaborar.
+
+## 4. Arquitetura anterior
+
+O centralizador estava em backend/Directory.Packages.props. Projetos de testes e ferramentas mantinham versões locais. A centralização na raiz elimina essa separação sem impor atualização de versões.
+
+## 5. Arquitetura centralizada
+
+O arquivo Directory.Packages.props na raiz define ManagePackageVersionsCentrally=true. Cada projeto declara os pacotes que utiliza por PackageReference, sem repetir Version. A versão padrão é definida por PackageVersion. O centralizador anterior foi removido. Não introduzir centralizadores subordinados ou VersionOverride sem decisão explícita.
+
+## 6. Catálogo de versões
+
+| Pacote | Versão padrão |
+|---|---|
+| Microsoft.Extensions.Options | 10.0.15 |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 10.0.15 |
+| Microsoft.Extensions.Configuration.Abstractions | 10.0.15 |
+| Microsoft.Extensions.Options.ConfigurationExtensions | 10.0.15 |
+| Dapper | 2.1.100 |
+| Microsoft.Data.SqlClient | 7.1.2 |
+| Npgsql | 10.0.4 |
+| System.Security.Cryptography.Pkcs | 10.0.13 |
+| Microsoft.AspNetCore.Mvc.Testing | 10.0.15 |
+| Microsoft.NET.Test.Sdk | 17.14.1 |
+| coverlet.collector | 6.0.4 |
+| xunit | 2.9.3 |
+| xunit.runner.visualstudio | 3.1.4 |
+
+## 7. Exceções condicionais
+
+| Projeto | Pacote | Versão |
+|---|---|---|
+| DSF.DatabaseMigrator | Dapper | 2.1.66 |
+| DSF.DatabaseMigrator | Microsoft.Data.SqlClient | 6.1.3 |
+| DSF.DatabaseMigrator | Npgsql | 10.0.0 |
+| DSF.DatabaseMigrator.Tests | xunit.runner.visualstudio | 3.1.1 |
+
+As condições utilizam MSBuildProjectName e PackageVersion Update. Preservam as versões anteriores até a homologação específica das atualizações. Não representam recomendação de permanência indefinida.
+
+## 8. Compatibilidade com .NET 10
+
+O global.json define SDK 10.0.404, rollForward latestPatch e allowPrerelease false. Preservar net10.0 e publicação framework-dependent. Não migrar SDK ou framework para 11 nesta fase. A disponibilidade do runtime no Azure deverá ser validada na etapa própria de publicação.
+
+## 9. Inclusão de dependências
+
+1. Justificar a necessidade, avaliar licença, manutenção e compatibilidade.
+2. Declarar a versão estável aprovada no centralizador.
+3. Adicionar PackageReference sem Version ao projeto consumidor.
+4. Preservar metadados existentes, como PrivateAssets e IncludeAssets.
+5. Restaurar, inspecionar o grafo, compilar e executar testes pertinentes.
+
+## 10. Atualização de versões
+
+Registrar baseline anterior, versão pretendida, impactos diretos e transitivos e critérios de aceitação. Alterar o centralizador em escopo controlado. Revisar as exceções condicionais e remover somente as que se tornarem desnecessárias após homologação. Não combinar atualizações indiscriminadas com mudanças funcionais.
+
+## 11. Dependências transitivas
+
+Inventariar versões efetivamente resolvidas por projeto. A CPM não fixa automaticamente todas as transitivas. Não habilitar pinagem transitiva sem avaliação específica. Comparar grafos antes e depois e justificar diferenças.
+
+## 12. Auditoria de dependências
+
+Executar auditoria NuGet, incluindo transitivas, e avaliar vulnerabilidades conhecidas, descontinuação, licenças e compatibilidade. Falha de acesso à fonte de auditoria não equivale à ausência de vulnerabilidades. Registrar resultados e pendências. Pacotes descontinuados não são necessariamente vulneráveis.
+
+## 13. Procedimentos de validação
+
+Executar na raiz do repositório:
+
+```powershell
+dotnet --version
+dotnet restore .\DSF-Business.slnx --force-evaluate --no-http-cache -p:NuGetAudit=true
+dotnet list .\DSF-Business.slnx package --include-transitive
+dotnet list .\DSF-Business.slnx package --vulnerable --include-transitive
+dotnet list .\DSF-Business.slnx package --deprecated --include-transitive
+dotnet build .\DSF-Business.slnx --configuration Debug --no-restore --no-incremental -m:1
+dotnet test .\DSF-Business.slnx --configuration Debug --no-build --no-restore -m:1
+```
+
+Validar também o ExecutorProbe separadamente e executar as suites oficiais Api, Executor e Full conforme DSF-0008. Utilizar ambiente isolado e porta disponível. Preservar logs e TRX. Não utilizar bancos reais nesta homologação funcional.
+
+## 14. Critérios de homologação
+
+- Restore e build aprovados.
+- Grafo equivalente para centralização sem atualização de versões; diferenças justificadas para atualizações efetivas.
+- Baseline de testes preservada ou ampliada.
+- Suites oficiais aprovadas.
+- Escopo Git conferido, sem alterações não autorizadas.
+- Evidências e ressalvas registradas.
+
+## 15. Evidências da MT.01.03
+
+Resultados registrados nas homologações da etapa:
+
+| Indicador | Resultado |
+|---|---|
+| Projetos inventariados, incluindo ExecutorProbe | 13 |
+| Ocorrências de dependências | 264 |
+| Pacotes distintos | 73 |
+| Combinações pacote/versão | 97 |
+| Dependências diretas distintas | 13 |
+| Divergências no grafo CPM | 0 |
+| Regressão inicial | 279/279 |
+| Regressão final | 281/281 |
+| Suite Api | 17/17 |
+| Suite Executor | 12/12 |
+| Suite Full | 29/29 |
+| Estabilidade Api | 10/10 rodadas; 170/170 aprovações |
+
+As execuções repetidas não ampliam a quantidade de testes distintos. A correção F05 e suas ressalvas serão detalhadas em documentação complementar.
+
+Pacote: MT0103-H1302-Consolidado-20261208-120617.zip.
+
+SHA-256 registrado: `26EDF7343049B519EBB74B19C1DC880B8AA5D57568C3DBA07F20375173D0490C`.
+
+O pacote contém 156 evidências, três inventários e manifesto de 159 registros, totalizando 160 arquivos. Preservar o pacote localmente; não versionar evidências indiscriminadamente.
+
+## 16. Restrições e decisões arquiteturais
+
+A MT.01.03 não atualiza versões NuGet. As atualizações efetivas serão tratadas nas etapas subsequentes. Preservar migrations, seeds, scripts oficiais e suporte a SQL Server e PostgreSQL. A homologação isolada não comprova conectividade real. O aviso VSTest permanece destinado à MT.01.07. A aprovação documental não implica aprovação de publicação Azure ou encerramento de pendências externas ao escopo.
+
+## 17. Histórico de revisões
+
+| Revisão | Data | Descrição |
+|---|---|---|
+| 0.1 | 08/12/2026 | Elaboração inicial para revisão na H.13.04. |

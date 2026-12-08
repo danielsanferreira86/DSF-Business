@@ -65,6 +65,7 @@ public sealed class ApiStartupTests
                 services.AddSingleton<IDatabaseConnectionFactory>(connections);
                 services.RemoveAll<IDatabaseCredentialProvider>();
                 services.AddSingleton<IDatabaseCredentialProvider>(credentials);
+                services.AddLogging(logging => logging.ClearProviders());
                 services.AddSingleton<ILoggerProvider>(log);
             });
         });
@@ -94,8 +95,21 @@ public sealed class ApiStartupTests
             {
                 Assert.NotNull(Record.Exception(() => { using var client = host.CreateClient(); }));
                 Assert.True(log.Blocked);
+                var expectedReason = id switch
+                {
+                    "F05" => "EnvironmentOptions",
+                    "F12" => "DatabaseOptions",
+                    _ => "StartupValidationException"
+                };
+                Assert.Equal(expectedReason, log.Reason);
                 Assert.Equal(1, Environment.ExitCode);
                 Assert.Equal(0, connections.OpenCalls);
+                if (id == "F05")
+                {
+                    Assert.Equal(0, credentials.Calls);
+                    await StartupRejectionChecks.VerifyFaultsAsync();
+                    await StartupRejectionChecks.VerifyProcessExitAsync();
+                }
             }
         }
         finally
@@ -107,6 +121,7 @@ public sealed class ApiStartupTests
     private sealed class StartupLog : ILoggerProvider, ILogger
     {
         public bool Blocked { get; private set; }
+        public string? Reason { get; private set; }
         public ILogger CreateLogger(string categoryName) => this;
         public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
         public bool IsEnabled(LogLevel level) => level == LogLevel.Critical;
@@ -114,8 +129,12 @@ public sealed class ApiStartupTests
         public void Log<TState>(LogLevel level, EventId eventId, TState state, Exception? error,
             Func<TState, Exception?, string> formatter)
         {
-            if (level == LogLevel.Critical && formatter(state, error).StartsWith("Inicialização bloqueada.", StringComparison.Ordinal))
-                Blocked = true;
+            if (level == LogLevel.Critical && eventId == StartupRejection.Blocked &&
+                state is IEnumerable<KeyValuePair<string, object?>> fields)
+            {
+                Blocked = formatter(state, error).StartsWith("Inicialização bloqueada.", StringComparison.Ordinal);
+                Reason = fields.Single(field => field.Key == "Reason").Value as string;
+            }
         }
     }
 }

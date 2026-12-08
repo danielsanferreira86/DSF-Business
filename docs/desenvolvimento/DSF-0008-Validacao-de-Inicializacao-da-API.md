@@ -4,10 +4,10 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | ST.02.05.08 — Grupo 05.B |
-| Revisão | 0.1 |
-| Data | 07/12/2026 |
+| Revisão | 1.1 |
+| Data | 08/12/2026 |
 | Autor | Daniel Santos Ferreira |
-| Situação | Homologado definitivamente no escopo funcional. |
+| Situação | Grupo 05.B homologado definitivamente no escopo funcional em 07/12/2026. Complementação documental 1.1 em revisão manual. |
 
 ## 1. Objetivo
 
@@ -816,9 +816,20 @@ O fechamento Git foi concluído e homologado em 07/12/2026, mediante procediment
 
 A homologação da integração real permanece sujeita a procedimento independente e autorização específica, exclusivamente em ambiente TEST.
 
+### 13.5 Evolução após a implantação do CPM
+
+Em 08/12/2026, a homologação da correção F05 na MT.01.03 passou a baseline funcional de **279 para 281 testes distintos**. As seções 10.4 e 12 mantêm os resultados originais da ST.02.05.08. Os dois testes adicionais pertencem a Core.Infrastructure.Tests (174 → 176) e verificam, nos dois provedores, que a rejeição do ambiente desabilitado precede a verificação de uma identidade de banco inválida. Core.Domain.Tests permanece com 82, DatabaseMigrator.Tests com 6 e API.Tests com 17.
+
+Na API, Program.cs submete a chamada ao validador real a StartupRejection.ValidateAsync. Se a validação falhar, o auxiliar define o código 1, tenta emitir o evento crítico 1001 (StartupRejected) e tenta descartar o host, inclusive quando o logger lança exceção. Cada falha secundária gera uma tentativa distinta de escrita sanitizada em stderr. A indisponibilidade desse canal também é tolerada. O auxiliar devolve a própria exceção primária e Program.cs encerra a inicialização antes da validação de persistência. O diagnóstico público identifica a categoria da causa sem incluir o objeto da exceção ou sua mensagem privada.
+
+O host em memória isola os provedores externos de logging. F05 exige o evento e a categoria EnvironmentOptions, código 1, zero aberturas e zero consultas ao provedor de credenciais. Seus subcasos exercitam logging e descarte funcionais, falhas isoladas, falhas simultâneas e indisponibilidade do canal secundário. Conferem a identidade da causa, o conteúdo do diagnóstico e a restauração do estado global. Um processo filho isolado executa o apphost real e confirma o código de saída do sistema operacional. Esses subcasos compartilham o identificador F05 no TRX.
+
+A suíte Api manteve 17/17, a Executor 12/12 e a Full 29/29. As dez rodadas adicionais da Api totalizaram 170/170 execuções. Os limites de cobertura e a distinção entre falha histórica e reprodução controlada estão na [ocorrência DSF-OC-00030](../banco-de-dados/DSF-OC-00030-Ocorrencia-e-Correcao-F05.md).
+
 ## 14. Histórico de revisões
 
 | Revisão | Data | Descrição |
 |---|---|---|
 | 0.1 | 07/12/2026 | Consolidação inicial da arquitetura, matrizes funcionais, manual de execução e evidências de homologação. |
 | 1.0 | 07/12/2026 | Revisão de consistência, compatibilidade com os documentos normativos e aprovação documental. |
+| 1.1 | 08/12/2026 | Complementação F05 da MT.01.03, baseline de 281 testes e referência à DSF-OC-00030. Aguardando revisão manual. |

@@ -11,6 +11,12 @@ A MI00022 é a baseline de trabalho do SQL Server e do PostgreSQL. A ST.01 receb
 
 A ST.02 encontra-se em desenvolvimento, com a ST.02.05.08 — Grupo 05.B homologada definitivamente em 07/12/2026, dentro do escopo funcional estabelecido.
 
+### Modernização da fundação — MT.01.03
+
+O Central Package Management concentra as versões NuGet no arquivo da raiz. Com o SDK .NET 10.0.404 e o alvo net10.0, os grafos anterior e posterior dos 13 projetos inventariados permaneceram idênticos. A correção F05 elevou a regressão de 279/279 para **281/281**. A suíte Api passou em 17/17, a Executor em 12/12 e a Full em 29/29. Dez rodadas consecutivas da Api somaram 170/170 execuções de estabilidade. [Ocorrência DSF-OC-00030](docs/banco-de-dados/DSF-OC-00030-Ocorrencia-e-Correcao-F05.md)
+
+Daniel Santos Ferreira homologou a H.13.06 em 08/12/2026. A MT.01.03 aguarda exclusivamente a auditoria e o encerramento definitivo da H.14. A próxima etapa de modernização é a MT.01.04. [Termo técnico, revisão 1.0](docs/homologacao/DSF-TH-MT0103.md)
+
 ## Arquitetura
 
 - Backend: C# / ASP.NET Core / .NET 10
