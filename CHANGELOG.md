@@ -117,7 +117,7 @@ Os quantitativos das suítes funcionais não devem ser somados indiscriminadamen
 - Encerramento formal da ST.02.05.08 — Grupo 05.B concluído em 07/12/2026.
 - Etapas H.01 a H.15 integralmente homologadas.
 - Aceite definitivo formalizado no [Termo de Homologação DSF-TH-ST020508-05B](docs/homologacao/DSF-TH-ST020508-05B.md).
-- Fechamento Git pendente.
+- Fechamento Git homologado em 07/12/2026, mediante auditoria de segurança, commit consolidado 6f4e0fb e sincronização com origin/develop.
 
 Documentação complementar: [DSF-0008 — Validação de Inicialização da API](docs/desenvolvimento/DSF-0008-Validacao-de-Inicializacao-da-API.md).
 

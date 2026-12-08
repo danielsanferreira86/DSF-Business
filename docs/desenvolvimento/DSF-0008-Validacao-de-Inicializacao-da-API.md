@@ -812,7 +812,9 @@ A ST.02.05.08 — Grupo 05.B encontra-se homologada definitivamente em 07/12/202
 
 O aceite definitivo está formalizado no [Termo de Homologação DSF-TH-ST020508-05B](../homologacao/DSF-TH-ST020508-05B.md).
 
-A homologação da integração real e o fechamento Git permanecem sujeitos a procedimentos independentes.
+O fechamento Git foi concluído e homologado em 07/12/2026, mediante procedimento independente, contemplando auditoria de segurança, commit consolidado 6f4e0fb e confirmação da sincronização com origin/develop.
+
+A homologação da integração real permanece sujeita a procedimento independente e autorização específica, exclusivamente em ambiente TEST.
 
 ## 14. Histórico de revisões
 

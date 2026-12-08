@@ -132,7 +132,7 @@ A homologação funcional isolada não substitui os testes de integração real 
 - Documentação técnica e documentos de acompanhamento integralmente homologados.
 - Parecer técnico definitivo aprovado em 07/12/2026.
 - Encerramento formal concluído em 07/12/2026, conforme Termo de Homologação DSF-TH-ST020508-05B.
-- Fechamento Git pendente de procedimento independente.
+- Fechamento Git homologado em 07/12/2026, com commit 6f4e0fb sincronizado com origin/develop.
 
 ## Situacao
 
@@ -145,7 +145,7 @@ Em desenvolvimento.
 - ST.02.05.08 — Grupo 05.B homologada definitivamente em 07/12/2026.
 - Baseline de regressão automatizada .NET: 279/279 testes aprovados.
 - Integração real da inicialização da API condicionada à autorização específica.
-- Fechamento Git pendente.
+- Fechamento Git concluído e sincronização remota confirmada.
 
 Termo de aceite: [DSF-TH-ST020508-05B — Termo de Homologação Técnica](docs/homologacao/DSF-TH-ST020508-05B.md).
 

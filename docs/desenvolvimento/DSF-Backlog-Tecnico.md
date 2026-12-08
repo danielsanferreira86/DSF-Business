@@ -100,4 +100,4 @@ Os resultados das suítes não devem ser somados indiscriminadamente à regress�
 - Aceite definitivo formalizado em 07/12/2026.
 - [Termo de Homologação DSF-TH-ST020508-05B](../homologacao/DSF-TH-ST020508-05B.md).
 - Integração real da inicialização da API pendente de autorização específica.
-- Fechamento Git pendente de procedimento independente.
+- Fechamento Git homologado em 07/12/2026, com commit 6f4e0fb e sincronização remota confirmada.
