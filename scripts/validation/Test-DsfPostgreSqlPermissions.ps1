@@ -5,21 +5,31 @@
  Versao: 1.1.0
 #>
 param(
-    [ValidateSet('Dev','Test')]
+    [ValidateSet('Dev', 'Test')]
     [string]$Environment = 'Dev'
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-if ($env:OS -ne 'Windows_NT') { throw 'Windows e DPAPI requeridos.' }
+if ($env:OS -ne 'Windows_NT') {
+    throw 'Windows e DPAPI requeridos.'
+}
 $Psql = (Get-Command psql -CommandType Application | Select-Object -First 1).Source
 $EnvName = $Environment.ToLowerInvariant()
 $Database = "dsf_business_$EnvName"
-if ($Database -notin @('dsf_business_dev','dsf_business_test')) { throw 'Banco nao autorizado.' }
-Import-Module -Name (Join-Path $PSScriptRoot '..\common\DsfEnvironmentGuard.psm1') -Force -ErrorAction Stop
-foreach ($name in @('PGHOSTADDR','PGSERVICE','PGOPTIONS')) {
-    if (Test-Path "Env:$name") { throw "DSF-GUARD: Unexpected connection override: $name" }
+if ($Database -notin @('dsf_business_dev', 'dsf_business_test')) {
+    throw 'Banco nao autorizado.'
 }
-$Environment = if ($EnvName -eq 'dev') { 'Dev' } else { 'Test' }
+Import-Module -Name (Join-Path $PSScriptRoot '..\common\DsfEnvironmentGuard.psm1') -Force -ErrorAction Stop
+foreach ($name in @('PGHOSTADDR', 'PGSERVICE', 'PGOPTIONS')) {
+    if (Test-Path "Env:$name") {
+        throw "DSF-GUARD: Unexpected connection override: $name"
+    }
+}
+$Environment = if ($EnvName -eq 'dev') {
+    'Dev'
+} else {
+    'Test'
+}
 Assert-DsfExecutionTarget -Provider PostgreSql -Environment $Environment -Server localhost -Port 5432 -Database $Database -Operation PermissionTest
 $SecretRoot = Join-Path $env:LOCALAPPDATA 'DSF\Business\secrets\postgresql'
 $AppUser = "dsf_${EnvName}_app"
@@ -29,22 +39,34 @@ $Results = [System.Collections.Generic.List[object]]::new()
 $Created = $false
 $Failed = $false
 $CleanupFailed = $false
-if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD','Process')) { throw 'PGPASSWORD preexistente.' }
+if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD', 'Process')) {
+    throw 'PGPASSWORD preexistente.'
+}
 
 function Invoke-DsfPg {
-    param([ValidateSet('migrator','app')][string]$Profile, [string]$Query)
+    param([ValidateSet('migrator', 'app')][string]$Profile, [string]$Query)
     $Username = "dsf_${EnvName}_$Profile"
-    $Role = if ($Profile -eq 'migrator') { 'Migrator' } else { 'App' }
+    $Role = if ($Profile -eq 'migrator') {
+        'Migrator'
+    } else {
+        'App'
+    }
     Assert-DsfExecutionTarget -Provider PostgreSql -Environment $Environment -Server localhost -Port 5432 -Database $Database -Operation PermissionTest
     $Credential = $null
     $Password = $null
-    if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD','Process')) { throw 'PGPASSWORD preexistente.' }
+    if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD', 'Process')) {
+        throw 'PGPASSWORD preexistente.'
+    }
     try {
         $Credential = Import-Clixml -LiteralPath (Join-Path $SecretRoot "$EnvName-$Profile.xml")
-        if ($Credential -isnot [PSCredential] -or $Credential.UserName -cne $Username -or $Credential.Password.Length -eq 0) { throw 'Credencial invalida.' }
+        if ($Credential -isnot [PSCredential] -or
+            $Credential.UserName -cne $Username -or
+            $Credential.Password.Length -eq 0) {
+            throw 'Credencial invalida.'
+        }
         Assert-DsfCredentialIdentity -Environment $Environment -Role $Role -UserName $Credential.UserName
         $Password = $Credential.GetNetworkCredential().Password
-        [Environment]::SetEnvironmentVariable('PGPASSWORD',$Password,'Process')
+        [Environment]::SetEnvironmentVariable('PGPASSWORD', $Password, 'Process')
         $Password = $null
         $Guard = @'
 DO $guard$
@@ -62,20 +84,26 @@ BEGIN
 END;
 $guard$;
 '@
-        $Guard = $Guard.Replace('__DB__',$Database).Replace('__USER__',$Username)
+        $Guard = $Guard.Replace('__DB__', $Database).Replace('__USER__', $Username)
         $Output = & $Psql -h localhost -p 5432 -U $Username -d $Database -w -X -q -t -A -v ON_ERROR_STOP=1 -c $Guard -c $Query
         $Code = $LASTEXITCODE
         return [PSCustomObject]@{ ExitCode = $Code; Output = ($Output -join "`n").Trim() }
     }
     finally {
-        [Environment]::SetEnvironmentVariable('PGPASSWORD',$null,'Process')
+        [Environment]::SetEnvironmentVariable('PGPASSWORD', $null, 'Process')
         $Password = $null
-        if ($Credential -is [PSCredential]) { $Credential.Password.Dispose() }
+        if ($Credential -is [PSCredential]) {
+            $Credential.Password.Dispose()
+        }
     }
 }
 
 function Assert-DsfPg {
-    param([string]$Profile,[string]$Query,[string]$Expected = 'DSF_OK')
+    param(
+        [string]$Profile,
+        [string]$Query,
+        [string]$Expected = 'DSF_OK'
+    )
     $Result = Invoke-DsfPg -Profile $Profile -Query $Query
     if ($Result.ExitCode -ne 0 -or $Result.Output -cne $Expected) {
         throw "Retorno inesperado: codigo=$($Result.ExitCode); obtido=$($Result.Output); esperado=$Expected"
@@ -83,7 +111,13 @@ function Assert-DsfPg {
 }
 
 function Invoke-DsfTest {
-    param([string]$Id,[string]$Profile,[string]$Operation,[string]$Query,[string]$Expected = 'DSF_OK')
+    param(
+        [string]$Id,
+        [string]$Profile,
+        [string]$Operation,
+        [string]$Query,
+        [string]$Expected = 'DSF_OK'
+    )
     $Timer = [Diagnostics.Stopwatch]::StartNew()
     $Status = 'FALHA'
     $Detail = ''
@@ -92,18 +126,37 @@ function Invoke-DsfTest {
         $Status = 'OK'
         $Detail = $Expected
     }
-    catch { $Detail = $_.Exception.Message }
+    catch {
+        $Detail = $_.Exception.Message
+    }
     finally {
         $Timer.Stop()
-        $Results.Add([PSCustomObject]@{ Id=$Id; Perfil=$Profile; Operacao=$Operation; Resultado=$Status; DuracaoMs=$Timer.ElapsedMilliseconds; Detalhe=$Detail })
-        $Color = if ($Status -eq 'OK') { 'Green' } else { 'Red' }
+        $Results.Add([PSCustomObject]@{
+            Id = $Id;
+            Perfil = $Profile;
+            Operacao = $Operation;
+            Resultado = $Status;
+            DuracaoMs = $Timer.ElapsedMilliseconds;
+            Detalhe = $Detail
+        })
+        $Color = if ($Status -eq 'OK') {
+            'Green'
+        } else {
+            'Red'
+        }
         Write-Host "[$Status] $Id - $Operation" -ForegroundColor $Color
     }
-    if ($Status -ne 'OK') { throw "Teste reprovado: $Id - $Detail" }
+    if ($Status -ne 'OK') {
+        throw "Teste reprovado: $Id - $Detail"
+    }
 }
 
 function Invoke-DsfNegative {
-    param([string]$Id,[string]$Operation,[string]$Statement)
+    param(
+        [string]$Id,
+        [string]$Operation,
+        [string]$Statement
+    )
     # Catch only insufficient_privilege. All other errors fail the test.
     # Explicit rollback also reverses any unexpectedly successful operation.
     $Query = @'
@@ -119,7 +172,7 @@ SELECT CASE WHEN current_setting('dsf.validation_result', true) = '42501'
     THEN 'DSF_DENIED|42501' ELSE 'DSF_UNEXPECTED_SUCCESS' END;
 ROLLBACK;
 '@
-    $Query = $Query.Replace('__STATEMENT__',$Statement.Replace("'","''"))
+    $Query = $Query.Replace('__STATEMENT__', $Statement.Replace("'", "''"))
     Invoke-DsfTest -Id $Id -Profile app -Operation $Operation -Query $Query -Expected 'DSF_DENIED|42501'
 }
 
@@ -163,16 +216,28 @@ finally {
             Assert-DsfPg migrator "DROP TABLE IF EXISTS $Schema.teste_ddl, $Schema.teste_restrito, $Schema.teste_permissao; DROP SCHEMA $Schema; SELECT 'DSF_OK';"
             Write-Host '[OK] Objetos removidos.' -ForegroundColor Green
         }
-        catch { $CleanupFailed = $true; Write-Host "[FALHA] Limpeza: $($_.Exception.Message)" -ForegroundColor Red }
+        catch {
+            $CleanupFailed = $true;
+            Write-Host "[FALHA] Limpeza: $($_.Exception.Message)" -ForegroundColor Red
+        }
     }
 }
 $Approved = @($Results | Where-Object Resultado -eq 'OK').Count
 $Rejected = @($Results | Where-Object Resultado -eq 'FALHA').Count
-$Results | Format-Table Id,Perfil,Operacao,Resultado,DuracaoMs -AutoSize
+$Results | Format-Table Id, Perfil, Operacao, Resultado, DuracaoMs -AutoSize
 Write-Host "Previstos: 20 | Executados: $($Results.Count) | Aprovados: $Approved | Falhas: $Rejected"
-if ($Rejected -gt 0) { $Results | Where-Object Resultado -eq 'FALHA' | Format-List }
-if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD','Process')) { Write-Host '[FALHA] PGPASSWORD residual.'; exit 1 }
+if ($Rejected -gt 0) {
+    $Results | Where-Object Resultado -eq 'FALHA' | Format-List
+}
+if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD', 'Process')) {
+    Write-Host '[FALHA] PGPASSWORD residual.';
+    exit 1
+}
 Write-Host '[OK] PGPASSWORD ausente.' -ForegroundColor Green
-if ($Failed -or $CleanupFailed -or $Approved -ne 20) { exit 1 }
+if ($Failed -or
+    $CleanupFailed -or
+    $Approved -ne 20) {
+    exit 1
+}
 Write-Host 'TODOS OS TESTES APROVADOS.' -ForegroundColor Green
 exit 0

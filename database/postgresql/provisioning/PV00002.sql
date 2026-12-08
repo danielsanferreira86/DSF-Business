@@ -1,4 +1,3 @@
-
 /*
 ============================================================
  DSF BUSINESS STARTER KIT
@@ -20,7 +19,7 @@
 -- Conectar ao banco administrativo postgres.
 
 SELECT
-    current_database() AS banco_conectado,
+current_database() AS banco_conectado,
     EXISTS (
         SELECT 1
         FROM pg_database
@@ -33,11 +32,11 @@ SELECT
 -- Manter o Auto-commit habilitado.
 
 CREATE DATABASE dsf_business_test
-    WITH
-    TEMPLATE = template0
-    ENCODING = 'UTF8'
-    LOCALE_PROVIDER = icu
-    ICU_LOCALE = 'pt-BR';
+WITH
+TEMPLATE = template0
+ENCODING = 'UTF8'
+LOCALE_PROVIDER = icu
+ICU_LOCALE = 'pt-BR';
 
 -- ETAPA 3: Validacao do provisionamento
 

@@ -1,5 +1,9 @@
 {
-  "revision": "MI00010",
+  "revision": "MI00022",
+  "loginCheck": {
+    "sqlserver": "(datalength([login])>(0) AND CONVERT([varbinary](200),translate(([login]) collate Latin1_General_100_BIN2,N'abcdefghijklmnopqrstuvwxyz0123456789._-',replicate(N'a',(39))))=CONVERT([varbinary](200),replicate(N'a',datalength([login])/(2))))",
+    "postgresql": "CHECK (((char_length((login)::text) > 0) AND (translate((login)::text, 'abcdefghijklmnopqrstuvwxyz0123456789._-'::text, ''::text) = (''::text COLLATE \"C\"))))"
+  },
   "tables": {
     "core.implantacao": {
       "id": {
@@ -1477,6 +1481,18 @@
         "nullable": false,
         "identity": false,
         "rule": "NN, default 1"
+      },
+      "pais_iso2": {
+        "type": "VARCHAR(2)",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK composta"
+      },
+      "estado_chave": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "Chave normalizada: estado ou zero"
       }
     },
     "cadastro.pessoa": {
@@ -1613,6 +1629,12 @@
         "nullable": true,
         "identity": false,
         "rule": "Opcional/condicional"
+      },
+      "tipo_pessoa": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, discriminador de subtipo"
       }
     },
     "cadastro.pessoa_juridica": {
@@ -1657,6 +1679,12 @@
         "nullable": true,
         "identity": false,
         "rule": "Opcional, FK → `cadastro.natureza_juridica`"
+      },
+      "tipo_pessoa": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, discriminador de subtipo"
       }
     },
     "cadastro.pessoa_endereco": {
@@ -1975,6 +2003,24 @@
         "nullable": false,
         "identity": false,
         "rule": "NN, default 1"
+      },
+      "organizacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK composta"
+      },
+      "estrategia_unicidade": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "NN, FK composta"
+      },
+      "estado_emissor_chave": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "Chave normalizada: estado ou zero"
       }
     },
     "cadastro.pessoa_relacionamento": {
@@ -3929,6 +3975,12 @@
         "nullable": false,
         "identity": false,
         "rule": "NN, default 1"
+      },
+      "posicao_administrativa": {
+        "type": "SMALLINT",
+        "nullable": true,
+        "identity": false,
+        "rule": "Opcional; posicao administrativa conforme categoria e situacao"
       }
     },
     "seguranca.perfil": {
@@ -4631,10 +4683,14 @@
         "rule": "NN"
       },
       "token_hash": {
-        "type": "VARCHAR(500)",
+        "type": "Digest SHA-256",
+        "providerTypes": {
+          "sqlserver": "VARBINARY(32)",
+          "postgresql": "BYTEA"
+        },
         "nullable": false,
         "identity": false,
-        "rule": "NN"
+        "rule": "Binario, exatamente 32 bytes, unico"
       },
       "criado_em_utc": {
         "type": "Instante UTC",
@@ -5003,6 +5059,94 @@
         "nullable": false,
         "identity": false,
         "rule": "NN, default 1"
+      }
+    },
+    "core.controle_catalogo_modulo": {
+      "id": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "Singleton transacional"
+      },
+      "versao": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "Serializacao de escritas"
+      }
+    },
+    "core.modulo_capacidade": {
+      "modulo_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "PK composta, FK modulo"
+      },
+      "capacidade_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "PK composta, FK capacidade"
+      }
+    },
+    "core.identidade_ambiente": {
+      "id": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "Singleton do ambiente"
+      },
+      "uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "Identidade externa esperada"
+      }
+    },
+    "auditoria.contexto_transacao": {
+      "correlacao_uuid": {
+        "type": "UUID",
+        "nullable": false,
+        "identity": false,
+        "rule": "PK correlacao"
+      },
+      "transacao_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "Transacao do servidor"
+      },
+      "conexao_id": {
+        "type": "INTEGER",
+        "nullable": false,
+        "identity": false,
+        "rule": "Conexao do servidor"
+      },
+      "identidade_tecnica": {
+        "type": "VARCHAR(128)",
+        "nullable": false,
+        "identity": false,
+        "rule": "Principal observado"
+      },
+      "criado_em_utc": {
+        "type": "Instante UTC",
+        "nullable": false,
+        "identity": false,
+        "rule": "Instante da abertura"
+      }
+    },
+    "core.perfil_capacidade": {
+      "perfil_implantacao": {
+        "type": "SMALLINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "PK composta, perfil"
+      },
+      "capacidade_id": {
+        "type": "BIGINT",
+        "nullable": false,
+        "identity": false,
+        "rule": "PK composta, FK capacidade"
       }
     }
   }

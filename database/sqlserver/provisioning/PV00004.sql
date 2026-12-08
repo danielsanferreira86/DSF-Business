@@ -1,4 +1,3 @@
-
 /*
 ============================================================
  DSF BUSINESS STARTER KIT
@@ -32,13 +31,13 @@ IF (
         N'dsf_business_dev',
         N'dsf_business_test'
     )
-      AND state_desc = 'ONLINE'
-      AND is_read_only = 0
+        AND state_desc = 'ONLINE'
+        AND is_read_only = 0
 ) <> 2
 BEGIN
-    THROW 50005,
-        'Bancos DEV e TEST indisponiveis.',
-        1;
+        THROW 50005,
+            'Bancos DEV e TEST indisponiveis.',
+            1;
 END;
 
 BEGIN TRY
@@ -51,18 +50,18 @@ BEGIN TRY
     BEGIN
         CREATE LOGIN [dsf_dev_migrator]
         WITH PASSWORD = '$(DSF_DEV_MIGRATOR_PASSWORD)',
-             DEFAULT_DATABASE = [dsf_business_dev],
-             CHECK_POLICY = ON,
-             CHECK_EXPIRATION = OFF;
+            DEFAULT_DATABASE = [dsf_business_dev],
+            CHECK_POLICY = ON,
+            CHECK_EXPIRATION = OFF;
     END;
 
     IF SUSER_ID(N'dsf_dev_app') IS NULL
     BEGIN
         CREATE LOGIN [dsf_dev_app]
         WITH PASSWORD = '$(DSF_DEV_APP_PASSWORD)',
-             DEFAULT_DATABASE = [dsf_business_dev],
-             CHECK_POLICY = ON,
-             CHECK_EXPIRATION = OFF;
+            DEFAULT_DATABASE = [dsf_business_dev],
+            CHECK_POLICY = ON,
+            CHECK_EXPIRATION = OFF;
     END;
 
     -- 2. Logins de testes
@@ -71,18 +70,18 @@ BEGIN TRY
     BEGIN
         CREATE LOGIN [dsf_test_migrator]
         WITH PASSWORD = '$(DSF_TEST_MIGRATOR_PASSWORD)',
-             DEFAULT_DATABASE = [dsf_business_test],
-             CHECK_POLICY = ON,
-             CHECK_EXPIRATION = OFF;
+            DEFAULT_DATABASE = [dsf_business_test],
+            CHECK_POLICY = ON,
+            CHECK_EXPIRATION = OFF;
     END;
 
     IF SUSER_ID(N'dsf_test_app') IS NULL
     BEGIN
         CREATE LOGIN [dsf_test_app]
         WITH PASSWORD = '$(DSF_TEST_APP_PASSWORD)',
-             DEFAULT_DATABASE = [dsf_business_test],
-             CHECK_POLICY = ON,
-             CHECK_EXPIRATION = OFF;
+            DEFAULT_DATABASE = [dsf_business_test],
+            CHECK_POLICY = ON,
+            CHECK_EXPIRATION = OFF;
     END;
 
     -- 3. Usuarios e roles DEV
@@ -90,32 +89,32 @@ BEGIN TRY
     USE [dsf_business_dev];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_migrator') IS NULL
-        CREATE ROLE [dsf_migrator];
+    CREATE ROLE [dsf_migrator];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_app') IS NULL
-        CREATE ROLE [dsf_app];
+    CREATE ROLE [dsf_app];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_dev_migrator') IS NULL
-        CREATE USER [dsf_dev_migrator]
-            FOR LOGIN [dsf_dev_migrator];
+    CREATE USER [dsf_dev_migrator]
+    FOR LOGIN [dsf_dev_migrator];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_dev_app') IS NULL
-        CREATE USER [dsf_dev_app]
-            FOR LOGIN [dsf_dev_app];
+    CREATE USER [dsf_dev_app]
+    FOR LOGIN [dsf_dev_app];
 
     IF IS_ROLEMEMBER(
         N'dsf_migrator',
         N'dsf_dev_migrator'
     ) <> 1
-        ALTER ROLE [dsf_migrator]
-            ADD MEMBER [dsf_dev_migrator];
+    ALTER ROLE [dsf_migrator]
+    ADD MEMBER [dsf_dev_migrator];
 
     IF IS_ROLEMEMBER(
         N'dsf_app',
         N'dsf_dev_app'
     ) <> 1
-        ALTER ROLE [dsf_app]
-            ADD MEMBER [dsf_dev_app];
+    ALTER ROLE [dsf_app]
+    ADD MEMBER [dsf_dev_app];
 
     GRANT CONNECT TO [dsf_migrator];
     GRANT CONNECT TO [dsf_app];
@@ -131,32 +130,32 @@ BEGIN TRY
     USE [dsf_business_test];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_migrator') IS NULL
-        CREATE ROLE [dsf_migrator];
+    CREATE ROLE [dsf_migrator];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_app') IS NULL
-        CREATE ROLE [dsf_app];
+    CREATE ROLE [dsf_app];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_test_migrator') IS NULL
-        CREATE USER [dsf_test_migrator]
-            FOR LOGIN [dsf_test_migrator];
+    CREATE USER [dsf_test_migrator]
+    FOR LOGIN [dsf_test_migrator];
 
     IF DATABASE_PRINCIPAL_ID(N'dsf_test_app') IS NULL
-        CREATE USER [dsf_test_app]
-            FOR LOGIN [dsf_test_app];
+    CREATE USER [dsf_test_app]
+    FOR LOGIN [dsf_test_app];
 
     IF IS_ROLEMEMBER(
         N'dsf_migrator',
         N'dsf_test_migrator'
     ) <> 1
-        ALTER ROLE [dsf_migrator]
-            ADD MEMBER [dsf_test_migrator];
+    ALTER ROLE [dsf_migrator]
+    ADD MEMBER [dsf_test_migrator];
 
     IF IS_ROLEMEMBER(
         N'dsf_app',
         N'dsf_test_app'
     ) <> 1
-        ALTER ROLE [dsf_app]
-            ADD MEMBER [dsf_test_app];
+    ALTER ROLE [dsf_app]
+    ADD MEMBER [dsf_test_app];
 
     GRANT CONNECT TO [dsf_migrator];
     GRANT CONNECT TO [dsf_app];
@@ -175,7 +174,7 @@ END TRY
 BEGIN CATCH
 
     IF XACT_STATE() <> 0
-        ROLLBACK TRANSACTION;
+    ROLLBACK TRANSACTION;
 
     THROW;
 

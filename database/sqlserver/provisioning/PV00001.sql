@@ -1,4 +1,3 @@
-
 /*
 ============================================================
  DSF BUSINESS STARTER KIT
@@ -27,19 +26,19 @@ IF NOT EXISTS (
     WHERE name = N'Latin1_General_100_CI_AS_SC'
 )
 BEGIN
-    THROW 50001,
-        'Collation obrigatoria indisponivel.',
-        1;
+        THROW 50001,
+            'Collation obrigatoria indisponivel.',
+            1;
 END;
 
 IF DB_ID(N'dsf_business_dev') IS NULL
 BEGIN
     CREATE DATABASE [dsf_business_dev]
-        COLLATE Latin1_General_100_CI_AS_SC;
+    COLLATE Latin1_General_100_CI_AS_SC;
 
     -- Desabilita o fechamento automatico do banco.
     ALTER DATABASE [dsf_business_dev]
-        SET AUTO_CLOSE OFF;
+    SET AUTO_CLOSE OFF;
 
     PRINT 'Banco dsf_business_dev criado.';
 END
@@ -52,13 +51,13 @@ IF NOT EXISTS (
     SELECT 1
     FROM sys.databases
     WHERE name = N'dsf_business_dev'
-      AND state_desc = 'ONLINE'
-      AND collation_name = N'Latin1_General_100_CI_AS_SC'
+        AND state_desc = 'ONLINE'
+        AND collation_name = N'Latin1_General_100_CI_AS_SC'
 )
 BEGIN
-    THROW 50002,
-        'Banco indisponivel ou com configuracao divergente.',
-        1;
+        THROW 50002,
+            'Banco indisponivel ou com configuracao divergente.',
+            1;
 END;
 
 SELECT

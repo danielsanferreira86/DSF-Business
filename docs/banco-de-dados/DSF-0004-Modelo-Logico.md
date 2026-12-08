@@ -1181,7 +1181,7 @@ ST.01.05.12 — baseline para conferência. Não é DDL nem homologação físic
 | `sessao_id` | BIGINT | Opcional, FK → `seguranca.usuario_sessao` |
 | `token_anterior_id` | BIGINT | Opcional, FK → `seguranca.usuario_token` |
 | `tipo_token` | SMALLINT | NN |
-| `token_hash` | VARCHAR(500) | NN |
+| `token_hash` | VARBINARY(32) / BYTEA | NN, SHA-256 binario de 32 bytes, unico |
 | `criado_em_utc` | Instante UTC | NN |
 | `expira_em_utc` | Instante UTC | NN |
 | `utilizado_em_utc` | Instante UTC | Opcional/condicional |

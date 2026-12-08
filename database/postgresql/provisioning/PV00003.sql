@@ -1,4 +1,3 @@
-
 /*
 ============================================================
  DSF BUSINESS STARTER KIT
@@ -27,26 +26,26 @@ BEGIN
         'dsf_business_test'
     ) THEN
         RAISE EXCEPTION
-            'Banco nao autorizado: %',
+        'Banco nao autorizado: %',
             current_database();
     END IF;
 
     IF current_setting('server_version_num')::INTEGER
-        < 180000 THEN
+    < 180000 THEN
         RAISE EXCEPTION
-            'Versao do PostgreSQL incompativel.';
+        'Versao do PostgreSQL incompativel.';
     END IF;
 
     IF NOT EXISTS (
         SELECT 1
         FROM pg_database
         WHERE datname = current_database()
-          AND pg_encoding_to_char(encoding) = 'UTF8'
-          AND datlocprovider = 'i'
-          AND datlocale = 'pt-BR'
+            AND pg_encoding_to_char(encoding) = 'UTF8'
+            AND datlocprovider = 'i'
+            AND datlocale = 'pt-BR'
     ) THEN
         RAISE EXCEPTION
-            'Configuracao regional divergente.';
+        'Configuracao regional divergente.';
     END IF;
 
     IF (
@@ -55,7 +54,7 @@ BEGIN
         WHERE name IN ('unaccent', 'pg_trgm')
     ) <> 2 THEN
         RAISE EXCEPTION
-            'Extensoes obrigatorias indisponiveis.';
+        'Extensoes obrigatorias indisponiveis.';
     END IF;
 END;
 $$;
@@ -67,10 +66,10 @@ CREATE SCHEMA IF NOT EXISTS extensoes;
 -- 3. Instalacao das extensoes
 
 CREATE EXTENSION IF NOT EXISTS unaccent
-    WITH SCHEMA extensoes;
+WITH SCHEMA extensoes;
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm
-    WITH SCHEMA extensoes;
+WITH SCHEMA extensoes;
 
 -- 4. Validacao da localizacao das extensoes
 
@@ -80,12 +79,12 @@ BEGIN
         SELECT COUNT(*)
         FROM pg_extension e
         JOIN pg_namespace n
-          ON n.oid = e.extnamespace
+            ON n.oid = e.extnamespace
         WHERE e.extname IN ('unaccent', 'pg_trgm')
-          AND n.nspname = 'extensoes'
+            AND n.nspname = 'extensoes'
     ) <> 2 THEN
         RAISE EXCEPTION
-            'Extensoes instaladas em schema divergente.';
+        'Extensoes instaladas em schema divergente.';
     END IF;
 END;
 $$;
@@ -109,7 +108,7 @@ COMMIT;
 -- 6. Validacao final
 
 SELECT
-    current_database() AS banco,
+current_database() AS banco,
     current_setting('server_encoding') AS encoding,
     current_setting('TimeZone') AS fuso_horario;
 

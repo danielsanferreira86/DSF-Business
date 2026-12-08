@@ -31,7 +31,7 @@ if ($env:OS -ne "Windows_NT") {
 $SqlCmd = Get-Command sqlcmd `
     -CommandType Application `
     -ErrorAction Stop |
-    Select-Object -First 1
+Select-Object -First 1
 
 $Instance = ".\SQLEXPRESS"
 $EnvironmentName = $Environment.ToLowerInvariant()
@@ -82,8 +82,8 @@ $CleanupFailed = $false
 $ExecutionFailed = $false
 
 if ($null -ne [System.Environment]::GetEnvironmentVariable(
-    "SQLCMDPASSWORD", "Process"
-)) {
+        "SQLCMDPASSWORD", "Process"
+    )) {
     throw "SQLCMDPASSWORD ja esta definida."
 }
 
@@ -103,7 +103,11 @@ function Invoke-DsfSql {
 
     Assert-DsfExecutionTarget -Provider SqlServer -Environment $Environment `
         -Server $Instance -Database $Database -Operation PermissionTest
-    $GuardRole = if ($Profile -eq 'migrator') { 'Migrator' } else { 'App' }
+    $GuardRole = if ($Profile -eq 'migrator') {
+        'Migrator'
+    } else {
+        'App'
+    }
     $Username = "dsf_${EnvironmentName}_${Profile}"
 
     $CredentialPath = Join-Path $SecretRoot `
@@ -113,8 +117,8 @@ function Invoke-DsfSql {
     $Password = $null
 
     if ($null -ne [System.Environment]::GetEnvironmentVariable(
-        "SQLCMDPASSWORD", "Process"
-    )) {
+            "SQLCMDPASSWORD", "Process"
+        )) {
         throw "SQLCMDPASSWORD ja esta definida."
     }
 
@@ -194,9 +198,8 @@ IF CASE WHEN IS_SRVROLEMEMBER('sysadmin') = 0
 
         return [PSCustomObject]@{
             ExitCode = $ExitCode
-            Output   = ($Output -join "`n").Trim()
+            Output = ($Output -join "`n").Trim()
         }
-
     }
     finally {
 
@@ -232,19 +235,27 @@ function Add-DsfResult {
         [long]$Duration
     )
 
-    $Status = if ($Approved) { "OK" } else { "FALHA" }
+    $Status = if ($Approved) {
+        "OK"
+    } else {
+        "FALHA"
+    }
 
     $Results.Add([PSCustomObject]@{
-        Id        = $Id
-        Perfil    = $Profile
-        Operacao  = $Operation
-        Esperado  = $Expected
-        Obtido    = $Actual
-        Resultado = $Status
-        DuracaoMs = $Duration
-    })
+            Id = $Id
+            Perfil = $Profile
+            Operacao = $Operation
+            Esperado = $Expected
+            Obtido = $Actual
+            Resultado = $Status
+            DuracaoMs = $Duration
+        })
 
-    $Color = if ($Approved) { "Green" } else { "Red" }
+    $Color = if ($Approved) {
+        "Green"
+    } else {
+        "Red"
+    }
 
     Write-Host "[$Status] $Id - $Operation" `
         -ForegroundColor $Color
@@ -288,7 +299,6 @@ function Invoke-DsfPositiveTest {
         if (-not $Approved) {
             throw "Teste positivo reprovado: $Id"
         }
-
     }
     finally {
         $Timer.Stop()
@@ -368,7 +378,6 @@ END CATCH;
         if (-not $Approved) {
             throw "Teste negativo reprovado: $Id"
         }
-
     }
     finally {
         $Timer.Stop()
@@ -729,7 +738,6 @@ SELECT 'DSF_OK';
         -Operation "Bloquear INSERT restrito" `
         -Statement "INSERT INTO [$Schema].[teste_restrito] VALUES (1, N'Teste');" `
         -AllowedErrors @(229)
-
 }
 catch {
 
@@ -738,7 +746,6 @@ catch {
     Write-Host ""
     Write-Host "[FALHA] $($_.Exception.Message)" `
         -ForegroundColor Red
-
 }
 finally {
 
@@ -774,7 +781,6 @@ SELECT 'DSF_OK';
 
             Write-Host "[OK] Objetos removidos." `
                 -ForegroundColor Green
-
         }
         catch {
 
@@ -804,12 +810,12 @@ Write-Host " RESULTADO CONSOLIDADO"
 Write-Host "================================================"
 
 $Results |
-    Format-Table `
+Format-Table `
         Id,
-        Perfil,
-        Operacao,
-        Resultado,
-        DuracaoMs `
+Perfil,
+Operacao,
+Resultado,
+DuracaoMs `
         -AutoSize
 
 Write-Host "Previstos  : 20"
@@ -820,13 +826,13 @@ Write-Host "Falhas     : $Failed"
 if ($Failed -gt 0) {
 
     $Results |
-        Where-Object { $_.Resultado -eq "FALHA" } |
-        Format-List
+    Where-Object { $_.Resultado -eq "FALHA" } |
+    Format-List
 }
 
 if ($null -ne [System.Environment]::GetEnvironmentVariable(
-    "SQLCMDPASSWORD", "Process"
-)) {
+        "SQLCMDPASSWORD", "Process"
+    )) {
     Write-Host "[FALHA] Variavel nao removida." `
         -ForegroundColor Red
 

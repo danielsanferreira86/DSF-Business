@@ -1,4 +1,3 @@
-
 /*
 ============================================================
  DSF BUSINESS STARTER KIT
@@ -30,64 +29,64 @@ IF (
         N'dsf_business_dev',
         N'dsf_business_test'
     )
-      AND state_desc = 'ONLINE'
-      AND collation_name = N'Latin1_General_100_CI_AS_SC'
-      AND is_read_only = 0
+        AND state_desc = 'ONLINE'
+        AND collation_name = N'Latin1_General_100_CI_AS_SC'
+        AND is_read_only = 0
 ) <> 2
 BEGIN
-    THROW 50003,
-        'Bancos obrigatorios ausentes ou divergentes.',
-        1;
+        THROW 50003,
+            'Bancos obrigatorios ausentes ou divergentes.',
+            1;
 END;
 
 IF CONVERT(INT, SERVERPROPERTY('ProductMajorVersion')) < 17
 BEGIN
-    THROW 50004,
-        'Versao do SQL Server incompativel.',
-        1;
+        THROW 50004,
+            'Versao do SQL Server incompativel.',
+            1;
 END;
 
 -- 2. Banco de desenvolvimento
 
 ALTER DATABASE [dsf_business_dev]
-    SET COMPATIBILITY_LEVEL = 170;
+SET COMPATIBILITY_LEVEL = 170;
 
 ALTER DATABASE [dsf_business_dev]
-    SET RECOVERY SIMPLE;
+SET RECOVERY SIMPLE;
 
 ALTER DATABASE [dsf_business_dev]
-    SET AUTO_CLOSE OFF;
+SET AUTO_CLOSE OFF;
 
 ALTER DATABASE [dsf_business_dev]
-    SET AUTO_SHRINK OFF;
+SET AUTO_SHRINK OFF;
 
 ALTER DATABASE [dsf_business_dev]
-    SET AUTO_CREATE_STATISTICS ON;
+SET AUTO_CREATE_STATISTICS ON;
 
 ALTER DATABASE [dsf_business_dev]
-    SET AUTO_UPDATE_STATISTICS ON;
+SET AUTO_UPDATE_STATISTICS ON;
 
 PRINT 'Configuracoes DEV aplicadas.';
 
 -- 3. Banco de testes
 
 ALTER DATABASE [dsf_business_test]
-    SET COMPATIBILITY_LEVEL = 170;
+SET COMPATIBILITY_LEVEL = 170;
 
 ALTER DATABASE [dsf_business_test]
-    SET RECOVERY SIMPLE;
+SET RECOVERY SIMPLE;
 
 ALTER DATABASE [dsf_business_test]
-    SET AUTO_CLOSE OFF;
+SET AUTO_CLOSE OFF;
 
 ALTER DATABASE [dsf_business_test]
-    SET AUTO_SHRINK OFF;
+SET AUTO_SHRINK OFF;
 
 ALTER DATABASE [dsf_business_test]
-    SET AUTO_CREATE_STATISTICS ON;
+SET AUTO_CREATE_STATISTICS ON;
 
 ALTER DATABASE [dsf_business_test]
-    SET AUTO_UPDATE_STATISTICS ON;
+SET AUTO_UPDATE_STATISTICS ON;
 
 PRINT 'Configuracoes TEST aplicadas.';
 

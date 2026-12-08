@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\DSF.Business.Domain\DSF.Business.Domain.csproj" />
+        <ProjectReference Include="..\DSF.Business.Application\DSF.Business.Application.csproj" />
+        <ProjectReference Include="..\..\Core\DSF.Core.Infrastructure\DSF.Core.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+    </ItemGroup>
+
+</Project>

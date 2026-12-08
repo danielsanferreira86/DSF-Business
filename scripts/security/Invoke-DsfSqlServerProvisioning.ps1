@@ -73,8 +73,8 @@ foreach ($Item in $Credentials) {
     }
 
     if ($null -ne [Environment]::GetEnvironmentVariable(
-        $Item.Variable, "Process"
-    )) {
+            $Item.Variable, "Process"
+        )) {
         throw "Variavel preexistente: $($Item.Variable)"
     }
 }
@@ -125,7 +125,6 @@ try {
             Write-Host `
                 "[OK] Credencial carregada: $($Item.Username)" `
                 -ForegroundColor Green
-
         }
         finally {
             $Password = $null
@@ -157,7 +156,6 @@ try {
     Write-Host ""
     Write-Host "[OK] PV00004 executado." `
         -ForegroundColor Green
-
 }
 finally {
 

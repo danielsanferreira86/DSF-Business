@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\DSF.Core.Domain\DSF.Core.Domain.csproj" />
+        <ProjectReference Include="..\DSF.Core.Application\DSF.Core.Application.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Configuracao e injecao de dependencias -->
+
+        <PackageReference Include="Microsoft.Extensions.Options" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+
+        <!-- Persistencia multibanco -->
+
+        <PackageReference Include="Dapper" />
+        <PackageReference Include="Microsoft.Data.SqlClient" />
+        <PackageReference Include="Npgsql" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="DSF.Core.Infrastructure.Tests" />
+    </ItemGroup>
+
+</Project>

@@ -32,9 +32,11 @@ if ($env:OS -ne "Windows_NT") {
 }
 
 if ($Provider -in @("All", "PostgreSql")) {
-foreach ($name in @('PGHOSTADDR','PGSERVICE','PGOPTIONS')) {
-    if (Test-Path "Env:$name") { throw "DSF-GUARD: Unexpected connection override: $name" }
-}
+    foreach ($name in @('PGHOSTADDR', 'PGSERVICE', 'PGOPTIONS')) {
+        if (Test-Path "Env:$name") {
+            throw "DSF-GUARD: Unexpected connection override: $name"
+        }
+    }
 }
 
 Import-Module -Name (Join-Path $PSScriptRoot '..\common\DsfEnvironmentGuard.psm1') -Force -ErrorAction Stop
@@ -58,14 +60,54 @@ $AllowedDatabases = @(
 )
 
 $Tests = @(
-    @{ Id = "TC01"; Provider = "SqlServer"; Environment = "Dev"; Profile = "migrator" },
-    @{ Id = "TC02"; Provider = "SqlServer"; Environment = "Dev"; Profile = "app" },
-    @{ Id = "TC03"; Provider = "SqlServer"; Environment = "Test"; Profile = "migrator" },
-    @{ Id = "TC04"; Provider = "SqlServer"; Environment = "Test"; Profile = "app" },
-    @{ Id = "TC05"; Provider = "PostgreSql"; Environment = "Dev"; Profile = "migrator" },
-    @{ Id = "TC06"; Provider = "PostgreSql"; Environment = "Dev"; Profile = "app" },
-    @{ Id = "TC07"; Provider = "PostgreSql"; Environment = "Test"; Profile = "migrator" },
-    @{ Id = "TC08"; Provider = "PostgreSql"; Environment = "Test"; Profile = "app" }
+    @{
+        Id = "TC01";
+        Provider = "SqlServer";
+        Environment = "Dev";
+        Profile = "migrator"
+    },
+    @{
+        Id = "TC02";
+        Provider = "SqlServer";
+        Environment = "Dev";
+        Profile = "app"
+    },
+    @{
+        Id = "TC03";
+        Provider = "SqlServer";
+        Environment = "Test";
+        Profile = "migrator"
+    },
+    @{
+        Id = "TC04";
+        Provider = "SqlServer";
+        Environment = "Test";
+        Profile = "app"
+    },
+    @{
+        Id = "TC05";
+        Provider = "PostgreSql";
+        Environment = "Dev";
+        Profile = "migrator"
+    },
+    @{
+        Id = "TC06";
+        Provider = "PostgreSql";
+        Environment = "Dev";
+        Profile = "app"
+    },
+    @{
+        Id = "TC07";
+        Provider = "PostgreSql";
+        Environment = "Test";
+        Profile = "migrator"
+    },
+    @{
+        Id = "TC08";
+        Provider = "PostgreSql";
+        Environment = "Test";
+        Profile = "app"
+    }
 )
 
 $SelectedTests = @(
@@ -86,21 +128,21 @@ if ($Provider -in @("All", "SqlServer")) {
     $SqlCmd = Get-Command sqlcmd `
         -CommandType Application `
         -ErrorAction Stop |
-        Select-Object -First 1
+    Select-Object -First 1
 }
 
 if ($Provider -in @("All", "PostgreSql")) {
     $Psql = Get-Command psql `
         -CommandType Application `
         -ErrorAction Stop |
-        Select-Object -First 1
+    Select-Object -First 1
 }
 
 foreach ($Variable in @("SQLCMDPASSWORD", "PGPASSWORD")) {
 
     if ($null -ne [System.Environment]::GetEnvironmentVariable(
-        $Variable, "Process"
-    )) {
+            $Variable, "Process"
+        )) {
         throw "Variavel preexistente: $Variable"
     }
 }
@@ -201,9 +243,17 @@ foreach ($Test in $SelectedTests) {
             throw "Arquivo de credencial nao localizado."
         }
 
-        $GuardRole = if ($Test.Profile -eq 'migrator') { 'Migrator' } else { 'App' }
+        $GuardRole = if ($Test.Profile -eq 'migrator') {
+            'Migrator'
+        } else {
+            'App'
+        }
         if ($Test.Provider -eq "SqlServer") {
-            $GuardRole = if ($Test.Profile -eq 'migrator') { 'Migrator' } else { 'App' }
+            $GuardRole = if ($Test.Profile -eq 'migrator') {
+                'Migrator'
+            } else {
+                'App'
+            }
             Assert-DsfExecutionTarget -Provider SqlServer -Environment $Test.Environment `
                 -Server $SqlServerInstance -Database $Database -Operation Connection
         } else {
@@ -260,7 +310,6 @@ foreach ($Test in $SelectedTests) {
                 -Q $SqlServerQuery
 
             $ExitCode = $LASTEXITCODE
-
         }
         else {
 
@@ -303,7 +352,7 @@ foreach ($Test in $SelectedTests) {
 
         if ($Test.Provider -eq "SqlServer") {
             $Fields = @($Actual.Split('|'))
-            if ($Fields.Count -ne 5 -or $Fields[4] -cnotin @('0','1')) {
+            if ($Fields.Count -ne 5 -or $Fields[4] -cnotin @('0', '1')) {
                 throw "DSF-GUARD: Invalid SQL Server identity response."
             }
             Assert-DsfConnectedEnvironment -Provider SqlServer -Environment $Test.Environment `
@@ -314,19 +363,19 @@ foreach ($Test in $SelectedTests) {
         }
         else {
             $Fields = @($Actual.Split('|'))
-            if ($Fields.Count -ne 5 -or $Fields[4] -cnotin @('0','1')) { throw 'DSF-GUARD: Invalid PostgreSQL identity response.' }
+            if ($Fields.Count -ne 5 -or $Fields[4] -cnotin @('0', '1')) {
+                throw 'DSF-GUARD: Invalid PostgreSQL identity response.'
+            }
             Assert-DsfConnectedEnvironment -Provider PostgreSql -Environment $Test.Environment -Server localhost -Port 5432 -Database $Fields[0] -Operation Connection -Role $GuardRole -SessionUser $Fields[1] -CurrentUser $Fields[2] -IsPrivileged ($Fields[4] -ceq '1') -ObservedServer $Fields[3] -ExpectedServerIdentity 'local:5432'
         }
 
         $Status = "OK"
         $Detail = "Banco e identidade confirmados."
-
     }
     catch {
 
         $Status = "FALHA"
         $Detail = $_.Exception.Message
-
     }
     finally {
 
@@ -353,21 +402,20 @@ foreach ($Test in $SelectedTests) {
     }
 
     $Results += [PSCustomObject]@{
-        Id         = $Test.Id
-        Provedor   = $Test.Provider
-        Ambiente   = $Test.Environment
-        Banco      = $Database
-        Usuario    = $Username
-        Resultado  = $Status
-        DuracaoMs  = $Timer.ElapsedMilliseconds
-        Detalhe    = $Detail
+        Id = $Test.Id
+        Provedor = $Test.Provider
+        Ambiente = $Test.Environment
+        Banco = $Database
+        Usuario = $Username
+        Resultado = $Status
+        DuracaoMs = $Timer.ElapsedMilliseconds
+        Detalhe = $Detail
     }
 
     if ($Status -eq "OK") {
 
         Write-Host "  [OK] $Detail" `
             -ForegroundColor Green
-
     }
     else {
 
@@ -396,13 +444,13 @@ Write-Host " RESULTADO CONSOLIDADO"
 Write-Host "================================================"
 
 $Results |
-    Format-Table `
+Format-Table `
         Id,
-        Provedor,
-        Ambiente,
-        Usuario,
-        Resultado,
-        DuracaoMs `
+Provedor,
+Ambiente,
+Usuario,
+Resultado,
+DuracaoMs `
         -AutoSize
 
 Write-Host "Total     : $Total"
@@ -416,8 +464,8 @@ Write-Host "Falhas    : $Failed"
 foreach ($Variable in @("SQLCMDPASSWORD", "PGPASSWORD")) {
 
     if ($null -ne [System.Environment]::GetEnvironmentVariable(
-        $Variable, "Process"
-    )) {
+            $Variable, "Process"
+        )) {
         Write-Host "[FALHA] Variavel nao removida: $Variable" `
             -ForegroundColor Red
 
@@ -434,8 +482,8 @@ if ($Failed -gt 0) {
     Write-Host "Detalhes das falhas:"
 
     $Results |
-        Where-Object { $_.Resultado -eq "FALHA" } |
-        Format-List Id, Provedor, Usuario, Detalhe
+    Where-Object { $_.Resultado -eq "FALHA" } |
+    Format-List Id, Provedor, Usuario, Detalhe
 
     exit 1
 }

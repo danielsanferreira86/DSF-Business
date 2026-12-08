@@ -3,7 +3,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory=$true)]
-    [ValidateSet('Before','After')][string]$Stage,
+    [ValidateSet('Before', 'After')][string]$Stage,
     [string]$AdminCredentialPath = ''
 )
 Set-StrictMode -Version Latest
@@ -12,7 +12,7 @@ $credential = $null
 $ownsPassword = $false
 $exitCode = 1
 function Read-DsfJson {
-    param([string]$Database,[string]$Sql)
+    param([string]$Database, [string]$Sql)
     # Use a literal dollar-quoted guard to avoid PowerShell interpolation.
     $guard = @'
 DO $guard$ BEGIN
@@ -21,32 +21,52 @@ DO $guard$ BEGIN
  THEN RAISE EXCEPTION 'Identidade ou banco divergente'; END IF;
 END $guard$;
 '@
-    $guard = $guard.Replace('__DB__',$Database)
+    $guard = $guard.Replace('__DB__', $Database)
     $output = & $psql -h localhost -p 5432 -U postgres -d $Database -w -X -q -t -A -v ON_ERROR_STOP=1 -c 'BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY; SET LOCAL TIME ZONE ''UTC'';' -c $guard -c $Sql -c 'COMMIT;'
     $code = $LASTEXITCODE
-    if ($code -ne 0) { throw "Falha psql em $Database (codigo $code)." }
+    if ($code -ne 0) {
+        throw "Falha psql em $Database (codigo $code)."
+    }
     $json = ($output -join "`n").Trim()
-    if ([string]::IsNullOrWhiteSpace($json)) { throw "Captura vazia: $Database" }
+    if ([string]::IsNullOrWhiteSpace($json)) {
+        throw "Captura vazia: $Database"
+    }
     return (ConvertFrom-Json -InputObject $json)
 }
 try {
-    if ($env:OS -ne 'Windows_NT') { throw 'Windows e DPAPI requeridos.' }
-    if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD','Process')) { throw 'PGPASSWORD preexistente.' }
+    if ($env:OS -ne 'Windows_NT') {
+        throw 'Windows e DPAPI requeridos.'
+    }
+    if ($null -ne [Environment]::GetEnvironmentVariable('PGPASSWORD', 'Process')) {
+        throw 'PGPASSWORD preexistente.'
+    }
     $psql = (Get-Command psql -CommandType Application | Select-Object -First 1).Source
     $root = Join-Path $env:LOCALAPPDATA 'DSF\Business\validation\idempotency'
     $dir = Join-Path $root $Stage.ToLowerInvariant()
     $file = Join-Path $dir 'postgresql.json'
-    if (Test-Path -LiteralPath $file) { throw 'Snapshot ja existente. Nenhum arquivo sobrescrito.' }
-    if (-not (Test-Path -LiteralPath $dir -PathType Container)) { throw 'Diretorio de evidencias inexistente.' }
+    if (Test-Path -LiteralPath $file) {
+        throw 'Snapshot ja existente. Nenhum arquivo sobrescrito.'
+    }
+    if (-not (Test-Path -LiteralPath $dir -PathType Container)) {
+        throw 'Diretorio de evidencias inexistente.'
+    }
     if (-not $AdminCredentialPath) {
         $secretRoot = Join-Path $env:LOCALAPPDATA 'DSF\Business\secrets\postgresql'
-        $candidates = @(Get-ChildItem -LiteralPath $secretRoot -Filter '*.xml' -File -Recurse | Where-Object { $_.Name -notin @('dev-app.xml','dev-migrator.xml','test-app.xml','test-migrator.xml') })
-        if ($candidates.Count -ne 1) { throw 'Informe -AdminCredentialPath com o XML administrativo existente.' }
+        $candidates = @(Get-ChildItem -LiteralPath $secretRoot -Filter '*.xml' -File -Recurse | Where-Object {
+            $_.Name -notin @('dev-app.xml', 'dev-migrator.xml', 'test-app.xml', 'test-migrator.xml')
+        })
+        if ($candidates.Count -ne 1) {
+            throw 'Informe -AdminCredentialPath com o XML administrativo existente.'
+        }
         $AdminCredentialPath = $candidates[0].FullName
     }
     $credential = Import-Clixml -LiteralPath $AdminCredentialPath
-    if ($credential -isnot [PSCredential] -or $credential.UserName -cne 'postgres' -or $credential.Password.Length -eq 0) { throw 'Credencial administrativa invalida.' }
-    [Environment]::SetEnvironmentVariable('PGPASSWORD',$credential.GetNetworkCredential().Password,'Process')
+    if ($credential -isnot [PSCredential] -or
+        $credential.UserName -cne 'postgres' -or
+        $credential.Password.Length -eq 0) {
+        throw 'Credencial administrativa invalida.'
+    }
+    [Environment]::SetEnvironmentVariable('PGPASSWORD', $credential.GetNetworkCredential().Password, 'Process')
     $ownsPassword = $true
     $cluster = Read-DsfJson postgres @'
 WITH roles AS (
@@ -63,9 +83,11 @@ WITH roles AS (
 SELECT json_build_object('roles',COALESCE((SELECT json_agg(roles ORDER BY name) FROM roles),'[]'::json),
  'memberships',COALESCE((SELECT json_agg(memberships ORDER BY role_name,member_name,grantor,oid) FROM memberships),'[]'::json));
 '@
-    if (@($cluster.roles).Count -ne 8) { throw 'Esperadas oito roles DSF.' }
+    if (@($cluster.roles).Count -ne 8) {
+        throw 'Esperadas oito roles DSF.'
+    }
     $databases = @()
-    foreach ($db in @('dsf_business_dev','dsf_business_test')) {
+    foreach ($db in @('dsf_business_dev', 'dsf_business_test')) {
         $data = Read-DsfJson $db @'
 WITH roles AS (
  SELECT oid,rolname FROM pg_roles WHERE rolname IN ('dsf_dev_app','dsf_dev_migrator','dsf_test_app','dsf_test_migrator',
@@ -105,22 +127,41 @@ SELECT json_build_object('database',(SELECT row_to_json(db) FROM db),
  'default_privileges',COALESCE((SELECT json_agg(defaults ORDER BY oid) FROM defaults),'[]'::json),
  'setting_names',COALESCE((SELECT json_agg(settings ORDER BY setdatabase,setrole) FROM settings),'[]'::json));
 '@
-        if ($data.database.name -cne $db -or @($data.effective_database_permissions).Count -ne 8 -or @($data.schemas | Where-Object { $_.name -eq 'public' -or $_.name -eq 'extensoes' }).Count -ne 2) { throw "Snapshot incompleto: $db" }
+        if ($data.database.name -cne $db -or @($data.effective_database_permissions).Count -ne 8 -or @($data.schemas | Where-Object {
+            $_.name -eq 'public' -or $_.name -eq 'extensoes'
+        }).Count -ne 2) {
+            throw "Snapshot incompleto: $db"
+        }
         $databases += $data
         Write-Host "[OK] $db" -ForegroundColor Green
     }
-    $snapshot = [pscustomobject][ordered]@{format_version=1;provider='postgresql';server='localhost:5432';roles=@($cluster.roles);memberships=@($cluster.memberships);databases=$databases}
+    $snapshot = [pscustomobject][ordered]@{
+        format_version = 1;
+        provider = 'postgresql';
+        server = 'localhost:5432';
+        roles = @($cluster.roles);
+        memberships = @($cluster.memberships);
+        databases = $databases
+    }
     $json = ConvertTo-Json -InputObject $snapshot -Depth 20
     $bytes = [Text.Encoding]::UTF8.GetBytes($json)
-    $stream = [IO.File]::Open($file,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
-    try { $stream.Write($bytes,0,$bytes.Length) } finally { $stream.Dispose() }
+    $stream = [IO.File]::Open($file, [IO.FileMode]::CreateNew, [IO.FileAccess]::Write, [IO.FileShare]::None)
+    try {
+        $stream.Write($bytes, 0, $bytes.Length)
+    } finally {
+        $stream.Dispose()
+    }
     Write-Host "[OK] Snapshot: $file" -ForegroundColor Green
     Write-Host 'Roles: 8 | Bancos: 2' -ForegroundColor Green
     $exitCode = 0
 } catch {
     Write-Host "[FALHA] $($_.Exception.Message)" -ForegroundColor Red
 } finally {
-    if ($ownsPassword) { [Environment]::SetEnvironmentVariable('PGPASSWORD',$null,'Process') }
-    if ($credential -is [PSCredential]) { $credential.Password.Dispose() }
+    if ($ownsPassword) {
+        [Environment]::SetEnvironmentVariable('PGPASSWORD', $null, 'Process')
+    }
+    if ($credential -is [PSCredential]) {
+        $credential.Password.Dispose()
+    }
 }
 exit $exitCode

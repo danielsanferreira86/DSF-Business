@@ -1,0 +1,207 @@
+{
+  "auditoria.evento.ck_evento_1": {
+    "sqlserver": "([origem]=(8) OR [origem]=(7) OR [origem]=(6) OR [origem]=(5) OR [origem]=(4) OR [origem]=(3) OR [origem]=(2) OR [origem]=(1))",
+    "postgresql": "CHECK ((origem = ANY (ARRAY[1, 2, 3, 4, 5, 6, 7, 8])))",
+    "canonical": "or([\"origem=1\",\"origem=2\",\"origem=3\",\"origem=4\",\"origem=5\",\"origem=6\",\"origem=7\",\"origem=8\"])"
+  },
+  "auditoria.evento.ck_evento_2": {
+    "sqlserver": "([resultado]=(4) OR [resultado]=(3) OR [resultado]=(2) OR [resultado]=(1))",
+    "postgresql": "CHECK ((resultado = ANY (ARRAY[1, 2, 3, 4])))",
+    "canonical": "or([\"resultado=1\",\"resultado=2\",\"resultado=3\",\"resultado=4\"])"
+  },
+  "auditoria.politica_auditoria.ck_politica_auditoria_1": {
+    "sqlserver": "([nivel_auditoria]=(3) OR [nivel_auditoria]=(2) OR [nivel_auditoria]=(1))",
+    "postgresql": "CHECK ((nivel_auditoria = ANY (ARRAY[1, 2, 3])))",
+    "canonical": "or([\"nivel_auditoria=1\",\"nivel_auditoria=2\",\"nivel_auditoria=3\"])"
+  },
+  "auditoria.tipo_evento.ck_tipo_evento_1": {
+    "sqlserver": "([nivel_minimo]=(3) OR [nivel_minimo]=(2) OR [nivel_minimo]=(1))",
+    "postgresql": "CHECK ((nivel_minimo = ANY (ARRAY[1, 2, 3])))",
+    "canonical": "or([\"nivel_minimo=1\",\"nivel_minimo=2\",\"nivel_minimo=3\"])"
+  },
+  "cadastro.atividade_economica.ck_atividade_economica_autorreferencia": {
+    "sqlserver": "([atividade_superior_id] IS NULL OR [atividade_superior_id]<>[id])",
+    "postgresql": "CHECK (((atividade_superior_id IS NULL) OR (atividade_superior_id <> id)))",
+    "canonical": "or([\"atividade_superior_id is null\",\"atividade_superior_id<>id\"])"
+  },
+  "cadastro.cidade.ck_cidade_estado_chave": {
+    "sqlserver": "([estado_chave]=coalesce([estado_id],(0)) AND ([estado_id] IS NULL OR [estado_id]>(0)))",
+    "postgresql": "CHECK (((estado_chave = COALESCE(estado_id, (0)::bigint)) AND ((estado_id IS NULL) OR (estado_id > 0))))",
+    "canonical": "and([\"estado_chave=coalesce(estado_id,0)\",\"or([\\\"estado_id is null\\\",\\\"estado_id>0\\\"])\"])"
+  },
+  "cadastro.feriado.ck_feriado_abrangencia": {
+    "sqlserver": "([abrangencia]>=(1) AND [abrangencia]<=(4))",
+    "postgresql": "CHECK (((abrangencia >= 1) AND (abrangencia <= 4)))",
+    "canonical": "and([\"abrangencia<=4\",\"abrangencia>=1\"])"
+  },
+  "cadastro.feriado.ck_feriado_tipo": {
+    "sqlserver": "([tipo_feriado]>=(1) AND [tipo_feriado]<=(3))",
+    "postgresql": "CHECK (((tipo_feriado >= 1) AND (tipo_feriado <= 3)))",
+    "canonical": "and([\"tipo_feriado<=3\",\"tipo_feriado>=1\"])"
+  },
+  "cadastro.papel_pessoa.ck_papel_pessoa_nativo": {
+    "sqlserver": "([nativo]=(1) AND [protegido]=(1) AND [organizacao_id] IS NULL)",
+    "postgresql": "CHECK (((nativo = true) AND (protegido = true) AND (organizacao_id IS NULL)))",
+    "canonical": "and([\"nativo=1\",\"organizacao_id is null\",\"protegido=1\"])"
+  },
+  "cadastro.pessoa.ck_pessoa_1": {
+    "sqlserver": "([tipo_pessoa]=(2) OR [tipo_pessoa]=(1))",
+    "postgresql": "CHECK ((tipo_pessoa = ANY (ARRAY[1, 2])))",
+    "canonical": "or([\"tipo_pessoa=1\",\"tipo_pessoa=2\"])"
+  },
+  "cadastro.pessoa_documento.ck_documento_abrangencia": {
+    "sqlserver": "(([estrategia_unicidade]<(3) OR [pais_emissor_id] IS NOT NULL) AND ([estrategia_unicidade]<>(4) OR [estado_emissor_id] IS NOT NULL) AND ([estrategia_unicidade]<>(5) OR [cidade_emissora_id] IS NOT NULL) AND ([estado_emissor_id] IS NULL AND [cidade_emissora_id] IS NULL OR [pais_emissor_id] IS NOT NULL))",
+    "postgresql": "CHECK ((((estrategia_unicidade < 3) OR (pais_emissor_id IS NOT NULL)) AND ((estrategia_unicidade <> 4) OR (estado_emissor_id IS NOT NULL)) AND ((estrategia_unicidade <> 5) OR (cidade_emissora_id IS NOT NULL)) AND (((estado_emissor_id IS NULL) AND (cidade_emissora_id IS NULL)) OR (pais_emissor_id IS NOT NULL))))",
+    "canonical": "and([\"or([\\\"and([\\\\\\\"cidade_emissora_id is null\\\\\\\",\\\\\\\"estado_emissor_id is null\\\\\\\"])\\\",\\\"pais_emissor_id is not null\\\"])\",\"or([\\\"cidade_emissora_id is not null\\\",\\\"estrategia_unicidade<>5\\\"])\",\"or([\\\"estado_emissor_id is not null\\\",\\\"estrategia_unicidade<>4\\\"])\",\"or([\\\"estrategia_unicidade<3\\\",\\\"pais_emissor_id is not null\\\"])\"])"
+  },
+  "cadastro.pessoa_documento.ck_pessoa_documento_estado_chave": {
+    "sqlserver": "([estado_emissor_chave]=coalesce([estado_emissor_id],(0)) AND ([estado_emissor_id] IS NULL OR [estado_emissor_id]>(0)))",
+    "postgresql": "CHECK (((estado_emissor_chave = COALESCE(estado_emissor_id, (0)::bigint)) AND ((estado_emissor_id IS NULL) OR (estado_emissor_id > 0))))",
+    "canonical": "and([\"estado_emissor_chave=coalesce(estado_emissor_id,0)\",\"or([\\\"estado_emissor_id is null\\\",\\\"estado_emissor_id>0\\\"])\"])"
+  },
+  "cadastro.pessoa_endereco.ck_pessoa_endereco_1": {
+    "sqlserver": "([latitude]>=(-90) AND [latitude]<=(90))",
+    "postgresql": "CHECK (((latitude >= ('-90'::integer)::numeric) AND (latitude <= (90)::numeric)))",
+    "canonical": "and([\"latitude<=90\",\"latitude>=-90\"])"
+  },
+  "cadastro.pessoa_endereco.ck_pessoa_endereco_2": {
+    "sqlserver": "([longitude]>=(-180) AND [longitude]<=(180))",
+    "postgresql": "CHECK (((longitude >= ('-180'::integer)::numeric) AND (longitude <= (180)::numeric)))",
+    "canonical": "and([\"longitude<=180\",\"longitude>=-180\"])"
+  },
+  "cadastro.tipo_contato.ck_tipo_contato_tipo_validacao": {
+    "sqlserver": "([tipo_validacao]>=(1) AND [tipo_validacao]<=(4))",
+    "postgresql": "CHECK (((tipo_validacao >= 1) AND (tipo_validacao <= 4)))",
+    "canonical": "and([\"tipo_validacao<=4\",\"tipo_validacao>=1\"])"
+  },
+  "cadastro.tipo_documento.ck_tipo_documento_estrategia_unicidade": {
+    "sqlserver": "([estrategia_unicidade]>=(1) AND [estrategia_unicidade]<=(5))",
+    "postgresql": "CHECK (((estrategia_unicidade >= 1) AND (estrategia_unicidade <= 5)))",
+    "canonical": "and([\"estrategia_unicidade<=5\",\"estrategia_unicidade>=1\"])"
+  },
+  "cadastro.tipo_relacionamento.ck_tipo_relacionamento_tipo_pessoa": {
+    "sqlserver": "([tipo_pessoa_origem]>=(1) AND [tipo_pessoa_origem]<=(3) AND ([tipo_pessoa_destino]>=(1) AND [tipo_pessoa_destino]<=(3)))",
+    "postgresql": "CHECK ((((tipo_pessoa_origem >= 1) AND (tipo_pessoa_origem <= 3)) AND ((tipo_pessoa_destino >= 1) AND (tipo_pessoa_destino <= 3))))",
+    "canonical": "and([\"tipo_pessoa_destino<=3\",\"tipo_pessoa_destino>=1\",\"tipo_pessoa_origem<=3\",\"tipo_pessoa_origem>=1\"])"
+  },
+  "cadastro.unidade_medida.ck_unidade_medida_precisao": {
+    "sqlserver": "([casas_decimais_maximas]>=(0) AND [casas_decimais_maximas]<=(4) AND ([permite_fracionamento]=(1) OR [casas_decimais_maximas]=(0)))",
+    "postgresql": "CHECK ((((casas_decimais_maximas >= 0) AND (casas_decimais_maximas <= 4)) AND ((permite_fracionamento = true) OR (casas_decimais_maximas = 0))))",
+    "canonical": "and([\"casas_decimais_maximas<=4\",\"casas_decimais_maximas>=0\",\"or([\\\"casas_decimais_maximas=0\\\",\\\"permite_fracionamento=1\\\"])\"])"
+  },
+  "core.configuracao_implantacao.ck_configuracao_implantacao_estrategia": {
+    "sqlserver": "(([estrategia_identificacao]=(2) OR [estrategia_identificacao]=(1)) AND ([perfil_implantacao]=(1) OR [estrategia_identificacao]=(2)))",
+    "postgresql": "CHECK (((estrategia_identificacao = ANY (ARRAY[1, 2])) AND ((perfil_implantacao = 1) OR (estrategia_identificacao = 2))))",
+    "canonical": "and([\"or([\\\"estrategia_identificacao=1\\\",\\\"estrategia_identificacao=2\\\"])\",\"or([\\\"estrategia_identificacao=2\\\",\\\"perfil_implantacao=1\\\"])\"])"
+  },
+  "core.configuracao_implantacao.ck_configuracao_implantacao_perfil": {
+    "sqlserver": "([perfil_implantacao]=(3) OR [perfil_implantacao]=(2) OR [perfil_implantacao]=(1))",
+    "postgresql": "CHECK ((perfil_implantacao = ANY (ARRAY[1, 2, 3])))",
+    "canonical": "or([\"perfil_implantacao=1\",\"perfil_implantacao=2\",\"perfil_implantacao=3\"])"
+  },
+  "core.historico_carga_dados.ck_historico_carga_quantidades": {
+    "sqlserver": "([quantidade_processada]>=(0) AND [quantidade_inserida]>=(0) AND [quantidade_atualizada]>=(0) AND [quantidade_ignorada]>=(0) AND [quantidade_falha]>=(0))",
+    "postgresql": "CHECK (((quantidade_processada >= 0) AND (quantidade_inserida >= 0) AND (quantidade_atualizada >= 0) AND (quantidade_ignorada >= 0) AND (quantidade_falha >= 0)))",
+    "canonical": "and([\"quantidade_atualizada>=0\",\"quantidade_falha>=0\",\"quantidade_ignorada>=0\",\"quantidade_inserida>=0\",\"quantidade_processada>=0\"])"
+  },
+  "core.historico_carga_dados.ck_historico_carga_tipo": {
+    "sqlserver": "([tipo_carga]=(4) OR [tipo_carga]=(3) OR [tipo_carga]=(2) OR [tipo_carga]=(1))",
+    "postgresql": "CHECK ((tipo_carga = ANY (ARRAY[1, 2, 3, 4])))",
+    "canonical": "or([\"tipo_carga=1\",\"tipo_carga=2\",\"tipo_carga=3\",\"tipo_carga=4\"])"
+  },
+  "core.historico_script.ck_historico_script_categoria": {
+    "sqlserver": "([categoria]=(4) OR [categoria]=(3) OR [categoria]=(2) OR [categoria]=(1))",
+    "postgresql": "CHECK ((categoria = ANY (ARRAY[1, 2, 3, 4])))",
+    "canonical": "or([\"categoria=1\",\"categoria=2\",\"categoria=3\",\"categoria=4\"])"
+  },
+  "core.historico_script.ck_historico_script_finalizacao": {
+    "sqlserver": "([resultado]=(1) AND [finalizado_em_utc] IS NULL AND [duracao_ms] IS NULL OR ([resultado]=(5) OR [resultado]=(4) OR [resultado]=(3) OR [resultado]=(2)) AND [finalizado_em_utc] IS NOT NULL AND [duracao_ms] IS NOT NULL)",
+    "postgresql": "CHECK ((((resultado = 1) AND (finalizado_em_utc IS NULL) AND (duracao_ms IS NULL)) OR ((resultado = ANY (ARRAY[2, 3, 4, 5])) AND (finalizado_em_utc IS NOT NULL) AND (duracao_ms IS NOT NULL))))",
+    "canonical": "or([\"and([\\\"duracao_ms is not null\\\",\\\"finalizado_em_utc is not null\\\",\\\"or([\\\\\\\"resultado=2\\\\\\\",\\\\\\\"resultado=3\\\\\\\",\\\\\\\"resultado=4\\\\\\\",\\\\\\\"resultado=5\\\\\\\"])\\\"])\",\"and([\\\"duracao_ms is null\\\",\\\"finalizado_em_utc is null\\\",\\\"resultado=1\\\"])\"])"
+  },
+  "core.historico_script.ck_historico_script_resultado": {
+    "sqlserver": "([resultado]=(5) OR [resultado]=(4) OR [resultado]=(3) OR [resultado]=(2) OR [resultado]=(1))",
+    "postgresql": "CHECK ((resultado = ANY (ARRAY[1, 2, 3, 4, 5])))",
+    "canonical": "or([\"resultado=1\",\"resultado=2\",\"resultado=3\",\"resultado=4\",\"resultado=5\"])"
+  },
+  "core.implantacao.ck_implantacao_situacao": {
+    "sqlserver": "([situacao]>=(1) AND [situacao]<=(7))",
+    "postgresql": "CHECK (((situacao >= 1) AND (situacao <= 7)))",
+    "canonical": "and([\"situacao<=7\",\"situacao>=1\"])"
+  },
+  "organizacional.estabelecimento.ck_estabelecimento_1": {
+    "sqlserver": "([tipo_estabelecimento]=(2) OR [tipo_estabelecimento]=(1))",
+    "postgresql": "CHECK ((tipo_estabelecimento = ANY (ARRAY[1, 2])))",
+    "canonical": "or([\"tipo_estabelecimento=1\",\"tipo_estabelecimento=2\"])"
+  },
+  "organizacional.politica_compartilhamento.ck_politica_compartilhamento_1": {
+    "sqlserver": "(([estrategia]=(2) OR [estrategia]=(1)) AND [empresa_id] IS NULL AND [estabelecimento_id] IS NULL AND [grupo_compartilhamento_id] IS NULL OR [estrategia]=(3) AND [empresa_id] IS NOT NULL AND [estabelecimento_id] IS NULL AND [grupo_compartilhamento_id] IS NULL OR [estrategia]=(4) AND [empresa_id] IS NULL AND [estabelecimento_id] IS NOT NULL AND [grupo_compartilhamento_id] IS NULL OR [estrategia]=(5) AND [empresa_id] IS NULL AND [estabelecimento_id] IS NULL AND [grupo_compartilhamento_id] IS NOT NULL)",
+    "postgresql": "CHECK ((((estrategia = ANY (ARRAY[1, 2])) AND (empresa_id IS NULL) AND (estabelecimento_id IS NULL) AND (grupo_compartilhamento_id IS NULL)) OR ((estrategia = 3) AND (empresa_id IS NOT NULL) AND (estabelecimento_id IS NULL) AND (grupo_compartilhamento_id IS NULL)) OR ((estrategia = 4) AND (empresa_id IS NULL) AND (estabelecimento_id IS NOT NULL) AND (grupo_compartilhamento_id IS NULL)) OR ((estrategia = 5) AND (empresa_id IS NULL) AND (estabelecimento_id IS NULL) AND (grupo_compartilhamento_id IS NOT NULL))))",
+    "canonical": "or([\"and([\\\"empresa_id is not null\\\",\\\"estabelecimento_id is null\\\",\\\"estrategia=3\\\",\\\"grupo_compartilhamento_id is null\\\"])\",\"and([\\\"empresa_id is null\\\",\\\"estabelecimento_id is not null\\\",\\\"estrategia=4\\\",\\\"grupo_compartilhamento_id is null\\\"])\",\"and([\\\"empresa_id is null\\\",\\\"estabelecimento_id is null\\\",\\\"estrategia=5\\\",\\\"grupo_compartilhamento_id is not null\\\"])\",\"and([\\\"empresa_id is null\\\",\\\"estabelecimento_id is null\\\",\\\"grupo_compartilhamento_id is null\\\",\\\"or([\\\\\\\"estrategia=1\\\\\\\",\\\\\\\"estrategia=2\\\\\\\"])\\\"])\"])"
+  },
+  "seguranca.usuario.ck_usuario_categoria": {
+    "sqlserver": "([categoria_usuario]=(4) OR [categoria_usuario]=(3) OR [categoria_usuario]=(2) OR [categoria_usuario]=(1))",
+    "postgresql": "CHECK ((categoria_usuario = ANY (ARRAY[1, 2, 3, 4])))",
+    "canonical": "or([\"categoria_usuario=1\",\"categoria_usuario=2\",\"categoria_usuario=3\",\"categoria_usuario=4\"])"
+  },
+  "seguranca.usuario.ck_usuario_pessoa": {
+    "sqlserver": "([categoria_usuario]<>(4) OR [pessoa_id] IS NOT NULL AND [organizacao_id] IS NOT NULL)",
+    "postgresql": "CHECK (((categoria_usuario <> 4) OR ((pessoa_id IS NOT NULL) AND (organizacao_id IS NOT NULL))))",
+    "canonical": "or([\"and([\\\"organizacao_id is not null\\\",\\\"pessoa_id is not null\\\"])\",\"categoria_usuario<>4\"])"
+  },
+  "seguranca.usuario.ck_usuario_pessoa_org": {
+    "sqlserver": "([pessoa_id] IS NULL OR [organizacao_id] IS NOT NULL)",
+    "postgresql": "CHECK (((pessoa_id IS NULL) OR (organizacao_id IS NOT NULL)))",
+    "canonical": "or([\"organizacao_id is not null\",\"pessoa_id is null\"])"
+  },
+  "seguranca.usuario.ck_usuario_posicao_admin": {
+    "sqlserver": "([situacao]=(2) AND [posicao_administrativa] IS NULL OR [categoria_usuario]=(4) AND [posicao_administrativa] IS NULL OR ([situacao]=(4) OR [situacao]=(3) OR [situacao]=(1)) AND ([categoria_usuario]=(2) OR [categoria_usuario]=(1)) AND [posicao_administrativa] IS NOT NULL AND [posicao_administrativa]=(1) OR ([situacao]=(4) OR [situacao]=(3) OR [situacao]=(1)) AND [categoria_usuario]=(3) AND [posicao_administrativa] IS NOT NULL AND ([posicao_administrativa]>=(1) AND [posicao_administrativa]<=(4)))",
+    "postgresql": "CHECK ((((situacao = 2) AND (posicao_administrativa IS NULL)) OR ((categoria_usuario = 4) AND (posicao_administrativa IS NULL)) OR ((situacao = ANY (ARRAY[1, 3, 4])) AND (categoria_usuario = ANY (ARRAY[1, 2])) AND (posicao_administrativa IS NOT NULL) AND (posicao_administrativa = 1)) OR ((situacao = ANY (ARRAY[1, 3, 4])) AND (categoria_usuario = 3) AND (posicao_administrativa IS NOT NULL) AND ((posicao_administrativa >= 1) AND (posicao_administrativa <= 4)))))",
+    "canonical": "or([\"and([\\\"categoria_usuario=3\\\",\\\"or([\\\\\\\"situacao=1\\\\\\\",\\\\\\\"situacao=3\\\\\\\",\\\\\\\"situacao=4\\\\\\\"])\\\",\\\"posicao_administrativa is not null\\\",\\\"posicao_administrativa<=4\\\",\\\"posicao_administrativa>=1\\\"])\",\"and([\\\"categoria_usuario=4\\\",\\\"posicao_administrativa is null\\\"])\",\"and([\\\"or([\\\\\\\"categoria_usuario=1\\\\\\\",\\\\\\\"categoria_usuario=2\\\\\\\"])\\\",\\\"or([\\\\\\\"situacao=1\\\\\\\",\\\\\\\"situacao=3\\\\\\\",\\\\\\\"situacao=4\\\\\\\"])\\\",\\\"posicao_administrativa is not null\\\",\\\"posicao_administrativa=1\\\"])\",\"and([\\\"posicao_administrativa is null\\\",\\\"situacao=2\\\"])\"])"
+  },
+  "seguranca.usuario.ck_usuario_situacao": {
+    "sqlserver": "([situacao]=(4) OR [situacao]=(3) OR [situacao]=(2) OR [situacao]=(1))",
+    "postgresql": "CHECK ((situacao = ANY (ARRAY[1, 2, 3, 4])))",
+    "canonical": "or([\"situacao=1\",\"situacao=2\",\"situacao=3\",\"situacao=4\"])"
+  },
+  "seguranca.usuario_dispositivo.ck_dispositivo_periodo": {
+    "sqlserver": "([ultimo_acesso_em_utc]>=[primeiro_acesso_em_utc] AND ([revogado_em_utc] IS NULL OR [revogado_em_utc]>=[primeiro_acesso_em_utc]))",
+    "postgresql": "CHECK (((ultimo_acesso_em_utc >= primeiro_acesso_em_utc) AND ((revogado_em_utc IS NULL) OR (revogado_em_utc >= primeiro_acesso_em_utc))))",
+    "canonical": "and([\"or([\\\"revogado_em_utc is null\\\",\\\"revogado_em_utc>=primeiro_acesso_em_utc\\\"])\",\"ultimo_acesso_em_utc>=primeiro_acesso_em_utc\"])"
+  },
+  "seguranca.usuario_historico_acesso.ck_historico_acesso_usuario": {
+    "sqlserver": "([usuario_id] IS NOT NULL OR [sessao_id] IS NULL AND [dispositivo_id] IS NULL)",
+    "postgresql": "CHECK (((usuario_id IS NOT NULL) OR ((sessao_id IS NULL) AND (dispositivo_id IS NULL))))",
+    "canonical": "or([\"and([\\\"dispositivo_id is null\\\",\\\"sessao_id is null\\\"])\",\"usuario_id is not null\"])"
+  },
+  "seguranca.usuario_mfa.ck_mfa_periodo": {
+    "sqlserver": "(([confirmado_em_utc] IS NULL OR [confirmado_em_utc]>=[criado_em_utc]) AND ([revogado_em_utc] IS NULL OR [revogado_em_utc]>=[criado_em_utc]) AND ([confirmado_em_utc] IS NULL OR [revogado_em_utc] IS NULL OR [revogado_em_utc]>=[confirmado_em_utc]))",
+    "postgresql": "CHECK ((((confirmado_em_utc IS NULL) OR (confirmado_em_utc >= criado_em_utc)) AND ((revogado_em_utc IS NULL) OR (revogado_em_utc >= criado_em_utc)) AND ((confirmado_em_utc IS NULL) OR (revogado_em_utc IS NULL) OR (revogado_em_utc >= confirmado_em_utc))))",
+    "canonical": "and([\"or([\\\"confirmado_em_utc is null\\\",\\\"confirmado_em_utc>=criado_em_utc\\\"])\",\"or([\\\"confirmado_em_utc is null\\\",\\\"revogado_em_utc is null\\\",\\\"revogado_em_utc>=confirmado_em_utc\\\"])\",\"or([\\\"revogado_em_utc is null\\\",\\\"revogado_em_utc>=criado_em_utc\\\"])\"])"
+  },
+  "seguranca.usuario_perfil.ck_usuario_perfil_escopo": {
+    "sqlserver": "([estabelecimento_id] IS NULL OR [empresa_id] IS NOT NULL)",
+    "postgresql": "CHECK (((estabelecimento_id IS NULL) OR (empresa_id IS NOT NULL)))",
+    "canonical": "or([\"empresa_id is not null\",\"estabelecimento_id is null\"])"
+  },
+  "seguranca.usuario_sessao.ck_sessao_escopo": {
+    "sqlserver": "([estabelecimento_id] IS NULL OR [empresa_id] IS NOT NULL)",
+    "postgresql": "CHECK (((estabelecimento_id IS NULL) OR (empresa_id IS NOT NULL)))",
+    "canonical": "or([\"empresa_id is not null\",\"estabelecimento_id is null\"])"
+  },
+  "seguranca.usuario_sessao.ck_sessao_periodo": {
+    "sqlserver": "([expira_em_utc]>[iniciada_em_utc] AND [ultima_atividade_em_utc]>=[iniciada_em_utc] AND [ultima_atividade_em_utc]<=[expira_em_utc] AND ([encerrada_em_utc] IS NULL OR [encerrada_em_utc]>=[ultima_atividade_em_utc]))",
+    "postgresql": "CHECK (((expira_em_utc > iniciada_em_utc) AND (ultima_atividade_em_utc >= iniciada_em_utc) AND (ultima_atividade_em_utc <= expira_em_utc) AND ((encerrada_em_utc IS NULL) OR (encerrada_em_utc >= ultima_atividade_em_utc))))",
+    "canonical": "and([\"expira_em_utc>iniciada_em_utc\",\"or([\\\"encerrada_em_utc is null\\\",\\\"encerrada_em_utc>=ultima_atividade_em_utc\\\"])\",\"ultima_atividade_em_utc<=expira_em_utc\",\"ultima_atividade_em_utc>=iniciada_em_utc\"])"
+  },
+  "seguranca.usuario_token.ck_token_autorreferencia": {
+    "sqlserver": "([token_anterior_id] IS NULL OR [token_anterior_id]<>[id])",
+    "postgresql": "CHECK (((token_anterior_id IS NULL) OR (token_anterior_id <> id)))",
+    "canonical": "or([\"token_anterior_id is null\",\"token_anterior_id<>id\"])"
+  },
+  "seguranca.usuario_token.ck_token_periodo": {
+    "sqlserver": "([expira_em_utc]>[criado_em_utc] AND ([utilizado_em_utc] IS NULL OR [utilizado_em_utc]>=[criado_em_utc] AND [utilizado_em_utc]<=[expira_em_utc]) AND ([revogado_em_utc] IS NULL OR [revogado_em_utc]>=[criado_em_utc]))",
+    "postgresql": "CHECK (((expira_em_utc > criado_em_utc) AND ((utilizado_em_utc IS NULL) OR ((utilizado_em_utc >= criado_em_utc) AND (utilizado_em_utc <= expira_em_utc))) AND ((revogado_em_utc IS NULL) OR (revogado_em_utc >= criado_em_utc))))",
+    "canonical": "and([\"expira_em_utc>criado_em_utc\",\"or([\\\"and([\\\\\\\"utilizado_em_utc<=expira_em_utc\\\\\\\",\\\\\\\"utilizado_em_utc>=criado_em_utc\\\\\\\"])\\\",\\\"utilizado_em_utc is null\\\"])\",\"or([\\\"revogado_em_utc is null\\\",\\\"revogado_em_utc>=criado_em_utc\\\"])\"])"
+  }
+}

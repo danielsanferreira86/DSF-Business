@@ -1,4 +1,3 @@
-
 /*
 ============================================================
  DSF BUSINESS STARTER KIT
@@ -31,26 +30,26 @@
 
 \if :{?DSF_DEV_MIGRATOR_PASSWORD}
 \else
-    \echo ERRO: Credencial DEV MIGRATOR ausente.
-    SELECT 1 / 0;
+\echo ERRO: Credencial DEV MIGRATOR ausente.
+SELECT 1 / 0;
 \endif
 
 \if :{?DSF_DEV_APP_PASSWORD}
 \else
-    \echo ERRO: Credencial DEV APP ausente.
-    SELECT 1 / 0;
+\echo ERRO: Credencial DEV APP ausente.
+SELECT 1 / 0;
 \endif
 
 \if :{?DSF_TEST_MIGRATOR_PASSWORD}
 \else
-    \echo ERRO: Credencial TEST MIGRATOR ausente.
-    SELECT 1 / 0;
+\echo ERRO: Credencial TEST MIGRATOR ausente.
+SELECT 1 / 0;
 \endif
 
 \if :{?DSF_TEST_APP_PASSWORD}
 \else
-    \echo ERRO: Credencial TEST APP ausente.
-    SELECT 1 / 0;
+\echo ERRO: Credencial TEST APP ausente.
+SELECT 1 / 0;
 \endif
 
 \connect postgres
@@ -68,10 +67,10 @@ BEGIN
             'dsf_business_dev',
             'dsf_business_test'
         )
-          AND datallowconn
+            AND datallowconn
     ) <> 2 THEN
         RAISE EXCEPTION
-            'Bancos DEV e TEST indisponiveis.';
+        'Bancos DEV e TEST indisponiveis.';
     END IF;
 END;
 $$;
@@ -81,10 +80,10 @@ $$;
 SELECT format('CREATE ROLE %I NOLOGIN', nome)
 FROM (
     VALUES
-        ('dsf_dev_migrator_role'),
-        ('dsf_dev_app_role'),
-        ('dsf_test_migrator_role'),
-        ('dsf_test_app_role')
+    ('dsf_dev_migrator_role'),
+    ('dsf_dev_app_role'),
+    ('dsf_test_migrator_role'),
+    ('dsf_test_app_role')
 ) AS roles(nome)
 WHERE NOT EXISTS (
     SELECT 1
@@ -102,7 +101,8 @@ SELECT format(
     :'DSF_DEV_MIGRATOR_PASSWORD'
 )
 WHERE NOT EXISTS (
-    SELECT 1 FROM pg_roles
+    SELECT 1
+    FROM pg_roles
     WHERE rolname = 'dsf_dev_migrator'
 )
 \gexec
@@ -114,7 +114,8 @@ SELECT format(
     :'DSF_DEV_APP_PASSWORD'
 )
 WHERE NOT EXISTS (
-    SELECT 1 FROM pg_roles
+    SELECT 1
+    FROM pg_roles
     WHERE rolname = 'dsf_dev_app'
 )
 \gexec
@@ -128,7 +129,8 @@ SELECT format(
     :'DSF_TEST_MIGRATOR_PASSWORD'
 )
 WHERE NOT EXISTS (
-    SELECT 1 FROM pg_roles
+    SELECT 1
+    FROM pg_roles
     WHERE rolname = 'dsf_test_migrator'
 )
 \gexec
@@ -140,7 +142,8 @@ SELECT format(
     :'DSF_TEST_APP_PASSWORD'
 )
 WHERE NOT EXISTS (
-    SELECT 1 FROM pg_roles
+    SELECT 1
+    FROM pg_roles
     WHERE rolname = 'dsf_test_app'
 )
 \gexec
@@ -150,20 +153,20 @@ WHERE NOT EXISTS (
 -- 5. Vinculacao das roles
 
 GRANT dsf_dev_migrator_role
-    TO dsf_dev_migrator
-    WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
+TO dsf_dev_migrator
+WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
 
 GRANT dsf_dev_app_role
-    TO dsf_dev_app
-    WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
+TO dsf_dev_app
+WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
 
 GRANT dsf_test_migrator_role
-    TO dsf_test_migrator
-    WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
+TO dsf_test_migrator
+WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
 
 GRANT dsf_test_app_role
-    TO dsf_test_app
-    WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
+TO dsf_test_app
+WITH INHERIT TRUE, SET FALSE, ADMIN FALSE;
 
 -- 6. Isolamento dos bancos DSF
 
@@ -171,16 +174,16 @@ REVOKE ALL ON DATABASE dsf_business_dev FROM PUBLIC;
 REVOKE ALL ON DATABASE dsf_business_test FROM PUBLIC;
 
 GRANT CONNECT, CREATE ON DATABASE dsf_business_dev
-    TO dsf_dev_migrator_role;
+TO dsf_dev_migrator_role;
 
 GRANT CONNECT ON DATABASE dsf_business_dev
-    TO dsf_dev_app_role;
+TO dsf_dev_app_role;
 
 GRANT CONNECT, CREATE ON DATABASE dsf_business_test
-    TO dsf_test_migrator_role;
+TO dsf_test_migrator_role;
 
 GRANT CONNECT ON DATABASE dsf_business_test
-    TO dsf_test_app_role;
+TO dsf_test_app_role;
 
 COMMIT;
 
@@ -193,7 +196,7 @@ BEGIN;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 
 GRANT USAGE ON SCHEMA extensoes
-    TO dsf_dev_migrator_role, dsf_dev_app_role;
+TO dsf_dev_migrator_role, dsf_dev_app_role;
 
 COMMIT;
 
@@ -206,7 +209,7 @@ BEGIN;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 
 GRANT USAGE ON SCHEMA extensoes
-    TO dsf_test_migrator_role, dsf_test_app_role;
+TO dsf_test_migrator_role, dsf_test_app_role;
 
 COMMIT;
 

@@ -5,6 +5,12 @@
 Plataforma modular para desenvolvimento de sistemas
 empresariais, ERP, DMS e aplicacoes operacionais.
 
+## Baseline de trabalho
+
+A MI00022 é a baseline de trabalho do SQL Server e do PostgreSQL. A ST.01 recebeu homologação técnica condicionada. O [manifesto](database/manifest.json) registra 22 migrations e cinco seeds por provedor. Os [contratos da MI00022](docs/banco-de-dados/MI00022-Encerramento-ST01.md) e o [backlog técnico](docs/desenvolvimento/DSF-Backlog-Tecnico.md) documentam o ponto de retomada.
+
+A ST.02 encontra-se em desenvolvimento, com a ST.02.05.08 — Grupo 05.B homologada definitivamente em 07/12/2026, dentro do escopo funcional estabelecido.
+
 ## Arquitetura
 
 - Backend: C# / ASP.NET Core / .NET 10
@@ -38,6 +44,12 @@ empresariais, ERP, DMS e aplicacoes operacionais.
 
 - [Homologação estrutural](docs/banco-de-dados/DSF-0007-Homologacao-Estrutural.md)
 
+- [Configuração e Injeção de Dependências](docs/desenvolvimento/DSF-0007-Configuracao-e-Injecao-de-Dependencias.md)
+- [Validação de Inicialização da API](docs/desenvolvimento/DSF-0008-Validacao-de-Inicializacao-da-API.md)
+- [Backlog Técnico](docs/desenvolvimento/DSF-Backlog-Tecnico.md)
+
+- [DSF-TH-ST020508-05B — Termo de Homologação Técnica](docs/homologacao/DSF-TH-ST020508-05B.md)
+
 ## Estrutura
 
 | Diretorio | Responsabilidade |
@@ -52,9 +64,90 @@ empresariais, ERP, DMS e aplicacoes operacionais.
 | tests | Testes automatizados |
 | _local | Arquivos auxiliares locais, ignorados pelo Git |
 
+## Backend
+
+### ST.02.04 — Configuração e Injeção de Dependências
+
+**Situação: Homologada**
+
+- Configurações tipadas utilizando o padrão Options.
+- Configuração isolada por ambiente.
+- Gerenciamento seguro de credenciais com DPAPI para DEV e TEST.
+- Backend independente do sistema operacional.
+- Integração com Environment Guard.
+- Injeção de dependências organizada por camada.
+- Validação obrigatória na inicialização.
+- Proteção Fail Closed.
+- 11 projetos compilados sem erros ou avisos.
+- 168 testes automatizados .NET aprovados.
+- 27 cenários funcionais aprovados.
+
+**Total consolidado: 195/195 verificações aprovadas.**
+
+Documentação: [DSF-0007 — Configuração e Injeção de Dependências](docs/desenvolvimento/DSF-0007-Configuracao-e-Injecao-de-Dependencias.md)
+
+Próxima etapa: ST.02.05 — Infraestrutura de Persistência Multibanco.
+
+### ST.02.05.08 — Homologação funcional da inicialização da API
+
+**Situação: Homologada definitivamente em 07/12/2026.**
+
+- Projeto DSF.API.Tests integrado à solução.
+- Homologação funcional da inicialização da API utilizando xUnit e Microsoft.AspNetCore.Mvc.Testing.
+- Preservação dos validadores obrigatórios e da proteção Fail Closed.
+- Simulação controlada das dependências de persistência.
+- ExecutorProbe independente da solução principal.
+- Isolamento dos processos auxiliares mediante Windows Job Object.
+- Preservação do executor oficial e do Environment Guard.
+- Utilização exclusiva de credenciais fictícias.
+- Geração de evidências rastreáveis e manifesto SHA-256.
+- Execução funcional sem conexões com bancos de dados reais.
+
+#### Baseline técnica
+
+| Componente | Resultado |
+|---|---:|
+| Projetos integrados à solução | 12 |
+| DSF.Core.Domain.Tests | 82/82 |
+| DSF.Core.Infrastructure.Tests | 174/174 |
+| DSF.DatabaseMigrator.Tests | 6/6 |
+| DSF.API.Tests | 17/17 |
+| Total de testes .NET | 279/279 |
+| Suíte Api | 17/17 |
+| Suíte Executor | 12/12 |
+| Suíte Full | 29/29 |
+
+A solução principal e o ExecutorProbe foram compilados sem erros ou avisos.
+
+Os resultados das suítes funcionais não constituem uma contagem adicional independente da regressão .NET.
+
+Documentação: [DSF-0008 — Validação de Inicialização da API](docs/desenvolvimento/DSF-0008-Validacao-de-Inicializacao-da-API.md), revisão 1.0.
+
+A homologação funcional isolada não substitui os testes de integração real com SQL Server e PostgreSQL.
+
+#### Limitações e pendências
+
+- A homologação funcional da inicialização não comprova conectividade real com SQL Server ou PostgreSQL.
+- Testes de integração real permanecem condicionados à autorização específica e à utilização exclusiva dos ambientes TEST.
+- Documentação técnica e documentos de acompanhamento integralmente homologados.
+- Parecer técnico definitivo aprovado em 07/12/2026.
+- Encerramento formal concluído em 07/12/2026, conforme Termo de Homologação DSF-TH-ST020508-05B.
+- Fechamento Git pendente de procedimento independente.
+
 ## Situacao
 
-Em desenvolvimento — provisionamento local DEV/TEST homologado; estrutura MI00010 homologada em TEST nos dois provedores (63 tabelas e 24/24 testes semânticos reportados); fechamento Git pendente.
+Em desenvolvimento.
+
+- Provisionamento local DEV/TEST homologado.
+- MI00022 estabelecida como baseline de trabalho dos dois provedores.
+- ST.01 com homologação técnica condicionada.
+- ST.02.04 homologada.
+- ST.02.05.08 — Grupo 05.B homologada definitivamente em 07/12/2026.
+- Baseline de regressão automatizada .NET: 279/279 testes aprovados.
+- Integração real da inicialização da API condicionada à autorização específica.
+- Fechamento Git pendente.
+
+Termo de aceite: [DSF-TH-ST020508-05B — Termo de Homologação Técnica](docs/homologacao/DSF-TH-ST020508-05B.md).
 
 ## Validação
 
@@ -65,6 +158,38 @@ Windows PowerShell 5.1, a partir da raiz:
 ```
 
 Modos adicionais: Guard, SqlServer, PostgreSql e Quick (com -Suite). Regressão Full homologada: 260/260; oito cenários negativos adicionais homologados separadamente. Consulte DSF-0005 para pré-requisitos e limitações. Credenciais fora do repositório.
+
+### Validação funcional da inicialização da API
+
+Executar a partir da raiz do repositório, utilizando Windows PowerShell:
+
+**Suíte Api:**
+
+```powershell
+powershell.exe -NoProfile -File .\scripts\validation\Test-DsfApiStartup.ps1 -Suite Api -HttpPort 5100
+```
+
+**Suíte Executor:**
+
+```powershell
+powershell.exe -NoProfile -File .\scripts\validation\Test-DsfApiStartup.ps1 -Suite Executor -HttpPort 5100
+```
+
+**Suíte Full:**
+
+```powershell
+powershell.exe -NoProfile -File .\scripts\validation\Test-DsfApiStartup.ps1 -Suite Full -HttpPort 5100
+```
+
+| Suíte | Baseline homologada |
+|---|---:|
+| Api | 17/17 |
+| Executor | 12/12 |
+| Full | 29/29 |
+
+As suítes utilizam dependências simuladas e credenciais fictícias, sem necessidade de conexão com bancos de dados reais.
+
+Os pré-requisitos, procedimentos de execução, critérios de aprovação e limitações encontram-se no [DSF-0008](docs/desenvolvimento/DSF-0008-Validacao-de-Inicializacao-da-API.md).
 
 ## Migrator
 

@@ -74,3 +74,20 @@ Desktop.ini
 
 # Arquivos auxiliares locais
 /_local/
+
+# DSF - Exportacoes auxiliares na raiz
+/DSF-Contexto-*.zip
+/ST020508-*.zip
+/GIT-STATUS-*.txt
+/GIT*-Inventario-*.txt
+
+# Relatorios de testes e cobertura
+*.trx
+*.coverage
+*.coveragexml
+*.binlog
+
+# Arquivos auxiliares compactados na raiz
+/*.7z
+/*.rar
+/*.zip

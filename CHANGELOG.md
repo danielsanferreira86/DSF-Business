@@ -5,6 +5,129 @@ documentadas neste arquivo.
 
 ## [Unreleased]
 
+- A Ordem 05.03 consolidou a MI00022 como baseline de trabalho após a homologação técnica condicionada da ST.01. As condições remanescentes estão no [backlog técnico](docs/desenvolvimento/DSF-Backlog-Tecnico.md).
+
+- MI00022 ajusta os parâmetros BIGINT, DECIMAL(18,6) e horário com microssegundos. A regressão em TEST cobre a reutilização física do pool de auditoria, a contenção entre grafo e parâmetros e a verificação das credenciais técnicas de TEST pelo executor central.
+
+- Fundação de dados em TEST até MI00021, com controles de módulos e parâmetros, contexto transacional de auditoria, identidade persistente e cinco seeds por provedor. Ver `docs/banco-de-dados/Fundacao-MI00021.md` e o relatório da Ordem 05.01 para os limites de cobertura.
+
+### ST.02.04 — Configuração e Injeção de Dependências (2026-12-07)
+
+#### Adicionado
+
+- Infraestrutura de configurações tipadas com Options.
+- Configuração explícita dos ambientes Development, Test, Staging e Production.
+- Contrato e implementação de fornecimento seguro de credenciais.
+- Executor PowerShell integrado ao DPAPI e Environment Guard.
+- Registradores de dependências por camada.
+- Validação obrigatória na inicialização da API.
+- Proteção Fail Closed.
+- Projeto DSF.Core.Infrastructure.Tests com 80 novos testes.
+- Rotinas de homologação funcional da API e do executor PowerShell.
+- Documento técnico DSF-0007.
+
+#### Alterado
+
+- Centralização das dependências NuGet do backend.
+- Atualização das dependências Microsoft.Extensions utilizadas na etapa para 10.0.15.
+- Integração da raiz de composição no Program.cs.
+
+#### Corrigido
+
+- Chave excedente em DatabaseCredentialException.cs.
+- Referências ausentes no projeto DSF.Core.Infrastructure.Tests.
+- Critério de validação da rejeição EX08.
+
+#### Homologação
+
+- 11 projetos compilados.
+- Zero erros e avisos.
+- 168/168 testes automatizados .NET aprovados.
+- 15/15 cenários funcionais da API aprovados.
+- 12/12 cenários funcionais do executor aprovados.
+- 195/195 verificações consolidadas.
+
+Nenhuma conexão real com banco de dados foi necessária para a homologação desta etapa.
+
+### ST.02.05.08 — Homologação funcional da inicialização da API — Grupo 05.B (2026-12-07)
+
+#### Adicionado
+
+- Projeto DSF.API.Tests integrado à solução DSF-Business.slnx.
+- Infraestrutura de testes funcionais com xUnit e Microsoft.AspNetCore.Mvc.Testing.
+- Host de testes com substituição controlada das dependências de persistência e fornecimento de credenciais.
+- Matriz funcional da API composta por 17 cenários.
+- ExecutorProbe independente da solução principal.
+- Gerenciamento e isolamento dos processos auxiliares mediante Windows Job Object.
+- Identificação individual das execuções, cenários e processos auxiliares.
+- Verificação da identidade dos processos responsáveis pelos listeners HTTP.
+- Verificação de integridade das cópias do executor oficial e do Environment Guard mediante SHA-256.
+- Geração de evidências individualizadas por execução.
+- Consolidação das evidências mediante manifesto SHA-256.
+- Documento técnico DSF-0008 — Validação de Inicialização da API, revisão 1.0.
+
+#### Alterado
+
+- Test-DsfApiStartup.ps1 adaptado para coordenar as suítes Api, Executor e Full.
+- Test-DsfApiExecutor.ps1 adaptado para utilizar o ExecutorProbe em ambiente temporário isolado.
+- Program.cs adaptado para permitir a utilização do host de testes mediante declaração partial da classe Program.
+- DSF-0007 complementado com referência à infraestrutura de homologação funcional.
+- README atualizado com a baseline técnica e os procedimentos de execução.
+- Backlog Técnico atualizado com as entregas e pendências da etapa.
+
+#### Segurança e isolamento
+
+- Preservação do StartupConfigurationValidator.
+- Preservação do DatabaseStartupValidator.
+- Preservação da proteção Fail Closed.
+- Preservação do Invoke-DsfApi.ps1.
+- Preservação do DsfEnvironmentGuard.psm1.
+- Preservação do Invoke-DsfValidation.ps1.
+- Preservação das migrations publicadas.
+- Utilização exclusiva de credenciais fictícias nas suítes funcionais.
+- Ausência de mecanismos de fallback para a aplicação real.
+- Restrição dos listeners HTTP auxiliares ao endereço 127.0.0.1.
+- Encerramento controlado dos processos auxiliares.
+- Preservação das variáveis de ambiente do processo pai.
+- Limpeza dos recursos temporários pertencentes à execução.
+
+#### Homologação
+
+- 12 projetos integrados à solução.
+- Compilação da solução com zero erros e avisos.
+- Compilação independente do ExecutorProbe com zero erros e avisos.
+- 82/82 testes DSF.Core.Domain.Tests aprovados.
+- 174/174 testes DSF.Core.Infrastructure.Tests aprovados.
+- 6/6 testes DSF.DatabaseMigrator.Tests aprovados.
+- 17/17 testes DSF.API.Tests aprovados.
+- 279/279 testes automatizados .NET aprovados.
+- 17/17 cenários da suíte Api aprovados.
+- 12/12 cenários da suíte Executor aprovados.
+- 12/12 cenários da repetição da suíte Executor aprovados.
+- 29/29 cenários da suíte Full aprovados.
+- 34/34 hashes do manifesto de evidências conferidos.
+- Documentação técnica DSF-0008 homologada na revisão 1.0.
+
+Os quantitativos das suítes funcionais não devem ser somados indiscriminadamente aos testes automatizados .NET, pois existem cenários executados em mais de uma modalidade.
+
+#### Limitações e pendências
+
+- A homologação funcional da inicialização não comprova conectividade real com SQL Server ou PostgreSQL.
+- Testes de integração real permanecem condicionados à autorização específica e à utilização exclusiva dos ambientes TEST.
+- Encerramento formal da ST.02.05.08 — Grupo 05.B concluído em 07/12/2026.
+- Etapas H.01 a H.15 integralmente homologadas.
+- Aceite definitivo formalizado no [Termo de Homologação DSF-TH-ST020508-05B](docs/homologacao/DSF-TH-ST020508-05B.md).
+- Fechamento Git pendente.
+
+Documentação complementar: [DSF-0008 — Validação de Inicialização da API](docs/desenvolvimento/DSF-0008-Validacao-de-Inicializacao-da-API.md).
+
+### Fixed
+
+- MI00017 (DSF-OC-00025): alfabeto ASCII do login em SQL Server e PostgreSQL.
+- DSF-OC-00026: reconhecimento de nomes exatos entre aspas nos diagnósticos do SQL Server.
+- Sondas de prontidão do SQL Server consultam o bloqueio sem ocupar o recurso da conexão A.
+- Executores registram contagens das fixtures de segurança e verificam os diagnósticos por código e identificador exato.
+
 ### Planned
 
 - Restrições e índices (ST.01.06.07), auditoria, seeds e integridade.

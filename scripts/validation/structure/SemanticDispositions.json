@@ -1,0 +1,1115 @@
+{
+  "auditoria.contexto_transacao.transacao_id": {
+    "category": "DEFAULT",
+    "disposition": "diferença intencional",
+    "basis": "Identificador local da transação, sessão ou principal obtido do motor. O trigger valida a origem do valor e seu vínculo à transação.",
+    "sqlserver": "(current_transaction_id())",
+    "postgresql": "txid_current()"
+  },
+  "auditoria.contexto_transacao.conexao_id": {
+    "category": "DEFAULT",
+    "disposition": "diferença intencional",
+    "basis": "Identificador local da transação, sessão ou principal obtido do motor. O trigger valida a origem do valor e seu vínculo à transação.",
+    "sqlserver": "(@@spid)",
+    "postgresql": "pg_backend_pid()"
+  },
+  "auditoria.contexto_transacao.identidade_tecnica": {
+    "category": "DEFAULT",
+    "disposition": "diferença intencional",
+    "basis": "Identificador local da transação, sessão ou principal obtido do motor. O trigger valida a origem do valor e seu vínculo à transação.",
+    "sqlserver": "(original_login())",
+    "postgresql": "SESSION_USER"
+  },
+  "auditoria.contexto_transacao.criado_em_utc": {
+    "category": "DEFAULT",
+    "disposition": "diferença intencional",
+    "basis": "SYSUTCDATETIME captura o instante da avaliação. CURRENT_TIMESTAMP fixa o início da transação. Ambos representam um instante UTC; não usar este campo para ordenar eventos dentro da transação.",
+    "sqlserver": "(sysutcdatetime())",
+    "postgresql": "CURRENT_TIMESTAMP"
+  },
+  "cadastro.cidade.uq_cidade_pais_estado_id": {
+    "category": "UNIQUE",
+    "disposition": "equivalência estática",
+    "basis": "A chave ordenada contém id, PK obrigatória e única nos dois catálogos. A diferença do tratamento de NULL em estado_id não admite uma segunda linha com o mesmo id.",
+    "sqlserver": {
+      "table": "cadastro.cidade",
+      "name": "uq_cidade_pais_estado_id",
+      "type_desc": "UNIQUE_CONSTRAINT",
+      "definition": null,
+      "is_disabled": null,
+      "is_not_trusted": null
+    },
+    "postgresql": {
+      "table": "cadastro.cidade",
+      "name": "uq_cidade_pais_estado_id",
+      "contype": "u",
+      "definition": "UNIQUE (pais_id, estado_id, id)",
+      "convalidated": true
+    }
+  },
+  "auditoria.evento_detalhe.ck_evento_detalhe_protegido": {
+    "category": "CHECK",
+    "disposition": "equivalência estática",
+    "basis": "Os dois predicados exigem NULL nos valores anterior e novo quando o indicador é verdadeiro. Prova operacional adicional no teste AuditPool.",
+    "sqlserver": {
+      "table": "auditoria.evento_detalhe",
+      "name": "ck_evento_detalhe_protegido",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([valor_protegido]=(0) OR [valor_anterior] IS NULL AND [valor_novo] IS NULL)",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "auditoria.evento_detalhe",
+      "name": "ck_evento_detalhe_protegido",
+      "contype": "c",
+      "definition": "CHECK (((valor_protegido = false) OR ((valor_anterior IS NULL) AND (valor_novo IS NULL))))",
+      "convalidated": true
+    }
+  },
+  "cadastro.cidade.ck_cidade_br_estado": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "UPPER(pais_iso2) e estado obrigatório para BR. Equivalência para os códigos ISO ASCII. A collation fora do domínio ISO precisa de política explícita.",
+    "sqlserver": {
+      "table": "cadastro.cidade",
+      "name": "ck_cidade_br_estado",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(upper([pais_iso2])<>'BR' OR [estado_id] IS NOT NULL)",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.cidade",
+      "name": "ck_cidade_br_estado",
+      "contype": "c",
+      "definition": "CHECK (((upper((pais_iso2)::text) <> 'BR'::text) OR (estado_id IS NOT NULL)))",
+      "convalidated": true
+    }
+  },
+  "cadastro.pessoa_documento.ck_documento_numero": {
+    "category": "CHECK",
+    "disposition": "equivalência estática",
+    "basis": "LTRIM/RTRIM sem argumento e btrim sem argumento retiram o espaço ASCII nas extremidades. A verificação do comprimento evita o padding da igualdade textual no SQL Server.",
+    "sqlserver": {
+      "table": "cadastro.pessoa_documento",
+      "name": "ck_documento_numero",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(datalength([numero])>(0) AND datalength([numero])=datalength(ltrim(rtrim([numero]))))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.pessoa_documento",
+      "name": "ck_documento_numero",
+      "contype": "c",
+      "definition": "CHECK (((length((numero)::text) > 0) AND ((numero)::text = btrim((numero)::text))))",
+      "convalidated": true
+    }
+  },
+  "cadastro.tipo_contato.ck_tipo_contato_prefixo": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "sqlserver": {
+      "table": "cadastro.tipo_contato",
+      "name": "ck_tipo_contato_prefixo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.tipo_contato",
+      "name": "ck_tipo_contato_prefixo",
+      "contype": "c",
+      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "convalidated": true
+    }
+  },
+  "cadastro.tipo_documento.ck_tipo_documento_prefixo": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "sqlserver": {
+      "table": "cadastro.tipo_documento",
+      "name": "ck_tipo_documento_prefixo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.tipo_documento",
+      "name": "ck_tipo_documento_prefixo",
+      "contype": "c",
+      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "convalidated": true
+    }
+  },
+  "cadastro.tipo_endereco.ck_tipo_endereco_prefixo": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "sqlserver": {
+      "table": "cadastro.tipo_endereco",
+      "name": "ck_tipo_endereco_prefixo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.tipo_endereco",
+      "name": "ck_tipo_endereco_prefixo",
+      "contype": "c",
+      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "convalidated": true
+    }
+  },
+  "cadastro.tipo_relacionamento.ck_tipo_relacionamento_prefixo": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "sqlserver": {
+      "table": "cadastro.tipo_relacionamento",
+      "name": "ck_tipo_relacionamento_prefixo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.tipo_relacionamento",
+      "name": "ck_tipo_relacionamento_prefixo",
+      "contype": "c",
+      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "convalidated": true
+    }
+  },
+  "cadastro.unidade_medida.ck_unidade_medida_prefixo": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "sqlserver": {
+      "table": "cadastro.unidade_medida",
+      "name": "ck_unidade_medida_prefixo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.unidade_medida",
+      "name": "ck_unidade_medida_prefixo",
+      "contype": "c",
+      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "convalidated": true
+    }
+  },
+  "core.historico_script.ck_historico_script_checksum": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "O migrador valida código/categoria e SHA hexadecimal ASCII sobre os bytes reais. CHECKs físicos usam LIKE binário ou regex. Falta prova para inserções manuais contendo caracteres de controle.",
+    "sqlserver": {
+      "table": "core.historico_script",
+      "name": "ck_historico_script_checksum",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(datalength([checksum])=(128) AND NOT ([checksum]) collate Latin1_General_100_BIN2 like '%[^0-9a-f]%')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.historico_script",
+      "name": "ck_historico_script_checksum",
+      "contype": "c",
+      "definition": "CHECK (((checksum)::text ~ '^[0-9a-f]{64}$'::text))",
+      "convalidated": true
+    }
+  },
+  "core.historico_script.ck_historico_script_codigo": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "O migrador valida código/categoria e SHA hexadecimal ASCII sobre os bytes reais. CHECKs físicos usam LIKE binário ou regex. Falta prova para inserções manuais contendo caracteres de controle.",
+    "sqlserver": {
+      "table": "core.historico_script",
+      "name": "ck_historico_script_codigo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(datalength([codigo_script])=(14) AND ([codigo_script]) collate Latin1_General_100_BIN2 like case [categoria] when (1) then 'MI' when (2) then 'SE' when (3) then 'MT' when (4) then 'VD'  end+'[0-9][0-9][0-9][0-9][0-9]' AND right([codigo_script],(5))<>'00000')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.historico_script",
+      "name": "ck_historico_script_codigo",
+      "contype": "c",
+      "definition": "CHECK ((((codigo_script)::text ~ (('^'::text ||\nCASE categoria\n    WHEN 1 THEN 'MI'::text\n    WHEN 2 THEN 'SE'::text\n    WHEN 3 THEN 'MT'::text\n    WHEN 4 THEN 'VD'::text\n    ELSE NULL::text\nEND) || '[0-9]{5}$'::text)) AND (\"right\"((codigo_script)::text, 5) <> '00000'::text)))",
+      "convalidated": true
+    }
+  },
+  "core.historico_script.ck_historico_script_provedor": {
+    "category": "CHECK",
+    "disposition": "diferença intencional",
+    "basis": "Cada banco exige seu próprio nome canônico. O migrador confere o nome contra o provedor conectado.",
+    "sqlserver": {
+      "table": "core.historico_script",
+      "name": "ck_historico_script_provedor",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(([provedor]) collate Latin1_General_100_BIN2=N'sqlserver' AND datalength([provedor])=datalength(N'sqlserver'))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.historico_script",
+      "name": "ck_historico_script_provedor",
+      "contype": "c",
+      "definition": "CHECK (((provedor)::text = 'postgresql'::text))",
+      "convalidated": true
+    }
+  },
+  "core.historico_script.ck_historico_script_utc": {
+    "category": "CHECK",
+    "disposition": "diferença intencional",
+    "basis": "SQL Server conserva e verifica o offset zero. PostgreSQL normaliza o instante e perde o offset original. O produtor deve validar a representação UTC antes do envio.",
+    "sqlserver": {
+      "table": "core.historico_script",
+      "name": "ck_historico_script_utc",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(datepart(tzoffset,[iniciado_em_utc])=(0) AND ([finalizado_em_utc] IS NULL OR datepart(tzoffset,[finalizado_em_utc])=(0)))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": null
+  },
+  "core.parametro_definicao.ck_parametro_definicao_padrao": {
+    "category": "CHECK",
+    "disposition": "divergência de contrato corrigida",
+    "basis": "MI00021 limitava domínio e precisão frente ao contrato. MI00022 verifica limites, defaults, valores e preferências existentes, amplia BIGINT e horário, compara faixas sem arredondar na quarta casa. TS105 contém vetores dos limites.",
+    "sqlserver": {
+      "table": "core.parametro_definicao",
+      "name": "ck_parametro_definicao_padrao",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(([valor_padrao] IS NULL OR [core].[parametro_valido]([tipo_dado],[valor_padrao])=(1)) AND ([sensivel]=(0) OR [valor_padrao] IS NULL AND [valor_minimo] IS NULL AND [valor_maximo] IS NULL) AND ([valor_minimo] IS NULL OR ([tipo_dado]=(3) OR [tipo_dado]=(2)) AND [core].[parametro_valido]([tipo_dado],[valor_minimo])=(1)) AND ([valor_maximo] IS NULL OR ([tipo_dado]=(3) OR [tipo_dado]=(2)) AND [core].[parametro_valido]([tipo_dado],[valor_maximo])=(1)))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.parametro_definicao",
+      "name": "ck_parametro_definicao_padrao",
+      "contype": "c",
+      "definition": "CHECK ((((valor_padrao IS NULL) OR (core.parametro_valido(tipo_dado, valor_padrao) = true)) AND ((sensivel = false) OR ((valor_padrao IS NULL) AND (valor_minimo IS NULL) AND (valor_maximo IS NULL))) AND ((valor_minimo IS NULL) OR ((tipo_dado = ANY (ARRAY[2, 3])) AND (core.parametro_valido(tipo_dado, valor_minimo) = true))) AND ((valor_maximo IS NULL) OR ((tipo_dado = ANY (ARRAY[2, 3])) AND (core.parametro_valido(tipo_dado, valor_maximo) = true)))))",
+      "convalidated": true
+    }
+  },
+  "core.parametro_definicao.ck_parametro_definicao_tipo": {
+    "category": "CHECK",
+    "disposition": "equivalência estática",
+    "basis": "Intervalo inclusivo de 1 a 8 nos dois provedores.",
+    "sqlserver": {
+      "table": "core.parametro_definicao",
+      "name": "ck_parametro_definicao_tipo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([tipo_dado]>=(1) AND [tipo_dado]<=(8))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.parametro_definicao",
+      "name": "ck_parametro_definicao_tipo",
+      "contype": "c",
+      "definition": "CHECK (((tipo_dado >= 1) AND (tipo_dado <= 8)))",
+      "convalidated": true
+    }
+  },
+  "core.parametro_escopo.ck_parametro_escopo_tipo": {
+    "category": "CHECK",
+    "disposition": "equivalência estática",
+    "basis": "Intervalo inclusivo de 1 a 5 nos dois provedores.",
+    "sqlserver": {
+      "table": "core.parametro_escopo",
+      "name": "ck_parametro_escopo_tipo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([tipo_escopo]>=(1) AND [tipo_escopo]<=(5))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.parametro_escopo",
+      "name": "ck_parametro_escopo_tipo",
+      "contype": "c",
+      "definition": "CHECK (((tipo_escopo >= 1) AND (tipo_escopo <= 5)))",
+      "convalidated": true
+    }
+  },
+  "core.parametro_opcao.ck_parametro_opcao_codigo": {
+    "category": "CHECK",
+    "disposition": "equivalência estática",
+    "basis": "Alfabeto ASCII de letras maiúsculas, dígitos e sublinhado. SQL traduz para A com verificação binária e comprimento, PostgreSQL usa regex com collation C e limite da coluna.",
+    "sqlserver": {
+      "table": "core.parametro_opcao",
+      "name": "ck_parametro_opcao_codigo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(datalength([codigo])>=(2) AND datalength([codigo])<=(100) AND CONVERT([varbinary](100),translate(([codigo]) collate Latin1_General_100_BIN2,N'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_',replicate(N'A',(37))))=CONVERT([varbinary](100),replicate(N'A',datalength([codigo])/(2))))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.parametro_opcao",
+      "name": "ck_parametro_opcao_codigo",
+      "contype": "c",
+      "definition": "CHECK ((((codigo)::text COLLATE \"C\") ~ '^[A-Z0-9_]+$'::text))",
+      "convalidated": true
+    }
+  },
+  "core.parametro_valor.ck_parametro_valor_contexto": {
+    "category": "CHECK",
+    "disposition": "equivalência estática",
+    "basis": "Quatro ramos tornam obrigatória apenas a hierarquia correspondente ao escopo. As FKs compostas controlam vínculos cruzados.",
+    "sqlserver": {
+      "table": "core.parametro_valor",
+      "name": "ck_parametro_valor_contexto",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([tipo_escopo]=(1) AND [organizacao_id] IS NULL AND [empresa_id] IS NULL AND [estabelecimento_id] IS NULL OR [tipo_escopo]=(2) AND [organizacao_id] IS NOT NULL AND [empresa_id] IS NULL AND [estabelecimento_id] IS NULL OR [tipo_escopo]=(3) AND [organizacao_id] IS NOT NULL AND [empresa_id] IS NOT NULL AND [estabelecimento_id] IS NULL OR [tipo_escopo]=(4) AND [organizacao_id] IS NOT NULL AND [empresa_id] IS NOT NULL AND [estabelecimento_id] IS NOT NULL)",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.parametro_valor",
+      "name": "ck_parametro_valor_contexto",
+      "contype": "c",
+      "definition": "CHECK ((((tipo_escopo = 1) AND (organizacao_id IS NULL) AND (empresa_id IS NULL) AND (estabelecimento_id IS NULL)) OR ((tipo_escopo = 2) AND (organizacao_id IS NOT NULL) AND (empresa_id IS NULL) AND (estabelecimento_id IS NULL)) OR ((tipo_escopo = 3) AND (organizacao_id IS NOT NULL) AND (empresa_id IS NOT NULL) AND (estabelecimento_id IS NULL)) OR ((tipo_escopo = 4) AND (organizacao_id IS NOT NULL) AND (empresa_id IS NOT NULL) AND (estabelecimento_id IS NOT NULL))))",
+      "convalidated": true
+    }
+  },
+  "core.perfil_capacidade.ck_perfil_capacidade_perfil": {
+    "category": "CHECK",
+    "disposition": "equivalência estática",
+    "basis": "OR de três constantes e ANY de 1, 2 e 3 sobre uma coluna inteira têm a mesma tabela-verdade.",
+    "sqlserver": {
+      "table": "core.perfil_capacidade",
+      "name": "ck_perfil_capacidade_perfil",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([perfil_implantacao]=(3) OR [perfil_implantacao]=(2) OR [perfil_implantacao]=(1))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "core.perfil_capacidade",
+      "name": "ck_perfil_capacidade_perfil",
+      "contype": "c",
+      "definition": "CHECK ((perfil_implantacao = ANY (ARRAY[1, 2, 3])))",
+      "convalidated": true
+    }
+  },
+  "seguranca.perfil.ck_perfil_codigo_nativo": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "sqlserver": {
+      "table": "seguranca.perfil",
+      "name": "ck_perfil_codigo_nativo",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "([nativo]=(1) AND [protegido]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND (left(upper([codigo]),(4))) collate Latin1_General_100_BIN2<>N'DSF_')",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "seguranca.perfil",
+      "name": "ck_perfil_codigo_nativo",
+      "contype": "c",
+      "definition": "CHECK ((((nativo = true) AND (protegido = true) AND (\"left\"((codigo)::text, 4) = 'DSF_'::text)) OR ((nativo = false) AND (\"left\"(upper((codigo)::text), 4) <> 'DSF_'::text))))",
+      "convalidated": true
+    }
+  },
+  "cadastro.pessoa_documento.ux_documento_estrategia_3": {
+    "category": "INDEX",
+    "disposition": "equivalência condicionada",
+    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode.",
+    "sqlserver": [
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_3",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(3))",
+        "column": "organizacao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_3",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(3))",
+        "column": "tipo_documento_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_3",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(3))",
+        "column": "numero",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_3",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(3))",
+        "column": "pais_emissor_id",
+        "key_ordinal": 4,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "cadastro.pessoa_documento",
+      "name": "ux_documento_estrategia_3",
+      "definition": "CREATE UNIQUE INDEX ux_documento_estrategia_3 ON cadastro.pessoa_documento USING btree (organizacao_id, tipo_documento_id, numero, pais_emissor_id) WHERE (estrategia_unicidade = 3)",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "(estrategia_unicidade = 3)"
+    }
+  },
+  "cadastro.pessoa_documento.ux_documento_estrategia_4": {
+    "category": "INDEX",
+    "disposition": "equivalência condicionada",
+    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode.",
+    "sqlserver": [
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_4",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(4))",
+        "column": "organizacao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_4",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(4))",
+        "column": "tipo_documento_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_4",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(4))",
+        "column": "numero",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_4",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(4))",
+        "column": "estado_emissor_id",
+        "key_ordinal": 4,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "cadastro.pessoa_documento",
+      "name": "ux_documento_estrategia_4",
+      "definition": "CREATE UNIQUE INDEX ux_documento_estrategia_4 ON cadastro.pessoa_documento USING btree (organizacao_id, tipo_documento_id, numero, estado_emissor_id) WHERE (estrategia_unicidade = 4)",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "(estrategia_unicidade = 4)"
+    }
+  },
+  "cadastro.pessoa_documento.ux_documento_estrategia_5": {
+    "category": "INDEX",
+    "disposition": "equivalência condicionada",
+    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode.",
+    "sqlserver": [
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_5",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(5))",
+        "column": "organizacao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_5",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(5))",
+        "column": "tipo_documento_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_5",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(5))",
+        "column": "numero",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "cadastro.pessoa_documento",
+        "name": "ux_documento_estrategia_5",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([estrategia_unicidade]=(5))",
+        "column": "cidade_emissora_id",
+        "key_ordinal": 4,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "cadastro.pessoa_documento",
+      "name": "ux_documento_estrategia_5",
+      "definition": "CREATE UNIQUE INDEX ux_documento_estrategia_5 ON cadastro.pessoa_documento USING btree (organizacao_id, tipo_documento_id, numero, cidade_emissora_id) WHERE (estrategia_unicidade = 5)",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "(estrategia_unicidade = 5)"
+    }
+  },
+  "core.implantacao.ux_implantacao_singleton": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "MI00002 cria índice único sobre constante 1 nos dois provedores. SQL Server usa coluna calculada persistida. A prova estática depende do DDL protegido; coletar expressão calculada para detectar alteração direta de catálogo.",
+    "sqlserver": [
+      {
+        "table": "core.implantacao",
+        "name": "ux_implantacao_singleton",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": null,
+        "column": "singleton_chave",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "core.implantacao",
+      "name": "ux_implantacao_singleton",
+      "definition": "CREATE UNIQUE INDEX ux_implantacao_singleton ON core.implantacao USING btree ((1))",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": null
+    }
+  },
+  "core.parametro_valor.ux_parametro_valor_empresa": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "O CHECK de forma do contexto torna obrigatória cada coluna territorial da chave filtrada para este escopo. Chave não contém NULL nas linhas indexadas.",
+    "sqlserver": [
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_empresa",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(3))",
+        "column": "parametro_definicao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_empresa",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(3))",
+        "column": "implantacao_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_empresa",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(3))",
+        "column": "organizacao_id",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_empresa",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(3))",
+        "column": "empresa_id",
+        "key_ordinal": 4,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "core.parametro_valor",
+      "name": "ux_parametro_valor_empresa",
+      "definition": "CREATE UNIQUE INDEX ux_parametro_valor_empresa ON core.parametro_valor USING btree (parametro_definicao_id, implantacao_id, organizacao_id, empresa_id) WHERE (tipo_escopo = 3)",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "(tipo_escopo = 3)"
+    }
+  },
+  "core.parametro_valor.ux_parametro_valor_estabelecimento": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "O CHECK de forma do contexto torna obrigatória cada coluna territorial da chave filtrada para este escopo. Chave não contém NULL nas linhas indexadas.",
+    "sqlserver": [
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_estabelecimento",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(4))",
+        "column": "parametro_definicao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_estabelecimento",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(4))",
+        "column": "implantacao_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_estabelecimento",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(4))",
+        "column": "organizacao_id",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_estabelecimento",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(4))",
+        "column": "empresa_id",
+        "key_ordinal": 4,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_estabelecimento",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(4))",
+        "column": "estabelecimento_id",
+        "key_ordinal": 5,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "core.parametro_valor",
+      "name": "ux_parametro_valor_estabelecimento",
+      "definition": "CREATE UNIQUE INDEX ux_parametro_valor_estabelecimento ON core.parametro_valor USING btree (parametro_definicao_id, implantacao_id, organizacao_id, empresa_id, estabelecimento_id) WHERE (tipo_escopo = 4)",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "(tipo_escopo = 4)"
+    }
+  },
+  "core.parametro_valor.ux_parametro_valor_organizacao": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "O CHECK de forma do contexto torna obrigatória cada coluna territorial da chave filtrada para este escopo. Chave não contém NULL nas linhas indexadas.",
+    "sqlserver": [
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_organizacao",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(2))",
+        "column": "parametro_definicao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_organizacao",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(2))",
+        "column": "implantacao_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "core.parametro_valor",
+        "name": "ux_parametro_valor_organizacao",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([tipo_escopo]=(2))",
+        "column": "organizacao_id",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "core.parametro_valor",
+      "name": "ux_parametro_valor_organizacao",
+      "definition": "CREATE UNIQUE INDEX ux_parametro_valor_organizacao ON core.parametro_valor USING btree (parametro_definicao_id, implantacao_id, organizacao_id) WHERE (tipo_escopo = 2)",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "(tipo_escopo = 2)"
+    }
+  },
+  "organizacional.politica_compartilhamento.ux_politica_ativa_empresa": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "ck_politica_compartilhamento_1 obriga a chave da estratégia nas linhas indexadas. Ativo e estratégia filtram a mesma população em ambos os motores.",
+    "sqlserver": [
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_empresa",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(3))",
+        "column": "organizacao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_empresa",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(3))",
+        "column": "dominio_compartilhamento_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_empresa",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(3))",
+        "column": "empresa_id",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "organizacional.politica_compartilhamento",
+      "name": "ux_politica_ativa_empresa",
+      "definition": "CREATE UNIQUE INDEX ux_politica_ativa_empresa ON organizacional.politica_compartilhamento USING btree (organizacao_id, dominio_compartilhamento_id, empresa_id) WHERE ((ativo = true) AND (estrategia = 3))",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "((ativo = true) AND (estrategia = 3))"
+    }
+  },
+  "organizacional.politica_compartilhamento.ux_politica_ativa_estab": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "ck_politica_compartilhamento_1 obriga a chave da estratégia nas linhas indexadas. Ativo e estratégia filtram a mesma população em ambos os motores.",
+    "sqlserver": [
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_estab",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(4))",
+        "column": "organizacao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_estab",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(4))",
+        "column": "dominio_compartilhamento_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_estab",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(4))",
+        "column": "estabelecimento_id",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "organizacional.politica_compartilhamento",
+      "name": "ux_politica_ativa_estab",
+      "definition": "CREATE UNIQUE INDEX ux_politica_ativa_estab ON organizacional.politica_compartilhamento USING btree (organizacao_id, dominio_compartilhamento_id, estabelecimento_id) WHERE ((ativo = true) AND (estrategia = 4))",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "((ativo = true) AND (estrategia = 4))"
+    }
+  },
+  "organizacional.politica_compartilhamento.ux_politica_ativa_grupo": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "ck_politica_compartilhamento_1 obriga a chave da estratégia nas linhas indexadas. Ativo e estratégia filtram a mesma população em ambos os motores.",
+    "sqlserver": [
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_grupo",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(5))",
+        "column": "organizacao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_grupo",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(5))",
+        "column": "dominio_compartilhamento_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_grupo",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND [estrategia]=(5))",
+        "column": "grupo_compartilhamento_id",
+        "key_ordinal": 3,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "organizacional.politica_compartilhamento",
+      "name": "ux_politica_ativa_grupo",
+      "definition": "CREATE UNIQUE INDEX ux_politica_ativa_grupo ON organizacional.politica_compartilhamento USING btree (organizacao_id, dominio_compartilhamento_id, grupo_compartilhamento_id) WHERE ((ativo = true) AND (estrategia = 5))",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "((ativo = true) AND (estrategia = 5))"
+    }
+  },
+  "organizacional.politica_compartilhamento.ux_politica_ativa_org": {
+    "category": "INDEX",
+    "disposition": "equivalência estática",
+    "basis": "ck_politica_compartilhamento_1 obriga a chave da estratégia nas linhas indexadas. Ativo e estratégia filtram a mesma população em ambos os motores.",
+    "sqlserver": [
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_org",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND ([estrategia] IN ((1), (2))))",
+        "column": "organizacao_id",
+        "key_ordinal": 1,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      },
+      {
+        "table": "organizacional.politica_compartilhamento",
+        "name": "ux_politica_ativa_org",
+        "is_unique": true,
+        "is_disabled": false,
+        "filter_definition": "([ativo]=(1) AND ([estrategia] IN ((1), (2))))",
+        "column": "dominio_compartilhamento_id",
+        "key_ordinal": 2,
+        "is_included_column": false,
+        "is_descending_key": false,
+        "type_desc": "NONCLUSTERED",
+        "is_primary_key": false,
+        "is_unique_constraint": false
+      }
+    ],
+    "postgresql": {
+      "table": "organizacional.politica_compartilhamento",
+      "name": "ux_politica_ativa_org",
+      "definition": "CREATE UNIQUE INDEX ux_politica_ativa_org ON organizacional.politica_compartilhamento USING btree (organizacao_id, dominio_compartilhamento_id) WHERE ((ativo = true) AND (estrategia = ANY (ARRAY[1, 2])))",
+      "indisunique": true,
+      "indisvalid": true,
+      "indisready": true,
+      "indnullsnotdistinct": false,
+      "filter_definition": "((ativo = true) AND (estrategia = ANY (ARRAY[1, 2])))"
+    }
+  }
+}

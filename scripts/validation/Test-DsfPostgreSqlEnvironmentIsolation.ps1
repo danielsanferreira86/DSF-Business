@@ -4,17 +4,53 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $identities = @(
-    @{ User='dsf_dev_migrator'; File='dev-migrator.xml'; Own='dsf_business_dev'; Other='dsf_business_test' },
-    @{ User='dsf_dev_app'; File='dev-app.xml'; Own='dsf_business_dev'; Other='dsf_business_test' },
-    @{ User='dsf_test_migrator'; File='test-migrator.xml'; Own='dsf_business_test'; Other='dsf_business_dev' },
-    @{ User='dsf_test_app'; File='test-app.xml'; Own='dsf_business_test'; Other='dsf_business_dev' }
+    @{
+        User = 'dsf_dev_migrator';
+        File = 'dev-migrator.xml';
+        Own = 'dsf_business_dev';
+        Other = 'dsf_business_test'
+    },
+    @{
+        User = 'dsf_dev_app';
+        File = 'dev-app.xml';
+        Own = 'dsf_business_dev';
+        Other = 'dsf_business_test'
+    },
+    @{
+        User = 'dsf_test_migrator';
+        File = 'test-migrator.xml';
+        Own = 'dsf_business_test';
+        Other = 'dsf_business_dev'
+    },
+    @{
+        User = 'dsf_test_app';
+        File = 'test-app.xml';
+        Own = 'dsf_business_test';
+        Other = 'dsf_business_dev'
+    }
 )
 function Invoke-Probe($Identity, [string]$Database) {
-    if ($Database -notin @('dsf_business_dev','dsf_business_test')) { throw 'Database not allowed.' }
-    if (Test-Path Env:PGPASSWORD) { throw 'PGPASSWORD already exists.' }
-    $source = if ($Identity.Own -ceq 'dsf_business_dev') { 'Dev' } else { 'Test' }
-    $target = if ($source -ceq 'Dev') { 'Test' } else { 'Dev' }
-    $role = if ($Identity.User.EndsWith('_migrator')) { 'Migrator' } else { 'App' }
+    if ($Database -notin @('dsf_business_dev', 'dsf_business_test')) {
+        throw 'Database not allowed.'
+    }
+    if (Test-Path Env:PGPASSWORD) {
+        throw 'PGPASSWORD already exists.'
+    }
+    $source = if ($Identity.Own -ceq 'dsf_business_dev') {
+        'Dev'
+    } else {
+        'Test'
+    }
+    $target = if ($source -ceq 'Dev') {
+        'Test'
+    } else {
+        'Dev'
+    }
+    $role = if ($Identity.User.EndsWith('_migrator')) {
+        'Migrator'
+    } else {
+        'App'
+    }
     Assert-DsfExecutionTarget -Provider PostgreSql -Environment $source -Server localhost -Port 5432 -Database $Identity.Own -Operation Isolation
     if ($Database -cne $Identity.Own) {
         Assert-DsfIsolationProbe -Provider PostgreSql -SourceEnvironment $source -TargetEnvironment $target -Server localhost -Port 5432 -Database $Database -Role $role -UserName $Identity.User
@@ -22,7 +58,11 @@ function Invoke-Probe($Identity, [string]$Database) {
     $credential = $null
     try {
         $credential = Import-Clixml -LiteralPath (Join-Path $root $Identity.File)
-        if ($credential -isnot [PSCredential] -or $credential.UserName -cne $Identity.User -or $credential.Password.Length -eq 0) { throw 'Invalid credential.' }
+        if ($credential -isnot [PSCredential] -or
+            $credential.UserName -cne $Identity.User -or
+            $credential.Password.Length -eq 0) {
+            throw 'Invalid credential.'
+        }
         Assert-DsfCredentialIdentity -Environment $source -Role $role -UserName $credential.UserName
         $env:PGPASSWORD = $credential.GetNetworkCredential().Password
         $ErrorActionPreference = 'Continue'
@@ -39,16 +79,20 @@ SELECT CASE WHEN (inet_server_addr() IN ('127.0.0.1'::inet, '::1'::inet)
         }
         $output = @(& $psql -h localhost -p 5432 -U $Identity.User -d $Database -w -X -q -t -A -v ON_ERROR_STOP=1 -c $query 2>&1)
         $code = $LASTEXITCODE
-        return @{ Code=$code; Text=(($output | ForEach-Object { $_.ToString() }) -join "`n") }
+        return @{ Code = $code; Text = (($output | ForEach-Object { $_.ToString() }) -join "`n") }
     } finally {
         Remove-Item Env:PGPASSWORD -ErrorAction SilentlyContinue
-        if ($credential -is [PSCredential]) { $credential.Password.Dispose() }
+        if ($credential -is [PSCredential]) {
+            $credential.Password.Dispose()
+        }
     }
 }
 function Test-Own($Identity) {
     $r = Invoke-Probe $Identity $Identity.Own
     $expected = "DSF_OK|$($Identity.Own)|$($Identity.User)|$($Identity.User)"
-    return ($r.Code -eq 0 -and @($r.Text -split '\r?\n' | Where-Object { $_.Trim() -ceq $expected }).Count -eq 1)
+    return ($r.Code -eq 0 -and @($r.Text -split '\r?\n' | Where-Object {
+        $_.Trim() -ceq $expected
+    }).Count -eq 1)
 }
 function Test-Denial($Result, [string]$Database) {
     $target = '["'']' + [regex]::Escape($Database) + '["'']'
@@ -61,43 +105,64 @@ function Test-Denial($Result, [string]$Database) {
 }
 $results = @()
 try {
-    if ($env:OS -ne 'Windows_NT') { throw 'Windows and DPAPI required.' }
-    if (Test-Path Env:PGPASSWORD) { throw 'PGPASSWORD already exists. Clear it before running.' }
+    if ($env:OS -ne 'Windows_NT') {
+        throw 'Windows and DPAPI required.'
+    }
+    if (Test-Path Env:PGPASSWORD) {
+        throw 'PGPASSWORD already exists. Clear it before running.'
+    }
     Import-Module -Name (Join-Path $PSScriptRoot '..\common\DsfEnvironmentGuard.psm1') -Force -ErrorAction Stop
     $root = Join-Path $env:LOCALAPPDATA 'DSF\Business\secrets\postgresql'
     $psql = (Get-Command psql.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
     # Reject inherited connection overrides that could redirect the probe or change its identity.
-    foreach ($name in @('PGHOSTADDR','PGSERVICE','PGOPTIONS')) {
-        if (Test-Path "Env:$name") { throw "Unexpected connection override: $name" }
+    foreach ($name in @('PGHOSTADDR', 'PGSERVICE', 'PGOPTIONS')) {
+        if (Test-Path "Env:$name") {
+            throw "Unexpected connection override: $name"
+        }
     }
     foreach ($i in $identities) {
-        if (-not (Test-Path -LiteralPath (Join-Path $root $i.File) -PathType Leaf)) { throw "Missing credential: $($i.File)" }
+        if (-not (Test-Path -LiteralPath (Join-Path $root $i.File) -PathType Leaf)) {
+            throw "Missing credential: $($i.File)"
+        }
     }
-    for ($phase=0; $phase -lt 2; $phase++) {
-        for ($n=0; $n -lt 4; $n++) {
-            $i=$identities[$n]
-            $id='TI{0:00}' -f ($phase*4+$n+1)
-            $operation=@('Own connection','Cross connection')[$phase]
-            $ok=$false
-            if ($phase -eq 0) { $ok=Test-Own $i }
+    for ($phase = 0; $phase -lt 2; $phase++) {
+        for ($n = 0; $n -lt 4; $n++) {
+            $i = $identities[$n]
+            $id = 'TI{0:00}' -f ($phase * 4 + $n + 1)
+            $operation = @('Own connection', 'Cross connection')[$phase]
+            $ok = $false
+            if ($phase -eq 0) {
+                $ok = Test-Own $i
+            }
             elseif ($results[$n].Passed -and (Test-Own $i)) {
-                $r=Invoke-Probe $i $i.Other
-                $denied=Test-Denial $r $i.Other
-                $revalidated=Test-Own $i
-                $ok=($denied -and $revalidated)
+                $r = Invoke-Probe $i $i.Other
+                $denied = Test-Denial $r $i.Other
+                $revalidated = Test-Own $i
+                $ok = ($denied -and $revalidated)
                 if (-not $ok) {
                     Write-Host "Diagnostic: target=$($i.Other); exit=$($r.Code); specific_denial=$denied; own_revalidated=$revalidated" -ForegroundColor Yellow
                 }
             }
-            $results += [pscustomobject]@{ ID=$id; Login=$i.User; Operation=$operation; Passed=[bool]$ok }
-            if ($ok) { Write-Host "[OK] $id $($i.User) $operation" -ForegroundColor Green }
-            else { Write-Host "[FAIL] $id $($i.User) $operation - unexpected or unconfirmed result" -ForegroundColor Red }
+            $results += [pscustomobject]@{
+                ID = $id;
+                Login = $i.User;
+                Operation = $operation;
+                Passed = [bool]$ok
+            }
+            if ($ok) {
+                Write-Host "[OK] $id $($i.User) $operation" -ForegroundColor Green
+            }
+            else {
+                Write-Host "[FAIL] $id $($i.User) $operation - unexpected or unconfirmed result" -ForegroundColor Red
+            }
         }
     }
     $results | Format-Table -AutoSize
-    $passed=@($results | Where-Object Passed).Count
+    $passed = @($results | Where-Object Passed).Count
     Write-Host "Passed: $passed/8"
-    if ($passed -ne 8 -or (Test-Path Env:PGPASSWORD)) { exit 1 }
+    if ($passed -ne 8 -or (Test-Path Env:PGPASSWORD)) {
+        exit 1
+    }
     exit 0
 } catch {
     Write-Host '[FAIL] Isolation executor could not complete. Check configuration and credentials locally.' -ForegroundColor Red

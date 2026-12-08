@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Core\DSF.Core.Domain\DSF.Core.Domain.csproj" />
+    </ItemGroup>
+
+</Project>

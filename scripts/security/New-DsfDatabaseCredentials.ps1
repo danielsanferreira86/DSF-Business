@@ -93,7 +93,6 @@ function New-DsfSecurePassword {
                 $HasSpecial = $true
             }
         }
-
     } until (
         $HasUpper -and
         $HasLower -and
@@ -148,9 +147,9 @@ try {
 
                     $Credential = New-Object `
                         System.Management.Automation.PSCredential(
-                            $Username,
-                            $SecurePassword
-                        )
+                        $Username,
+                        $SecurePassword
+                    )
 
                     $Credential | Export-Clixml `
                         -LiteralPath $FilePath `
@@ -161,7 +160,6 @@ try {
                         -ForegroundColor Green
 
                     $Created++
-
                 }
                 finally {
                     $SecurePassword.Dispose()
@@ -169,7 +167,6 @@ try {
             }
         }
     }
-
 }
 finally {
     $Rng.Dispose()

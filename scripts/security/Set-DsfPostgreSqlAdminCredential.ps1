@@ -49,8 +49,8 @@ if (Test-Path -LiteralPath $FilePath) {
 }
 
 if ($null -ne [Environment]::GetEnvironmentVariable(
-    "PGPASSWORD", "Process"
-)) {
+        "PGPASSWORD", "Process"
+    )) {
     throw "PGPASSWORD ja esta definida neste processo."
 }
 
@@ -140,7 +140,6 @@ WHERE rolname = current_user;
         -ForegroundColor Green
 
     Write-Host "Arquivo: $FilePath"
-
 }
 finally {
 
