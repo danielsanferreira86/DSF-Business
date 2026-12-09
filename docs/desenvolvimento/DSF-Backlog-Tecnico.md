@@ -104,7 +104,7 @@ Os resultados das suítes não devem ser somados indiscriminadamente à regress�
 
 ## MT.01.03 — Situação após a H.13.06 (08/12/2026)
 
-O responsável homologou a H.13.06. A MT.01.03 aguarda exclusivamente a auditoria e o encerramento definitivo da H.14. A MT.01.04 permanece como próxima etapa de modernização. [DSF-TH-MT0103, revisão 1.0](../homologacao/DSF-TH-MT0103.md)
+O responsável homologou a H.13.06. H.14 concluída em 08/12/2026: commit `89bec10869d76b80a2f497b3f7f064d6b25974bf`, push em origin/develop, divergência 0/0 e working tree limpa, conforme relatório local MT0103-H14-Encerramento-20261208-130046.txt. [DSF-TH-MT0103, revisão 1.1](../homologacao/DSF-TH-MT0103.md)
 
 | Pendência ou ressalva | Situação preservada |
 |---|---|
@@ -116,3 +116,9 @@ O responsável homologou a H.13.06. A MT.01.03 aguarda exclusivamente a auditori
 | RT08 e Azure | Conectividade real com os bancos e publicação framework-dependent no Azure permanecem sujeitas a homologações próprias. |
 
 A suíte Api registrou 17/17, a Executor 12/12 e a Full 29/29. A estabilidade somou 170/170 execuções em dez rodadas. Esses resultados e as ressalvas aceitas estão vinculados à [DSF-OC-00030](../banco-de-dados/DSF-OC-00030-Ocorrencia-e-Correcao-F05.md).
+
+## MT.01.04 — Uniformização do Dapper (09/12/2026)
+
+Dapper 2.1.100 uniformizado no backend e DatabaseMigrator; restore e build aprovados, 281/281 testes, Full 29/29 e seis cenários do Migrator em TEST (TM11, TM12 e preservação do histórico em cada provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas pelas fontes disponíveis. Aplicação de migrations e rollback adicional não homologados nesta rodada; integração real da API e Azure permanecem pendentes.
+
+Submissão e aceite consolidado pendentes. Próxima etapa: MT.01.05 — SqlClient e Cryptography. [DSF-TH-MT0104](../homologacao/DSF-TH-MT0104.md).

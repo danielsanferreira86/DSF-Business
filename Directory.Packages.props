@@ -34,7 +34,6 @@
 
     <!-- Versões específicas homologadas para a ferramenta e seus testes. -->
     <ItemGroup Condition="'$(MSBuildProjectName)' == 'DSF.DatabaseMigrator'">
-        <PackageVersion Update="Dapper" Version="2.1.66" />
         <PackageVersion Update="Microsoft.Data.SqlClient" Version="6.1.3" />
         <PackageVersion Update="Npgsql" Version="10.0.0" />
     </ItemGroup>

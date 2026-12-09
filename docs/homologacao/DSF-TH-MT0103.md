@@ -5,9 +5,9 @@
 | Campo | Registro |
 |---|---|
 | Projeto e etapa | DSF Business Starter Kit · MT.01.03 |
-| Revisão e data de referência | 1.0 · 08/12/2026 |
+| Revisão e data de referência | 1.1 · 09/12/2026 |
 | Responsável técnico e autoridade de aceite | Daniel Santos Ferreira |
-| Situação | H.13.06 homologada. MT.01.03 aguarda exclusivamente a auditoria e o encerramento definitivo da H.14. |
+| Situação | H.13.06 homologada; H.14 executada e submissão confirmada em 08/12/2026. |
 | Documentos de referência | [DSF-0009 — CPM](../desenvolvimento/DSF-0009-Gerenciamento-Centralizado-de-Dependencias.md), [DSF-0008 — Inicialização da API, rev. 1.1](../desenvolvimento/DSF-0008-Validacao-de-Inicializacao-da-API.md), [DSF-OC-00030 — F05, rev. 0.1](../banco-de-dados/DSF-OC-00030-Ocorrencia-e-Correcao-F05.md) |
 | Precedente documental | [Termo da ST.02.05.08 — Grupo 05.B](DSF-TH-ST020508-05B.md) |
 
@@ -96,7 +96,7 @@ O CSV D1009 de 08/12/2026 às 11:45:43 identifica dez rodadas consecutivas e o T
 
 ## 11. Controle de escopo Git
 
-O relatório H.12 de 08/12/2026 às 12:00:40 registra develop em 7b2adcf, escopo aprovado e nenhuma alteração em arquivos protegidos. Os avisos de normalização CRLF/LF em três csproj coexistem com saída zero de git diff --check. Essa fotografia antecede a documentação H.13. A produção deste termo preservou as alterações locais existentes. O fechamento definitivo por commit e push permanece pendente.
+O relatório H.12 de 08/12/2026 às 12:00:40 registra develop em 7b2adcf, escopo aprovado e nenhuma alteração em arquivos protegidos. Os avisos de normalização CRLF/LF em três csproj coexistem com saída zero de git diff --check. Essa fotografia antecede a documentação H.13. A produção deste termo preservou as alterações locais existentes. H.14 concluída em 08/12/2026: commit `89bec10869d76b80a2f497b3f7f064d6b25974bf`, push em origin/develop, divergência 0/0 e working tree limpa, conforme relatório local MT0103-H14-Encerramento-20261208-130046.txt. Auditoria limitada ao escopo submetido; 19 caminhos autorizados, 18 arquivos contabilizados pelo Git devido à renomeação.
 
 ## 12. Integridade e rastreabilidade
 
@@ -122,7 +122,7 @@ Dos 180 registros inventariados, 156 evidências foram selecionadas e 24 histór
 
 ## 14. Pendências transferidas
 
-Atualizações efetivas de pacotes e revisão dos ajustes condicionais pertencem às etapas posteriores da modernização. A avaliação do aviso VSTest segue para MT.01.07. Integração real com os bancos e publicação no Azure dependem de autorização e homologação próprias. Daniel Santos Ferreira homologou a H.13.06 em 08/12/2026. Para o encerramento da MT.01.03 resta exclusivamente a H.14, de auditoria e encerramento definitivo. A MT.01.04 é a próxima etapa de modernização. A migração para xUnit v3 e as atualizações de versões continuam pendentes.
+Atualizações efetivas de pacotes e revisão dos ajustes condicionais pertencem às etapas posteriores da modernização. A avaliação do aviso VSTest segue para MT.01.07. Integração real com os bancos e publicação no Azure dependem de autorização e homologação próprias. Daniel Santos Ferreira homologou a H.13.06 em 08/12/2026. A H.14 foi executada e a submissão confirmada em 08/12/2026. A MT.01.04 sucede esta etapa. A migração para xUnit v3 e as atualizações de versões continuam pendentes.
 
 ## 15. Critérios de aceitação
 
@@ -130,7 +130,7 @@ O confronto documental verificou a centralização na raiz, quatro exceções ex
 
 ## 16. Parecer técnico
 
-O aceite técnico da H.13.06 abrange a implantação estrutural do CPM com versões preservadas, a correção F05 e as ressalvas RT01–RT08. A decisão de encerramento definitivo da MT.01.03 permanece reservada à H.14.
+O aceite técnico da H.13.06 abrange a implantação estrutural do CPM com versões preservadas, a correção F05 e as ressalvas RT01–RT08. O parecer de encerramento da H.14 foi favorável após conferência do relatório consolidado; o registro complementar integra o próximo aceite documental.
 
 ## 17. Formalização do aceite
 
@@ -146,3 +146,4 @@ O aceite técnico da H.13.06 abrange a implantação estrutural do CPM com vers�
 |---|---|---|
 | 0.1 | 08/12/2026 | Emissão para revisão e aceite manual, com confronto das evidências até H.13.05. |
 | 1.0 | 08/12/2026 | Formalização do aceite técnico da H.13.06; H.14 reservada à auditoria e ao encerramento definitivo. |
+| 1.1 | 09/12/2026 | Registro da execução da H.14 e sincronização Git; preservado o aceite manual da H.13.06. |

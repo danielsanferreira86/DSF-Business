@@ -15,14 +15,18 @@ A ST.02 encontra-se em desenvolvimento, com a ST.02.05.08 — Grupo 05.B homolog
 
 O Central Package Management concentra as versões NuGet no arquivo da raiz. Com o SDK .NET 10.0.404 e o alvo net10.0, os grafos anterior e posterior dos 13 projetos inventariados permaneceram idênticos. A correção F05 elevou a regressão de 279/279 para **281/281**. A suíte Api passou em 17/17, a Executor em 12/12 e a Full em 29/29. Dez rodadas consecutivas da Api somaram 170/170 execuções de estabilidade. [Ocorrência DSF-OC-00030](docs/banco-de-dados/DSF-OC-00030-Ocorrencia-e-Correcao-F05.md)
 
-Daniel Santos Ferreira homologou a H.13.06 em 08/12/2026. A MT.01.03 aguarda exclusivamente a auditoria e o encerramento definitivo da H.14. A próxima etapa de modernização é a MT.01.04. [Termo técnico, revisão 1.0](docs/homologacao/DSF-TH-MT0103.md)
+Daniel Santos Ferreira homologou a H.13.06 em 08/12/2026. H.14 concluída em 08/12/2026: commit `89bec10869d76b80a2f497b3f7f064d6b25974bf`, push em origin/develop, divergência 0/0 e working tree limpa, conforme relatório local MT0103-H14-Encerramento-20261208-130046.txt. [Termo técnico, revisão 1.1](docs/homologacao/DSF-TH-MT0103.md)
+
+### MT.01.04 — Uniformização do Dapper (09/12/2026)
+
+Dapper 2.1.100 uniformizado no backend e DatabaseMigrator; restore e build aprovados, 281/281 testes, Full 29/29 e seis cenários do Migrator em TEST (TM11, TM12 e preservação do histórico em cada provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas pelas fontes disponíveis. Aplicação de migrations e rollback adicional não homologados nesta rodada; integração real da API e Azure permanecem pendentes. [Termo técnico](docs/homologacao/DSF-TH-MT0104.md). Submissão e aceite consolidado pendentes; próxima etapa MT.01.05.
 
 ## Arquitetura
 
 - Backend: C# / ASP.NET Core / .NET 10
 - Frontend: React / TypeScript / Vite
 - Mobile: React Native / Expo
-- Persistencia: Dapper
+- Persistencia: Dapper 2.1.100
 - Bancos: SQL Server e PostgreSQL
 - Arquitetura: Monolito modular
 

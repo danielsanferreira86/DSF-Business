@@ -4,8 +4,8 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.03 |
-| Revisão | 0.1 |
-| Data | 08/12/2026 |
+| Revisão | 0.2 |
+| Data | 09/12/2026 |
 | Autor | Daniel Santos Ferreira |
 | Situação | Em revisão documental |
 
@@ -24,7 +24,7 @@ A solução DSF-Business.slnx contém 12 projetos: sete de backend, quatro de te
 - DSF-Business.slnx
 - DSF-0007 — Configuração e Injeção de Dependências
 - DSF-0008 — Validação de Inicialização da API
-- Evidências MT.01.03 e termo de homologação a elaborar.
+- [Termo MT.01.03](../homologacao/DSF-TH-MT0103.md) e [termo MT.01.04](../homologacao/DSF-TH-MT0104.md).
 
 ## 4. Arquitetura anterior
 
@@ -56,7 +56,7 @@ O arquivo Directory.Packages.props na raiz define ManagePackageVersionsCentrally
 
 | Projeto | Pacote | Versão |
 |---|---|---|
-| DSF.DatabaseMigrator | Dapper | 2.1.66 |
+| DSF.DatabaseMigrator | Dapper | 2.1.66 (histórica; removida na MT.01.04) |
 | DSF.DatabaseMigrator | Microsoft.Data.SqlClient | 6.1.3 |
 | DSF.DatabaseMigrator | Npgsql | 10.0.0 |
 | DSF.DatabaseMigrator.Tests | xunit.runner.visualstudio | 3.1.1 |
@@ -143,8 +143,15 @@ O pacote contém 156 evidências, três inventários e manifesto de 159 registro
 
 A MT.01.03 não atualiza versões NuGet. As atualizações efetivas serão tratadas nas etapas subsequentes. Preservar migrations, seeds, scripts oficiais e suporte a SQL Server e PostgreSQL. A homologação isolada não comprova conectividade real. O aviso VSTest permanece destinado à MT.01.07. A aprovação documental não implica aprovação de publicação Azure ou encerramento de pendências externas ao escopo.
 
-## 17. Histórico de revisões
+## 17. Evolução na MT.01.04
+
+Dapper 2.1.100 uniformizado no backend e DatabaseMigrator; restore e build aprovados, 281/281 testes, Full 29/29 e seis cenários do Migrator em TEST (TM11, TM12 e preservação do histórico em cada provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas pelas fontes disponíveis. Aplicação de migrations e rollback adicional não homologados nesta rodada; integração real da API e Azure permanecem pendentes.
+
+Restam três ajustes condicionais: SqlClient, Npgsql e xunit.runner.visualstudio. A validação real do Migrator em TEST é específica desta etapa e não substitui a integração real da API.
+
+## 18. Histórico de revisões
 
 | Revisão | Data | Descrição |
 |---|---|---|
 | 0.1 | 08/12/2026 | Elaboração inicial para revisão na H.13.04. |
+| 0.2 | 09/12/2026 | Registro da uniformização do Dapper; revisão para aceite consolidado. |

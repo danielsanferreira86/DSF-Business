@@ -11,11 +11,16 @@ documentadas neste arquivo.
 
 - Fundação de dados em TEST até MI00021, com controles de módulos e parâmetros, contexto transacional de auditoria, identidade persistente e cinco seeds por provedor. Ver `docs/banco-de-dados/Fundacao-MI00021.md` e o relatório da Ordem 05.01 para os limites de cobertura.
 
+### MT.01.04 — Uniformização do Dapper (2026-12-09)
+
+- Dapper 2.1.100 uniformizado no backend e DatabaseMigrator; restore e build aprovados, 281/281 testes, Full 29/29 e seis cenários do Migrator em TEST (TM11, TM12 e preservação do histórico em cada provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas pelas fontes disponíveis. Aplicação de migrations e rollback adicional não homologados nesta rodada; integração real da API e Azure permanecem pendentes.
+- [Termo técnico](docs/homologacao/DSF-TH-MT0104.md); submissão e aceite consolidado pendentes. Próxima etapa: MT.01.05.
+
 ### MT.01.03 — Implantação do CPM e aceite da H.13.06 (2026-12-08)
 
 - Centralizadas as versões NuGet na raiz e preservadas quatro exceções por consumidor. A comparação dos grafos encontrou zero divergências nas 264 ocorrências de dependências.
 - Corrigida a rejeição de inicialização em F05. A regressão passou de 279/279 para 281/281 testes distintos. Api 17/17, Executor 12/12 e Full 29/29; dez rodadas consecutivas da Api aprovaram 170/170 execuções. [DSF-OC-00030](docs/banco-de-dados/DSF-OC-00030-Ocorrencia-e-Correcao-F05.md)
-- Registrado o aceite da H.13.06 por Daniel Santos Ferreira no [termo técnico, revisão 1.0](docs/homologacao/DSF-TH-MT0103.md). Resta exclusivamente a H.14 para auditar e encerrar definitivamente a MT.01.03. A MT.01.04 é a próxima etapa de modernização.
+- Registrado o aceite da H.13.06 por Daniel Santos Ferreira no [termo técnico, revisão 1.0](docs/homologacao/DSF-TH-MT0103.md). H.14 concluída em 08/12/2026: commit `89bec10869d76b80a2f497b3f7f064d6b25974bf`, push em origin/develop, divergência 0/0 e working tree limpa, conforme relatório local MT0103-H14-Encerramento-20261208-130046.txt.
 
 ### ST.02.04 — Configuração e Injeção de Dependências (2026-12-07)
 
