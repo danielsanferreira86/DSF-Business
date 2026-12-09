@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.03 |
-| Revisão | 0.2 |
+| Revisão | 0.3 |
 | Data | 09/12/2026 |
 | Autor | Daniel Santos Ferreira |
 | Situação | Em revisão documental |
@@ -24,7 +24,7 @@ A solução DSF-Business.slnx contém 12 projetos: sete de backend, quatro de te
 - DSF-Business.slnx
 - DSF-0007 — Configuração e Injeção de Dependências
 - DSF-0008 — Validação de Inicialização da API
-- [Termo MT.01.03](../homologacao/DSF-TH-MT0103.md) e [termo MT.01.04](../homologacao/DSF-TH-MT0104.md).
+- [Termo MT.01.03](../homologacao/DSF-TH-MT0103.md) e [termo MT.01.04](../homologacao/DSF-TH-MT0104.md) e [termo MT.01.05](../homologacao/DSF-TH-MT0105.md).
 
 ## 4. Arquitetura anterior
 
@@ -43,9 +43,9 @@ O arquivo Directory.Packages.props na raiz define ManagePackageVersionsCentrally
 | Microsoft.Extensions.Configuration.Abstractions | 10.0.15 |
 | Microsoft.Extensions.Options.ConfigurationExtensions | 10.0.15 |
 | Dapper | 2.1.100 |
-| Microsoft.Data.SqlClient | 7.1.2 |
+| Microsoft.Data.SqlClient | 8.0.0 |
 | Npgsql | 10.0.4 |
-| System.Security.Cryptography.Pkcs | 10.0.13 |
+| System.Security.Cryptography.Pkcs | 10.0.15 |
 | Microsoft.AspNetCore.Mvc.Testing | 10.0.15 |
 | Microsoft.NET.Test.Sdk | 17.14.1 |
 | coverlet.collector | 6.0.4 |
@@ -57,7 +57,7 @@ O arquivo Directory.Packages.props na raiz define ManagePackageVersionsCentrally
 | Projeto | Pacote | Versão |
 |---|---|---|
 | DSF.DatabaseMigrator | Dapper | 2.1.66 (histórica; removida na MT.01.04) |
-| DSF.DatabaseMigrator | Microsoft.Data.SqlClient | 6.1.3 |
+| DSF.DatabaseMigrator | Microsoft.Data.SqlClient | 6.1.3 (histórica; removida na MT.01.05) |
 | DSF.DatabaseMigrator | Npgsql | 10.0.0 |
 | DSF.DatabaseMigrator.Tests | xunit.runner.visualstudio | 3.1.1 |
 
@@ -147,11 +147,22 @@ A MT.01.03 não atualiza versões NuGet. As atualizações efetivas serão trata
 
 Dapper 2.1.100 uniformizado no backend e DatabaseMigrator; restore e build aprovados, 281/281 testes, Full 29/29 e seis cenários do Migrator em TEST (TM11, TM12 e preservação do histórico em cada provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas pelas fontes disponíveis. Aplicação de migrations e rollback adicional não homologados nesta rodada; integração real da API e Azure permanecem pendentes.
 
-Restam três ajustes condicionais: SqlClient, Npgsql e xunit.runner.visualstudio. A validação real do Migrator em TEST é específica desta etapa e não substitui a integração real da API.
+Ao final da MT.01.04, restavam três ajustes condicionais: SqlClient, Npgsql e xunit.runner.visualstudio. A validação real do Migrator em TEST é específica desta etapa e não substitui a integração real da API.
 
-## 18. Histórico de revisões
+## 18. Evolução na MT.01.05
+
+SqlClient e SNI.runtime uniformizados em 8.0.0 e Cryptography.Pkcs em 10.0.15 nos dois projetos consumidores analisados. Removida a exceção SqlClient 6.1.3 do Migrator. Dapper 2.1.100, Npgsql (backend 10.0.4 e Migrator 10.0.0), SDK 10.0.404 e net10.0 preservados. Somente Directory.Packages.props foi alterado na implementação; migrations e fontes preservados.
+
+Restore e build com ExitCode 0 e zero avisos técnicos detectados; auditoria NuGet em 12 projetos com zero vulnerabilidades reportadas; regressão 281/281, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico em cada provedor). Não somar suítes sobrepostas como testes distintos.
+
+Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 tecnicamente resolvida nesse escopo; encerramento formal condicionado ao aceite e submissão Git da MT.01.05.
+
+Restam duas exceções ativas: Npgsql e xunit.runner.visualstudio. A comparação integral dos grafos anterior e atual não foi realizada. A ausência dos sete pacotes não foi verificada em todos os projetos. A auditoria NuGet não substitui a auditoria de licenças e descontinuação da MT.01.09. A Suite Full é isolada e não comprova conectividade real da API, certificados, comportamento de timeouts ou pool em produção. O Migrator utiliza TrustServerCertificate=true, diferentemente do backend. TM08 (migration adicional bem-sucedida) permanece pendente em instância isolada; RepeatBaseline e TM04 (senha incorreta) não solicitados. Aplicação adicional e rollback reservados à MT.01.11. Azure e RT01–RT08 permanecem conforme seus registros. O relatório funcional contém codificação mista, mas os identificadores e resultados são legíveis; não houve repetição por esse motivo. Evidências individuais TRX/JSON não foram inspecionadas independentemente nesta revisão.
+
+## 19. Histórico de revisões
 
 | Revisão | Data | Descrição |
 |---|---|---|
 | 0.1 | 08/12/2026 | Elaboração inicial para revisão na H.13.04. |
 | 0.2 | 09/12/2026 | Registro da uniformização do Dapper; revisão para aceite consolidado. |
+| 0.3 | 09/12/2026 | Modernização SqlClient e Pkcs; revisão para aceite consolidado. |

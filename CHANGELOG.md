@@ -11,10 +11,20 @@ documentadas neste arquivo.
 
 - Fundação de dados em TEST até MI00021, com controles de módulos e parâmetros, contexto transacional de auditoria, identidade persistente e cinco seeds por provedor. Ver `docs/banco-de-dados/Fundacao-MI00021.md` e o relatório da Ordem 05.01 para os limites de cobertura.
 
+### MT.01.05 — Modernização do SqlClient e Cryptography (2026-12-09)
+
+SqlClient e SNI.runtime uniformizados em 8.0.0 e Cryptography.Pkcs em 10.0.15 nos dois projetos consumidores analisados. Removida a exceção SqlClient 6.1.3 do Migrator. Dapper 2.1.100, Npgsql (backend 10.0.4 e Migrator 10.0.0), SDK 10.0.404 e net10.0 preservados. Somente Directory.Packages.props foi alterado na implementação; migrations e fontes preservados.
+
+Restore e build com ExitCode 0 e zero avisos técnicos detectados; auditoria NuGet em 12 projetos com zero vulnerabilidades reportadas; regressão 281/281, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico em cada provedor). Não somar suítes sobrepostas como testes distintos.
+
+Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 tecnicamente resolvida nesse escopo; encerramento formal condicionado ao aceite e submissão Git da MT.01.05.
+
+[Termo técnico](docs/homologacao/DSF-TH-MT0105.md). Auditoria final, submissão e aceite pendentes.
+
 ### MT.01.04 — Uniformização do Dapper (2026-12-09)
 
 - Dapper 2.1.100 uniformizado no backend e DatabaseMigrator; restore e build aprovados, 281/281 testes, Full 29/29 e seis cenários do Migrator em TEST (TM11, TM12 e preservação do histórico em cada provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas pelas fontes disponíveis. Aplicação de migrations e rollback adicional não homologados nesta rodada; integração real da API e Azure permanecem pendentes.
-- [Termo técnico](docs/homologacao/DSF-TH-MT0104.md); submissão e aceite consolidado pendentes. Próxima etapa: MT.01.05.
+- [Termo técnico](docs/homologacao/DSF-TH-MT0104.md); Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria de segurança aprovada, commit `62f413ae369e150b5278672a9296226de84b2bc3`, push em origin/develop confirmado, divergência 0/0 e working tree limpa. Evidência local: `MT0104-Encerramento-20261209-110606.txt`.
 
 ### MT.01.03 — Implantação do CPM e aceite da H.13.06 (2026-12-08)
 

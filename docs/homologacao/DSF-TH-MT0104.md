@@ -4,10 +4,10 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.04 |
-| Revisão | 0.1 |
+| Revisão | 1.0 |
 | Data | 09/12/2026 |
 | Responsável pelo aceite | Daniel Santos Ferreira |
-| Situação | Parecer técnico favorável; submissão e aceite manual pendentes |
+| Situação | Homologada definitivamente em 09/12/2026 |
 
 ## 1. Objetivo e baseline
 
@@ -42,10 +42,11 @@ Não foram solicitados RepeatBaseline ou TestWrongPassword. Aplicação adiciona
 
 ## 6. Parecer e aceite
 
-Parecer favorável à uniformização dentro do escopo validado. Auditoria final, staging, commit, push e aceite consolidado pendentes. Próxima etapa prevista: MT.01.05 — SqlClient e Cryptography.
+Parecer favorável à uniformização dentro do escopo validado. Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria de segurança aprovada, commit `62f413ae369e150b5278672a9296226de84b2bc3`, push em origin/develop confirmado, divergência 0/0 e working tree limpa. Evidência local: `MT0104-Encerramento-20261209-110606.txt`. Próxima etapa prevista: MT.01.05 — SqlClient e Cryptography.
 
 ## 7. Histórico
 
 | Revisão | Data | Descrição |
 |---|---|---|
 | 0.1 | 09/12/2026 | Emissão para revisão e aceite consolidado. |
+| 1.0 | 09/12/2026 | Registro do aceite definitivo e encerramento Git. |

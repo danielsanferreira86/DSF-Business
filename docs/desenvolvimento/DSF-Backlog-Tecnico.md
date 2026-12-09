@@ -26,7 +26,7 @@ Os [contratos da MI00022](../banco-de-dados/MI00022-Encerramento-ST01.md) descre
 ## Dependências preteridas identificadas na ST.02.04.07
 
 **Data:** 07/12/2026  
-**Situação:** Pendente de tratamento
+**Situação:** Registro histórico; xUnit v3 pendente e revisão do Migrator tecnicamente resolvida na MT.01.05.
 
 ### Migração para xUnit v3
 
@@ -38,9 +38,9 @@ Os [contratos da MI00022](../banco-de-dados/MI00022-Encerramento-ST01.md) descre
 ### Revisão das dependências do DatabaseMigrator
 
 - Prioridade: Alta.
-- Dependência direta: Microsoft.Data.SqlClient 6.1.3.
-- Dependência transitiva: Azure.Identity 1.14.2 — Other.
-- Dependência transitiva: Microsoft.Identity.Client 4.73.1 — CriticalBugs.
+- Dependência direta histórica: Microsoft.Data.SqlClient 6.1.3.
+- Dependência transitiva histórica: Azure.Identity 1.14.2 — Other.
+- Dependência transitiva histórica: Microsoft.Identity.Client 4.73.1 — CriticalBugs.
 - Ação: Investigar versões substitutas, compatibilidade e impactos sobre o DatabaseMigrator.
 - Critério de encerramento: Revisão das dependências, auditoria de segurança e homologação dos componentes afetados.
 
@@ -121,4 +121,16 @@ A suíte Api registrou 17/17, a Executor 12/12 e a Full 29/29. A estabilidade so
 
 Dapper 2.1.100 uniformizado no backend e DatabaseMigrator; restore e build aprovados, 281/281 testes, Full 29/29 e seis cenários do Migrator em TEST (TM11, TM12 e preservação do histórico em cada provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas pelas fontes disponíveis. Aplicação de migrations e rollback adicional não homologados nesta rodada; integração real da API e Azure permanecem pendentes.
 
-Submissão e aceite consolidado pendentes. Próxima etapa: MT.01.05 — SqlClient e Cryptography. [DSF-TH-MT0104](../homologacao/DSF-TH-MT0104.md).
+Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria de segurança aprovada, commit `62f413ae369e150b5278672a9296226de84b2bc3`, push em origin/develop confirmado, divergência 0/0 e working tree limpa. Evidência local: `MT0104-Encerramento-20261209-110606.txt`. [DSF-TH-MT0104](../homologacao/DSF-TH-MT0104.md).
+
+## MT.01.05 — Modernização do SqlClient e Cryptography (09/12/2026)
+
+SqlClient e SNI.runtime uniformizados em 8.0.0 e Cryptography.Pkcs em 10.0.15 nos dois projetos consumidores analisados. Removida a exceção SqlClient 6.1.3 do Migrator. Dapper 2.1.100, Npgsql (backend 10.0.4 e Migrator 10.0.0), SDK 10.0.404 e net10.0 preservados. Somente Directory.Packages.props foi alterado na implementação; migrations e fontes preservados.
+
+Restore e build com ExitCode 0 e zero avisos técnicos detectados; auditoria NuGet em 12 projetos com zero vulnerabilidades reportadas; regressão 281/281, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico em cada provedor). Não somar suítes sobrepostas como testes distintos.
+
+Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 tecnicamente resolvida nesse escopo; encerramento formal condicionado ao aceite e submissão Git da MT.01.05.
+
+A comparação integral dos grafos anterior e atual não foi realizada. A ausência dos sete pacotes não foi verificada em todos os projetos. A auditoria NuGet não substitui a auditoria de licenças e descontinuação da MT.01.09. A Suite Full é isolada e não comprova conectividade real da API, certificados, comportamento de timeouts ou pool em produção. O Migrator utiliza TrustServerCertificate=true, diferentemente do backend. TM08 (migration adicional bem-sucedida) permanece pendente em instância isolada; RepeatBaseline e TM04 (senha incorreta) não solicitados. Aplicação adicional e rollback reservados à MT.01.11. Azure e RT01–RT08 permanecem conforme seus registros. O relatório funcional contém codificação mista, mas os identificadores e resultados são legíveis; não houve repetição por esse motivo. Evidências individuais TRX/JSON não foram inspecionadas independentemente nesta revisão.
+
+[DSF-TH-MT0105](../homologacao/DSF-TH-MT0105.md). Próxima etapa prevista após aceite: MT.01.06.
