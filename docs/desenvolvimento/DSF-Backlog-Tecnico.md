@@ -109,7 +109,7 @@ O responsável homologou a H.13.06. H.14 concluída em 08/12/2026: commit `89bec
 | Pendência ou ressalva | Situação preservada |
 |---|---|
 | Atualizações NuGet e xUnit v3 | A centralização manteve os grafos equivalentes. A atualização efetiva das versões, a revisão das exceções por consumidor e a migração para xUnit v3 permanecem para etapas posteriores. |
-| RT01 | Aviso de artefatos do VSTest encaminhado à MT.01.07. |
+| RT01 | Encerrada em MT.01.07 por não reprodução nas condições homologadas; reabrir se recorrente. |
 | RT02–RT04 | Corrida entre HasExited e Kill analisada estaticamente; timeout pós-Kill não induzido; inventário independente de descendentes não realizado. |
 | RT05–RT06 | Regressão homologada de 281/281, anteriormente 279/279. Os subcasos complementares continuam agregados a F05. |
 | RT07 | Causa exata da falha histórica original inconclusiva. O mecanismo de falha do EventLog foi demonstrado na reprodução controlada. |
@@ -148,6 +148,19 @@ Grafo dos 12 projetos: 207 → 230 ocorrências, 59 → 60 pacotes distintos, 61
 
 Restore e build controlado aprovados sem erros ou avisos; 281/281 testes .NET, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico por provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas. Não somar verificações sobrepostas como testes únicos.
 
-Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06.01–.10 aceitas; documentação e encerramento Git pendentes.
+Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06 encerrada em 09/12/2026 no commit `2b59132f25aa71472aeb99d74f40dd426d64bb26` (develop), conforme aceite anterior.
 
 [DSF-TH-MT0106](../homologacao/DSF-TH-MT0106.md). Próxima etapa após encerramento: MT.01.07 — infraestrutura de testes; MT.01.08 — xUnit v3. Nenhuma pendência anterior cancelada.
+
+## MT.01.07 — Infraestrutura de testes (09/12/2026)
+
+Microsoft.NET.Test.Sdk 18.13.0 e coverlet.collector 10.1.1 nos quatro projetos de testes; TestHost, ObjectModel e Microsoft.CodeCoverage 18.13.0 transitivos. SDK 10.0.404, net10.0, VSTest, xUnit 2.9.3 e runners preservados. Restore e build 12/12, regressão 281/281, quatro TRX e quatro Cobertura únicos, integridade pós-instrumentação 24/24, Full 29/29 e Migrator TEST 6/6. RT01 encerrada por não reprodução, sem causa histórica conclusiva; reabrir se recorrente. Auditoria NuGet sem vulnerabilidades reportadas; auditoria ampliada e publicação Azure pendentes.
+
+| Projeto de testes | Linhas | Ramificações |
+|---|---:|---:|
+| API.Tests | 346/802 (43,14%) | 65/148 (43,92%) |
+| Core.Domain.Tests | 99/103 (96,12%) | 13/14 (92,86%) |
+| Core.Infrastructure.Tests | 591/723 (81,74%) | 125/144 (86,81%) |
+| DatabaseMigrator.Tests | 49/325 (15,08%) | 35/232 (15,09%) |
+
+Sem meta mínima ou média global; módulos sobrepostos e processos externos parcialmente cobertos. Próxima etapa MT.01.08 (xUnit v3). Demais pendências preservadas. [Termo](../homologacao/DSF-TH-MT0107.md).

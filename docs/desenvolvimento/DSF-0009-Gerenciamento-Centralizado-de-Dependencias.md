@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.03 |
-| Revisão | 0.4 |
+| Revisão | 0.5 |
 | Data | 09/12/2026 |
 | Autor | Daniel Santos Ferreira |
 | Situação | Em revisão documental |
@@ -47,8 +47,8 @@ O arquivo Directory.Packages.props na raiz define ManagePackageVersionsCentrally
 | Npgsql | 11.0.0 |
 | System.Security.Cryptography.Pkcs | 10.0.15 |
 | Microsoft.AspNetCore.Mvc.Testing | 10.0.15 |
-| Microsoft.NET.Test.Sdk | 17.14.1 |
-| coverlet.collector | 6.0.4 |
+| Microsoft.NET.Test.Sdk | 18.13.0 |
+| coverlet.collector | 10.1.1 |
 | xunit | 2.9.3 |
 | xunit.runner.visualstudio | 3.1.4 |
 
@@ -167,13 +167,19 @@ Grafo dos 12 projetos: 207 → 230 ocorrências, 59 → 60 pacotes distintos, 61
 
 Restore e build controlado aprovados sem erros ou avisos; 281/281 testes .NET, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico por provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas. Não somar verificações sobrepostas como testes únicos.
 
-Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06.01–.10 aceitas; documentação e encerramento Git pendentes.
+Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06 encerrada em 09/12/2026 no commit `2b59132f25aa71472aeb99d74f40dd426d64bb26` (develop), conforme aceite anterior.
 
 Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria pré-publicação aprovada, commit `474734fae881fd08839aff11fb2559968b82fdf0`, push em origin/develop confirmado, divergência 0/0 e working tree limpa. PT009 encerrada no escopo homologado. Evidência local: relatório local de encerramento MT0105.
 
 Única exceção ativa no CPM: xunit.runner.visualstudio 3.1.1 no Migrator.Tests. [Termo MT.01.06](../homologacao/DSF-TH-MT0106.md).
 
-## 20. Histórico de revisões
+## 20. Evolução na MT.01.07
+
+Microsoft.NET.Test.Sdk 18.13.0 e coverlet.collector 10.1.1 nos quatro projetos de testes; TestHost, ObjectModel e Microsoft.CodeCoverage 18.13.0 transitivos. SDK 10.0.404, net10.0, VSTest, xUnit 2.9.3 e runners preservados. Restore e build 12/12, regressão 281/281, quatro TRX e quatro Cobertura únicos, integridade pós-instrumentação 24/24, Full 29/29 e Migrator TEST 6/6. RT01 encerrada por não reprodução, sem causa histórica conclusiva; reabrir se recorrente. Auditoria NuGet sem vulnerabilidades reportadas; auditoria ampliada e publicação Azure pendentes.
+
+Collector com PrivateAssets=all nos quatro projetos e configuração explícita em `tests/DSF.Coverage.runsettings`; sem ativação automática. Não migrar para Microsoft.Testing.Platform nesta etapa. [Termo](../homologacao/DSF-TH-MT0107.md).
+
+## 21. Histórico de revisões
 
 | Revisão | Data | Descrição |
 |---|---|---|
@@ -181,3 +187,4 @@ Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria pr
 | 0.2 | 09/12/2026 | Registro da uniformização do Dapper; revisão para aceite consolidado. |
 | 0.3 | 09/12/2026 | Modernização SqlClient e Pkcs; revisão para aceite consolidado. |
 | 0.4 | 09/12/2026 | Modernização Npgsql e Microsoft.Extensions; revisão para aceite consolidado. |
+| 0.5 | 09/12/2026 | Modernização da infraestrutura de testes. |

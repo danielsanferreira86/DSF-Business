@@ -39,9 +39,13 @@ Grafo dos 12 projetos: 207 → 230 ocorrências, 59 → 60 pacotes distintos, 61
 
 Restore e build controlado aprovados sem erros ou avisos; 281/281 testes .NET, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico por provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas. Não somar verificações sobrepostas como testes únicos.
 
-Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06.01–.10 aceitas; documentação e encerramento Git pendentes.
+Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06 encerrada em 09/12/2026 no commit `2b59132f25aa71472aeb99d74f40dd426d64bb26` (develop), conforme aceite anterior.
 
 [Termo técnico](docs/homologacao/DSF-TH-MT0106.md).
+
+### MT.01.07 — Infraestrutura de testes (09/12/2026)
+
+Microsoft.NET.Test.Sdk 18.13.0 e coverlet.collector 10.1.1 nos quatro projetos de testes; TestHost, ObjectModel e Microsoft.CodeCoverage 18.13.0 transitivos. SDK 10.0.404, net10.0, VSTest, xUnit 2.9.3 e runners preservados. Restore e build 12/12, regressão 281/281, quatro TRX e quatro Cobertura únicos, integridade pós-instrumentação 24/24, Full 29/29 e Migrator TEST 6/6. RT01 encerrada por não reprodução, sem causa histórica conclusiva; reabrir se recorrente. Auditoria NuGet sem vulnerabilidades reportadas; auditoria ampliada e publicação Azure pendentes. [Termo](docs/homologacao/DSF-TH-MT0107.md).
 
 ## Arquitetura
 
@@ -175,7 +179,7 @@ Em desenvolvimento.
 - ST.01 com homologação técnica condicionada.
 - ST.02.04 homologada.
 - ST.02.05.08 — Grupo 05.B homologada definitivamente em 07/12/2026.
-- Baseline atual de regressão automatizada .NET: 281/281 testes aprovados (MT.01.06).
+- Baseline atual de regressão automatizada .NET: 281/281 testes aprovados (MT.01.07).
 - Integração real da inicialização da API condicionada à autorização específica.
 - Fechamento Git concluído e sincronização remota confirmada.
 

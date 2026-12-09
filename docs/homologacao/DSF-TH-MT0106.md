@@ -4,10 +4,10 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.06 |
-| Revisão | 0.1 |
+| Revisão | 1.0 |
 | Data | 09/12/2026 |
 | Responsável pelo aceite | Daniel Santos Ferreira |
-| Situação | Parecer técnico favorável; documentação e encerramento Git pendentes |
+| Situação | Encerrada em 09/12/2026 |
 
 ## 1. Objetivo e baseline
 
@@ -21,7 +21,7 @@ Grafo dos 12 projetos: 207 → 230 ocorrências, 59 → 60 pacotes distintos, 61
 
 Restore e build controlado aprovados sem erros ou avisos; 281/281 testes .NET, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico por provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas. Não somar verificações sobrepostas como testes únicos.
 
-Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06.01–.10 aceitas; documentação e encerramento Git pendentes.
+Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06 encerrada em 09/12/2026 no commit `2b59132f25aa71472aeb99d74f40dd426d64bb26` (develop), conforme aceite anterior.
 
 Alternativa B autorizada pelo responsável. A análise de impactos registrou 201 ocorrências em 12 grupos de pesquisa, não equivalentes a 201 alterações de código. Não foram identificados usos de Large Objects ou DataSource na pesquisa realizada. A alternativa de permanecer em Npgsql 10.0.4 não foi adotada.
 
@@ -80,10 +80,11 @@ Suite Full isolada não comprova conectividade real da API, certificados ou time
 
 ## 6. Parecer e aceite
 
-Daniel Santos Ferreira aceitou as atividades .01–.10 em 09/12/2026. Parecer favorável no escopo executado. Aguardar aceite documental, auditoria final, commit e push antes do encerramento definitivo. Não repetir homologações já aceitas sem motivo técnico.
+Daniel Santos Ferreira aceitou as atividades .01–.10 em 09/12/2026. Parecer favorável no escopo executado. MT.01.06 encerrada em 09/12/2026 no commit `2b59132f25aa71472aeb99d74f40dd426d64bb26` (develop), conforme aceite anterior. Auditoria final aceita, um falso positivo contextual e nenhuma pendência impeditiva. Não repetir homologações já aceitas sem motivo técnico.
 
 ## 7. Histórico
 
 | Revisão | Data | Descrição |
 |---|---|---|
 | 0.1 | 09/12/2026 | Emissão para revisão documental e aceite consolidado. |
+| 1.0 | 09/12/2026 | Consolidação do encerramento Git da MT.01.06. |
