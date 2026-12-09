@@ -4,10 +4,10 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.05 |
-| Revisão | 0.1 |
+| Revisão | 1.0 |
 | Data | 09/12/2026 |
 | Responsável pelo aceite | Daniel Santos Ferreira |
-| Situação | Parecer técnico favorável; auditoria final, submissão e aceite pendentes |
+| Situação | Encerrada definitivamente |
 
 ## 1. Objetivo e baseline
 
@@ -19,7 +19,7 @@ SqlClient e SNI.runtime uniformizados em 8.0.0 e Cryptography.Pkcs em 10.0.15 no
 
 Restore e build com ExitCode 0 e zero avisos técnicos detectados; auditoria NuGet em 12 projetos com zero vulnerabilidades reportadas; regressão 281/281, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico em cada provedor). Não somar suítes sobrepostas como testes distintos.
 
-Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 tecnicamente resolvida nesse escopo; encerramento formal condicionado ao aceite e submissão Git da MT.01.05.
+Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 encerrada formalmente no escopo homologado em 09/12/2026.
 
 ## 3. Evidências locais
 
@@ -37,10 +37,11 @@ A comparação integral dos grafos anterior e atual não foi realizada. A ausên
 
 ## 5. Parecer e aceite
 
-Parecer favorável dentro do escopo validado. Aguardar auditoria final, commit, push e aceite explícito do responsável. Próxima etapa prevista: MT.01.06 — Npgsql e Microsoft.Extensions.
+Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria pré-publicação aprovada, commit `474734fae881fd08839aff11fb2559968b82fdf0`, push em origin/develop confirmado, divergência 0/0 e working tree limpa. PT009 encerrada no escopo homologado. Evidência local: relatório local de encerramento MT0105. Próxima etapa prevista: MT.01.06 — Npgsql e Microsoft.Extensions.
 
 ## 6. Histórico
 
 | Revisão | Data | Descrição |
 |---|---|---|
 | 0.1 | 09/12/2026 | Emissão para revisão e aceite consolidado. |
+| 1.0 | 09/12/2026 | Registro do aceite definitivo e encerramento Git. |

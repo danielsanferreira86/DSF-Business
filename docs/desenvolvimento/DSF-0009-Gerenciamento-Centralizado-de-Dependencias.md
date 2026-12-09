@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.03 |
-| Revisão | 0.3 |
+| Revisão | 0.4 |
 | Data | 09/12/2026 |
 | Autor | Daniel Santos Ferreira |
 | Situação | Em revisão documental |
@@ -38,13 +38,13 @@ O arquivo Directory.Packages.props na raiz define ManagePackageVersionsCentrally
 
 | Pacote | Versão padrão |
 |---|---|
-| Microsoft.Extensions.Options | 10.0.15 |
-| Microsoft.Extensions.DependencyInjection.Abstractions | 10.0.15 |
-| Microsoft.Extensions.Configuration.Abstractions | 10.0.15 |
-| Microsoft.Extensions.Options.ConfigurationExtensions | 10.0.15 |
+| Microsoft.Extensions.Options | 11.0.0 |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.0 |
+| Microsoft.Extensions.Configuration.Abstractions | 11.0.0 |
+| Microsoft.Extensions.Options.ConfigurationExtensions | 11.0.0 |
 | Dapper | 2.1.100 |
 | Microsoft.Data.SqlClient | 8.0.0 |
-| Npgsql | 10.0.4 |
+| Npgsql | 11.0.0 |
 | System.Security.Cryptography.Pkcs | 10.0.15 |
 | Microsoft.AspNetCore.Mvc.Testing | 10.0.15 |
 | Microsoft.NET.Test.Sdk | 17.14.1 |
@@ -58,7 +58,7 @@ O arquivo Directory.Packages.props na raiz define ManagePackageVersionsCentrally
 |---|---|---|
 | DSF.DatabaseMigrator | Dapper | 2.1.66 (histórica; removida na MT.01.04) |
 | DSF.DatabaseMigrator | Microsoft.Data.SqlClient | 6.1.3 (histórica; removida na MT.01.05) |
-| DSF.DatabaseMigrator | Npgsql | 10.0.0 |
+| DSF.DatabaseMigrator | Npgsql | 10.0.0 (histórica; removida na MT.01.06) |
 | DSF.DatabaseMigrator.Tests | xunit.runner.visualstudio | 3.1.1 |
 
 As condições utilizam MSBuildProjectName e PackageVersion Update. Preservam as versões anteriores até a homologação específica das atualizações. Não representam recomendação de permanência indefinida.
@@ -155,14 +155,29 @@ SqlClient e SNI.runtime uniformizados em 8.0.0 e Cryptography.Pkcs em 10.0.15 no
 
 Restore e build com ExitCode 0 e zero avisos técnicos detectados; auditoria NuGet em 12 projetos com zero vulnerabilidades reportadas; regressão 281/281, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico em cada provedor). Não somar suítes sobrepostas como testes distintos.
 
-Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 tecnicamente resolvida nesse escopo; encerramento formal condicionado ao aceite e submissão Git da MT.01.05.
+Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 encerrada formalmente no escopo homologado em 09/12/2026.
 
-Restam duas exceções ativas: Npgsql e xunit.runner.visualstudio. A comparação integral dos grafos anterior e atual não foi realizada. A ausência dos sete pacotes não foi verificada em todos os projetos. A auditoria NuGet não substitui a auditoria de licenças e descontinuação da MT.01.09. A Suite Full é isolada e não comprova conectividade real da API, certificados, comportamento de timeouts ou pool em produção. O Migrator utiliza TrustServerCertificate=true, diferentemente do backend. TM08 (migration adicional bem-sucedida) permanece pendente em instância isolada; RepeatBaseline e TM04 (senha incorreta) não solicitados. Aplicação adicional e rollback reservados à MT.01.11. Azure e RT01–RT08 permanecem conforme seus registros. O relatório funcional contém codificação mista, mas os identificadores e resultados são legíveis; não houve repetição por esse motivo. Evidências individuais TRX/JSON não foram inspecionadas independentemente nesta revisão.
+Ao final da MT.01.05, restavam duas exceções ativas: Npgsql e xunit.runner.visualstudio. A comparação integral dos grafos anterior e atual não foi realizada. A ausência dos sete pacotes não foi verificada em todos os projetos. A auditoria NuGet não substitui a auditoria de licenças e descontinuação da MT.01.09. A Suite Full é isolada e não comprova conectividade real da API, certificados, comportamento de timeouts ou pool em produção. O Migrator utiliza TrustServerCertificate=true, diferentemente do backend. TM08 (migration adicional bem-sucedida) permanece pendente em instância isolada; RepeatBaseline e TM04 (senha incorreta) não solicitados. Aplicação adicional e rollback reservados à MT.01.11. Azure e RT01–RT08 permanecem conforme seus registros. O relatório funcional contém codificação mista, mas os identificadores e resultados são legíveis; não houve repetição por esse motivo. Evidências individuais TRX/JSON não foram inspecionadas independentemente nesta revisão.
 
-## 19. Histórico de revisões
+## 19. Evolução na MT.01.06
+
+Npgsql uniformizado em 11.0.0 nos sete projetos consumidores (duas referências diretas e cinco transitivas). Removida a exceção 10.0.0 do Migrator. Microsoft.Extensions.Options, DependencyInjection.Abstractions, Configuration.Abstractions e Options.ConfigurationExtensions atualizados para 11.0.0 no CPM. Removidas somente a configuração explícita Multiplexing=false e sua asserção correspondente; pooling convencional preservado. SDK 10.0.404 e net10.0 mantidos.
+
+Grafo dos 12 projetos: 207 → 230 ocorrências, 59 → 60 pacotes distintos, 61 → 63 combinações pacote/versão; 37 atualizações, 23 adições, nenhuma remoção ou mudança de categoria. DiagnosticSource 11.0.0 é o único novo pacote distinto. Versões mistas Microsoft.Extensions 10.0.15/11.0.0 aceitas sem pinagem adicional.
+
+Restore e build controlado aprovados sem erros ou avisos; 281/281 testes .NET, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico por provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas. Não somar verificações sobrepostas como testes únicos.
+
+Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06.01–.10 aceitas; documentação e encerramento Git pendentes.
+
+Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria pré-publicação aprovada, commit `474734fae881fd08839aff11fb2559968b82fdf0`, push em origin/develop confirmado, divergência 0/0 e working tree limpa. PT009 encerrada no escopo homologado. Evidência local: relatório local de encerramento MT0105.
+
+Única exceção ativa no CPM: xunit.runner.visualstudio 3.1.1 no Migrator.Tests. [Termo MT.01.06](../homologacao/DSF-TH-MT0106.md).
+
+## 20. Histórico de revisões
 
 | Revisão | Data | Descrição |
 |---|---|---|
 | 0.1 | 08/12/2026 | Elaboração inicial para revisão na H.13.04. |
 | 0.2 | 09/12/2026 | Registro da uniformização do Dapper; revisão para aceite consolidado. |
 | 0.3 | 09/12/2026 | Modernização SqlClient e Pkcs; revisão para aceite consolidado. |
+| 0.4 | 09/12/2026 | Modernização Npgsql e Microsoft.Extensions; revisão para aceite consolidado. |

@@ -54,7 +54,6 @@ internal sealed class PostgreSqlConnectionStringFactory
 
             ApplicationName = "DSF Business",
 
-            Multiplexing = false,
             NoResetOnClose = false
         };
 

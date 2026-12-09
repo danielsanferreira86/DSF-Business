@@ -8,16 +8,16 @@
         <!-- Configuracao e injecao de dependencias -->
 
         <PackageVersion Include="Microsoft.Extensions.Options"
-                        Version="10.0.15" />
+                        Version="11.0.0" />
 
         <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions"
-                        Version="10.0.15" />
+                        Version="11.0.0" />
 
         <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions"
-                        Version="10.0.15" />
+                        Version="11.0.0" />
 
         <PackageVersion Include="Microsoft.Extensions.Options.ConfigurationExtensions"
-                        Version="10.0.15" />
+                        Version="11.0.0" />
 
         <!-- Persistencia multibanco -->
 
@@ -28,14 +28,11 @@
                         Version="8.0.0" />
 
         <PackageVersion Include="Npgsql"
-                        Version="10.0.4" />
+                        Version="11.0.0" />
 
     </ItemGroup>
 
     <!-- Versões específicas homologadas para a ferramenta e seus testes. -->
-    <ItemGroup Condition="'$(MSBuildProjectName)' == 'DSF.DatabaseMigrator'">
-        <PackageVersion Update="Npgsql" Version="10.0.0" />
-    </ItemGroup>
 
     <ItemGroup>
         <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />

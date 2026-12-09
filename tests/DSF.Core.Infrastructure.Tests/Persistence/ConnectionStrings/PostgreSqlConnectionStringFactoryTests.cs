@@ -55,7 +55,6 @@ public sealed class PostgreSqlConnectionStringFactoryTests
         var builder = CreateBuilder();
 
         Assert.True(builder.Pooling);
-        Assert.False(builder.Multiplexing);
         Assert.False(builder.NoResetOnClose);
     }
 

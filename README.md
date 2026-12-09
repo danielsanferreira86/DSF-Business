@@ -27,9 +27,21 @@ SqlClient e SNI.runtime uniformizados em 8.0.0 e Cryptography.Pkcs em 10.0.15 no
 
 Restore e build com ExitCode 0 e zero avisos técnicos detectados; auditoria NuGet em 12 projetos com zero vulnerabilidades reportadas; regressão 281/281, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico em cada provedor). Não somar suítes sobrepostas como testes distintos.
 
-Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 tecnicamente resolvida nesse escopo; encerramento formal condicionado ao aceite e submissão Git da MT.01.05.
+Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client.Extensions.Msal, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols.OpenIdConnect e Microsoft.IdentityModel.Tokens estão ausentes nos dois grafos analisados. PT009 encerrada formalmente no escopo homologado em 09/12/2026.
 
-[Termo técnico](docs/homologacao/DSF-TH-MT0105.md). Parecer favorável; auditoria final, submissão e aceite pendentes.
+[Termo técnico](docs/homologacao/DSF-TH-MT0105.md). Encerrada definitivamente em 09/12/2026 por Daniel Santos Ferreira; auditoria pré-publicação aprovada, commit `474734fae881fd08839aff11fb2559968b82fdf0`, push em origin/develop confirmado, divergência 0/0 e working tree limpa. PT009 encerrada no escopo homologado. Evidência local: relatório local de encerramento MT0105.
+
+### MT.01.06 — Npgsql e Microsoft.Extensions (09/12/2026)
+
+Npgsql uniformizado em 11.0.0 nos sete projetos consumidores (duas referências diretas e cinco transitivas). Removida a exceção 10.0.0 do Migrator. Microsoft.Extensions.Options, DependencyInjection.Abstractions, Configuration.Abstractions e Options.ConfigurationExtensions atualizados para 11.0.0 no CPM. Removidas somente a configuração explícita Multiplexing=false e sua asserção correspondente; pooling convencional preservado. SDK 10.0.404 e net10.0 mantidos.
+
+Grafo dos 12 projetos: 207 → 230 ocorrências, 59 → 60 pacotes distintos, 61 → 63 combinações pacote/versão; 37 atualizações, 23 adições, nenhuma remoção ou mudança de categoria. DiagnosticSource 11.0.0 é o único novo pacote distinto. Versões mistas Microsoft.Extensions 10.0.15/11.0.0 aceitas sem pinagem adicional.
+
+Restore e build controlado aprovados sem erros ou avisos; 281/281 testes .NET, Full 29/29 (Api 17/17 e Executor 12/12), Migrator TEST 6/6 (TM11, TM12 e histórico por provedor). Auditoria NuGet: 12 projetos, zero vulnerabilidades reportadas. Não somar verificações sobrepostas como testes únicos.
+
+Integração real da API (PT.010), TM08 em instância isolada, regressão multibanco ampliada, auditoria de licenças e publicação framework-dependent com runtime .NET 10/Azure permanecem pendentes. MT.01.06.01–.10 aceitas; documentação e encerramento Git pendentes.
+
+[Termo técnico](docs/homologacao/DSF-TH-MT0106.md).
 
 ## Arquitetura
 
@@ -163,7 +175,7 @@ Em desenvolvimento.
 - ST.01 com homologação técnica condicionada.
 - ST.02.04 homologada.
 - ST.02.05.08 — Grupo 05.B homologada definitivamente em 07/12/2026.
-- Baseline de regressão automatizada .NET: 279/279 testes aprovados.
+- Baseline atual de regressão automatizada .NET: 281/281 testes aprovados (MT.01.06).
 - Integração real da inicialização da API condicionada à autorização específica.
 - Fechamento Git concluído e sincronização remota confirmada.
 
@@ -232,4 +244,4 @@ Distribuicao e utilizacao sujeitas a autorizacao do titular.
 
 ## CU.001 — Primeiro MVP comercial (09/12/2026)
 
-Planejamento aprovado por Daniel Santos Ferreira; implementação não iniciada. [Especificação](docs/casos-de-uso/DSF-CU-0001-Gestao-Comercial-Simplificada.md), [matriz de aderência](docs/casos-de-uso/DSF-CU-0001-Matriz-de-Aderencia.md) e [plano MVP.01](docs/casos-de-uso/DSF-CU-0001-Plano-de-Entregas.md). Gestão simplificada de dois negócios sob um CNPJ, com regime de caixa e visão individual e consolidada. Preservar roadmap, MI00022 e homologações; retomar MT.01.06.05 após fechamento documental. Prioridades e dependências constam no plano; nenhuma pendência cancelada.
+Planejamento aprovado por Daniel Santos Ferreira; implementação não iniciada. [Especificação](docs/casos-de-uso/DSF-CU-0001-Gestao-Comercial-Simplificada.md), [matriz de aderência](docs/casos-de-uso/DSF-CU-0001-Matriz-de-Aderencia.md) e [plano MVP.01](docs/casos-de-uso/DSF-CU-0001-Plano-de-Entregas.md). Gestão simplificada de dois negócios sob um CNPJ, com regime de caixa e visão individual e consolidada. Preservar roadmap, MI00022 e homologações; retomada da MT.01.06.05 após o fechamento documental de CU.001 (registro histórico). Prioridades e dependências constam no plano; nenhuma pendência cancelada.
