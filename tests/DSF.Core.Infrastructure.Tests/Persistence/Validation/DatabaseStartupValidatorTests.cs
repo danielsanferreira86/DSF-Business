@@ -54,7 +54,7 @@ public sealed class DatabaseStartupValidatorTests
 
         var exception =
             await Assert.ThrowsAsync<InvalidOperationException>(
-                () => validator.ValidateAsync());
+                () => validator.ValidateAsync(TestContext.Current.CancellationToken));
 
         Assert.Same(expectedException, exception);
 
@@ -84,7 +84,7 @@ public sealed class DatabaseStartupValidatorTests
 
         var exception =
             await Assert.ThrowsAsync<DatabaseEnvironmentException>(
-                () => validator.ValidateAsync());
+                () => validator.ValidateAsync(TestContext.Current.CancellationToken));
 
         Assert.Same(expectedException, exception);
 

@@ -4,7 +4,7 @@
 |---|---|
 | Projeto | DSF Business Starter Kit |
 | Etapa | MT.01.03 |
-| Revisão | 0.5 |
+| Revisão | 0.6 |
 | Data | 09/12/2026 |
 | Autor | Daniel Santos Ferreira |
 | Situação | Em revisão documental |
@@ -188,3 +188,30 @@ Collector com PrivateAssets=all nos quatro projetos e configuração explícita 
 | 0.3 | 09/12/2026 | Modernização SqlClient e Pkcs; revisão para aceite consolidado. |
 | 0.4 | 09/12/2026 | Modernização Npgsql e Microsoft.Extensions; revisão para aceite consolidado. |
 | 0.5 | 09/12/2026 | Modernização da infraestrutura de testes. |
+| 0.6 | 09/12/2026 | Matriz final, segurança, licenciamento e adiamento de publicação. |
+
+## 22. MT.01.08 — xUnit v3 (09/12/2026)
+
+PT.008 encerrada no escopo técnico. Os quatro projetos usam xunit.v3.mtp-off 4.0.4 e runner 4.0.2 em VSTest. A baseline preserva 281 testes. Termo de referência: DSF-TH-MT0108.
+
+### Matriz final da MT.01.13 — 09/12/2026
+
+| Pacote direto | Versão resolvida | Consumidores diretos |
+|---|---|---|
+| coverlet.collector | 10.1.1 | DSF.API.Tests, DSF.Core.Domain.Tests, DSF.Core.Infrastructure.Tests, DSF.DatabaseMigrator.Tests |
+| Dapper | 2.1.100 | DSF.Core.Infrastructure, DSF.DatabaseMigrator |
+| Microsoft.AspNetCore.Mvc.Testing | 10.0.15 | DSF.API.Tests |
+| Microsoft.Data.SqlClient | 8.0.0 | DSF.Core.Infrastructure, DSF.DatabaseMigrator |
+| Microsoft.Extensions.Configuration.Abstractions | 11.0.0 | DSF.Business.Infrastructure, DSF.Core.Infrastructure |
+| Microsoft.Extensions.DependencyInjection.Abstractions | 11.0.0 | DSF.Business.Application, DSF.Business.Infrastructure, DSF.Core.Application, DSF.Core.Infrastructure |
+| Microsoft.Extensions.Options | 11.0.0 | DSF.Core.Infrastructure |
+| Microsoft.Extensions.Options.ConfigurationExtensions | 11.0.0 | DSF.Core.Infrastructure |
+| Microsoft.NET.Test.Sdk | 18.13.0 | DSF.API.Tests, DSF.Core.Domain.Tests, DSF.Core.Infrastructure.Tests, DSF.DatabaseMigrator.Tests |
+| Npgsql | 11.0.0 | DSF.Core.Infrastructure, DSF.DatabaseMigrator |
+| System.Security.Cryptography.Pkcs | 10.0.15 | DSF.DatabaseMigrator |
+| xunit.runner.visualstudio | 4.0.2 | DSF.API.Tests, DSF.Core.Domain.Tests, DSF.Core.Infrastructure.Tests, DSF.DatabaseMigrator.Tests |
+| xunit.v3.mtp-off | 4.0.4 | DSF.API.Tests, DSF.Core.Domain.Tests, DSF.Core.Infrastructure.Tests, DSF.DatabaseMigrator.Tests |
+
+São 244 ocorrências nos 12 projetos da solução, 63 pacotes distintos e 65 combinações pacote/versão. O inventário por projeto e a matriz de licenças estão nas evidências da MT.01.09. Publicação framework-dependent, SDK 10.0.404 e net10.0 preservados. A MT.01.12 está adiada até a disponibilidade de uma interface visual apresentável.
+
+Restore e build aprovados; 281/281 testes com cobertura e Full 29/29. O Migrator confirmou 15/15 verificações em cada provedor TEST, com rollback e histórico preservado. A MT.01.12 fica adiada até existir uma interface visual apresentável; o encerramento geral aguarda homologação humana. [Termo final para revisão](../homologacao/DSF-TH-MT0113.md).

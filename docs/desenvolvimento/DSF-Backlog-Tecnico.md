@@ -26,14 +26,14 @@ Os [contratos da MI00022](../banco-de-dados/MI00022-Encerramento-ST01.md) descre
 ## Dependências preteridas identificadas na ST.02.04.07
 
 **Data:** 07/12/2026  
-**Situação:** Registro histórico; xUnit v3 pendente e revisão do Migrator tecnicamente resolvida na MT.01.05.
+**Situação:** Registro histórico. PT.008 encerrada na MT.01.08 e revisão do Migrator resolvida na MT.01.05.
 
 ### Migração para xUnit v3
 
 - Prioridade: Baixa.
-- Versão atual: xUnit 2.9.3.
+- Baseline histórica: xUnit 2.9.3. Situação atual: xunit.v3.mtp-off 4.0.4, runner 4.0.2, PT.008 encerrada.
 - Motivo: Pacotes classificados como Legacy pelo NuGet.
-- Ação: Planejar a migração dos projetos de testes para xUnit v3 e executar regressão consolidada. A baseline original da ST.02.04.07 contemplava três projetos de testes. Após a ST.02.05.08, o escopo passa a contemplar quatro projetos, incluindo DSF.API.Tests.
+- Ação concluída: migração dos projetos de testes para xUnit v3 com regressão consolidada. A baseline original da ST.02.04.07 contemplava três projetos de testes. Após a ST.02.05.08, o escopo passa a contemplar quatro projetos, incluindo DSF.API.Tests.
 
 ### Revisão das dependências do DatabaseMigrator
 
@@ -164,3 +164,13 @@ Microsoft.NET.Test.Sdk 18.13.0 e coverlet.collector 10.1.1 nos quatro projetos d
 | DatabaseMigrator.Tests | 49/325 (15,08%) | 35/232 (15,09%) |
 
 Sem meta mínima ou média global; módulos sobrepostos e processos externos parcialmente cobertos. Próxima etapa MT.01.08 (xUnit v3). Demais pendências preservadas. [Termo](../homologacao/DSF-TH-MT0107.md).
+
+## MT.01.08 — xUnit v3 (09/12/2026)
+
+PT.008 encerrada no escopo técnico. Os quatro projetos usam xunit.v3.mtp-off 4.0.4 e runner 4.0.2 em VSTest. A baseline preserva 281 testes. Termo de referência: DSF-TH-MT0108.
+
+### Estado consolidado MT.01.13
+
+Restore e build aprovados; 281/281 testes com cobertura e Full 29/29. O Migrator confirmou 15/15 verificações em cada provedor TEST, com rollback e histórico preservado. A MT.01.12 fica adiada até existir uma interface visual apresentável; o encerramento geral aguarda homologação humana.
+
+Pendências: TM08 com Apply bem-sucedido em instância TEST descartável, PT.010, termos comerciais do SNI e retomada da publicação após a interface visual. TM04 com senha incorreta depende de avaliação da política de bloqueio. [Termo consolidado](../homologacao/DSF-TH-MT0113.md).

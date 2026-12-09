@@ -75,9 +75,9 @@ public sealed class ApiStartupTests
             if (id is "F01" or "F02" or "F03" or "F04")
             {
                 using var client = host.CreateClient();
-                using var response = await client.GetAsync("/");
+                using var response = await client.GetAsync("/", TestContext.Current.CancellationToken);
                 Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-                using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+                using var body = JsonDocument.Parse(await response.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
                 Assert.Equal("DSF Business", body.RootElement.GetProperty("aplicacao").GetString());
                 Assert.Equal("API", body.RootElement.GetProperty("componente").GetString());
                 Assert.Equal("Online", body.RootElement.GetProperty("status").GetString());

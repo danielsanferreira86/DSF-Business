@@ -50,7 +50,7 @@ public sealed class DatabaseConnectionFactoryTests
             options: CreateOptions(provider));
 
         await using var connection =
-            await factory.OpenConnectionAsync();
+            await factory.OpenConnectionAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(ConnectionState.Open, connection.State);
 
@@ -143,7 +143,7 @@ public sealed class DatabaseConnectionFactoryTests
 
         var exception =
             await Assert.ThrowsAsync<InvalidOperationException>(
-                () => factory.OpenConnectionAsync());
+                () => factory.OpenConnectionAsync(TestContext.Current.CancellationToken));
 
         Assert.Same(expectedException, exception);
 
@@ -166,7 +166,7 @@ public sealed class DatabaseConnectionFactoryTests
         var factory = CreateFactory();
 
         await using var connection =
-            await factory.OpenConnectionAsync();
+            await factory.OpenConnectionAsync(TestContext.Current.CancellationToken);
 
         Assert.Equal(1, fakeConnection.OpenCalls);
         Assert.Equal(1, _environmentValidator.ValidateCalls);
@@ -217,7 +217,7 @@ public sealed class DatabaseConnectionFactoryTests
 
         var exception =
             await Assert.ThrowsAsync<InvalidOperationException>(
-                () => factory.OpenConnectionAsync());
+                () => factory.OpenConnectionAsync(TestContext.Current.CancellationToken));
 
         Assert.Same(expectedException, exception);
 
@@ -248,7 +248,7 @@ public sealed class DatabaseConnectionFactoryTests
 
         var exception =
             await Assert.ThrowsAsync<DatabaseEnvironmentException>(
-                () => factory.OpenConnectionAsync());
+                () => factory.OpenConnectionAsync(TestContext.Current.CancellationToken));
 
         Assert.Same(expectedException, exception);
         Assert.Equal("DBENV008", exception.Code);
@@ -396,7 +396,7 @@ public sealed class DatabaseConnectionFactoryTests
         var factory = CreateFactory();
 
         var connection =
-            await factory.OpenConnectionAsync();
+            await factory.OpenConnectionAsync(TestContext.Current.CancellationToken);
 
         await using (connection)
         {
@@ -421,10 +421,10 @@ public sealed class DatabaseConnectionFactoryTests
         var factory = CreateFactory();
 
         await using var first =
-            await factory.OpenConnectionAsync();
+            await factory.OpenConnectionAsync(TestContext.Current.CancellationToken);
 
         await using var second =
-            await factory.OpenConnectionAsync();
+            await factory.OpenConnectionAsync(TestContext.Current.CancellationToken);
 
         Assert.NotSame(first, second);
 
@@ -451,7 +451,7 @@ public sealed class DatabaseConnectionFactoryTests
         var factory = CreateFactory();
 
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => factory.OpenConnectionAsync());
+            () => factory.OpenConnectionAsync(TestContext.Current.CancellationToken));
 
         Assert.Equal(0, fakeConnection.OpenCalls);
         Assert.Equal(0, _environmentValidator.ValidateCalls);
@@ -481,7 +481,7 @@ public sealed class DatabaseConnectionFactoryTests
         var factory = CreateFactory();
 
         await Assert.ThrowsAsync<InvalidOperationException>(
-            () => factory.OpenConnectionAsync());
+            () => factory.OpenConnectionAsync(TestContext.Current.CancellationToken));
 
         Assert.Equal(1, _environmentValidator.ValidateCalls);
         Assert.True(fakeConnection.IsDisposed);

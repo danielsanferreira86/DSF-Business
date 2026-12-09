@@ -3,10 +3,10 @@
 | Campo | Registro |
 |---|---|
 | Projeto | DSF Business Starter Kit |
-| Revisão | 0.1 |
+| Revisão | 1.0 |
 | Data | 09/12/2026 |
 | Responsável pelo aceite | Daniel Santos Ferreira |
-| Situação | Aceite técnico .01–.10; encerramento documental e Git condicionado à revisão final |
+| Situação | Aceite técnico .01–.10 registrado; infraestrutura versionada em ea8bbf9. Consolidação documental nesta entrega. |
 
 ## 1. Baseline e escopo
 
@@ -51,3 +51,7 @@ Restore: executor auxiliar falhou ao acessar propriedade frameworks opcional do 
 ## 7. Limitações e aceite
 
 Auditoria NuGet não substitui MT.01.09. Integração real da API, TM08, regressão multibanco ampliada, publicação framework-dependent Azure e demais pendências preservadas. Limpeza conforme EX11 e porta, sem inventário independente de descendentes. Logs com codificação visual imperfeita. Não somar cenários sobrepostos. Aceite técnico de Daniel Santos Ferreira em 09/12/2026; encerramento Git depende da auditoria e confirmação explícita.
+
+## Consolidação posterior
+
+A infraestrutura da MT.01.07 foi versionada no commit ea8bbf9. O runner e o framework de testes evoluíram na [MT.01.08](DSF-TH-MT0108.md), mantendo VSTest e o contrato de cobertura.

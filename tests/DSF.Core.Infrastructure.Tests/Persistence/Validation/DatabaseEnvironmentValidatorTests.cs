@@ -91,7 +91,7 @@ public sealed class DatabaseEnvironmentValidatorTests
             await Assert.ThrowsAsync<DatabaseEnvironmentException>(
                 () => _validator.ValidateAsync(
                     connection,
-                    _options));
+                    _options, TestContext.Current.CancellationToken));
 
         Assert.Equal("DBENV001", exception.Code);
         Assert.Equal(0, _reader.ReadCalls);
@@ -110,7 +110,7 @@ public sealed class DatabaseEnvironmentValidatorTests
             await Assert.ThrowsAsync<DatabaseEnvironmentException>(
                 () => reader.ReadAsync(
                     connection,
-                    _options));
+                    _options, TestContext.Current.CancellationToken));
 
         Assert.Equal("DBENV002", exception.Code);
         Assert.Equal(ConnectionState.Closed, connection.State);
@@ -131,7 +131,7 @@ public sealed class DatabaseEnvironmentValidatorTests
             await Assert.ThrowsAsync<DatabaseEnvironmentException>(
                 () => _validator.ValidateAsync(
                     connection,
-                    options));
+                    options, TestContext.Current.CancellationToken));
 
         Assert.Equal("DBENV003", exception.Code);
         Assert.Equal(0, _reader.ReadCalls);
@@ -262,7 +262,7 @@ public sealed class DatabaseEnvironmentValidatorTests
             await Assert.ThrowsAsync<DatabaseEnvironmentException>(
                 () => _validator.ValidateAsync(
                     connection,
-                    _options));
+                    _options, TestContext.Current.CancellationToken));
 
         Assert.Equal("DBENV012", exception.Code);
 
@@ -411,7 +411,7 @@ public sealed class DatabaseEnvironmentValidatorTests
             await Assert.ThrowsAsync<DatabaseEnvironmentException>(
                 () => reader.ReadAsync(
                     connection,
-                    options));
+                    options, TestContext.Current.CancellationToken));
 
         Assert.Equal("DBENV002", exception.Code);
         Assert.Equal(ConnectionState.Closed, connection.State);
