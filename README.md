@@ -228,3 +228,8 @@ Consulte DSF-0007 para os comandos, evidências e limites da baseline MI00010. D
 
 Projeto privado.
 Distribuicao e utilizacao sujeitas a autorizacao do titular.
+
+
+## CU.001 — Primeiro MVP comercial (09/12/2026)
+
+Planejamento aprovado por Daniel Santos Ferreira; implementação não iniciada. [Especificação](docs/casos-de-uso/DSF-CU-0001-Gestao-Comercial-Simplificada.md), [matriz de aderência](docs/casos-de-uso/DSF-CU-0001-Matriz-de-Aderencia.md) e [plano MVP.01](docs/casos-de-uso/DSF-CU-0001-Plano-de-Entregas.md). Gestão simplificada de dois negócios sob um CNPJ, com regime de caixa e visão individual e consolidada. Preservar roadmap, MI00022 e homologações; retomar MT.01.06.05 após fechamento documental. Prioridades e dependências constam no plano; nenhuma pendência cancelada.

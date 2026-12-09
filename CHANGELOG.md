@@ -5,6 +5,12 @@ documentadas neste arquivo.
 
 ## [Unreleased]
 
+
+### CU.001 — Primeiro MVP comercial (09/12/2026)
+
+Planejamento aprovado por Daniel Santos Ferreira; implementação não iniciada. [Especificação](docs/casos-de-uso/DSF-CU-0001-Gestao-Comercial-Simplificada.md), [matriz de aderência](docs/casos-de-uso/DSF-CU-0001-Matriz-de-Aderencia.md) e [plano MVP.01](docs/casos-de-uso/DSF-CU-0001-Plano-de-Entregas.md). Gestão simplificada de dois negócios sob um CNPJ, com regime de caixa e visão individual e consolidada. Preservar roadmap, MI00022 e homologações; retomar MT.01.06.05 após fechamento documental. Prioridades e dependências constam no plano; nenhuma pendência cancelada.
+
+
 - A Ordem 05.03 consolidou a MI00022 como baseline de trabalho após a homologação técnica condicionada da ST.01. As condições remanescentes estão no [backlog técnico](docs/desenvolvimento/DSF-Backlog-Tecnico.md).
 
 - MI00022 ajusta os parâmetros BIGINT, DECIMAL(18,6) e horário com microssegundos. A regressão em TEST cobre a reutilização física do pool de auditoria, a contenção entre grafo e parâmetros e a verificação das credenciais técnicas de TEST pelo executor central.

@@ -134,3 +134,8 @@ Azure.Identity, Azure.Core, Microsoft.Identity.Client, Microsoft.Identity.Client
 A comparação integral dos grafos anterior e atual não foi realizada. A ausência dos sete pacotes não foi verificada em todos os projetos. A auditoria NuGet não substitui a auditoria de licenças e descontinuação da MT.01.09. A Suite Full é isolada e não comprova conectividade real da API, certificados, comportamento de timeouts ou pool em produção. O Migrator utiliza TrustServerCertificate=true, diferentemente do backend. TM08 (migration adicional bem-sucedida) permanece pendente em instância isolada; RepeatBaseline e TM04 (senha incorreta) não solicitados. Aplicação adicional e rollback reservados à MT.01.11. Azure e RT01–RT08 permanecem conforme seus registros. O relatório funcional contém codificação mista, mas os identificadores e resultados são legíveis; não houve repetição por esse motivo. Evidências individuais TRX/JSON não foram inspecionadas independentemente nesta revisão.
 
 [DSF-TH-MT0105](../homologacao/DSF-TH-MT0105.md). Próxima etapa prevista após aceite: MT.01.06.
+
+
+## CU.001 — Primeiro MVP comercial (09/12/2026)
+
+Planejamento aprovado por Daniel Santos Ferreira; implementação não iniciada. [Especificação](../casos-de-uso/DSF-CU-0001-Gestao-Comercial-Simplificada.md), [matriz de aderência](../casos-de-uso/DSF-CU-0001-Matriz-de-Aderencia.md) e [plano MVP.01](../casos-de-uso/DSF-CU-0001-Plano-de-Entregas.md). Gestão simplificada de dois negócios sob um CNPJ, com regime de caixa e visão individual e consolidada. Preservar roadmap, MI00022 e homologações; retomar MT.01.06.05 após fechamento documental. Prioridades e dependências constam no plano; nenhuma pendência cancelada.
