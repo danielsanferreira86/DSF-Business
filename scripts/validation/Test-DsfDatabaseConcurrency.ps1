@@ -8,7 +8,7 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 Import-Module (Join-Path $root 'scripts/common/DsfEnvironmentGuard.psm1') -Force
 $m = Get-Content (Join-Path $root 'database/manifest.json') -Raw | ConvertFrom-Json
-if ($m.database_revision -cne 'MI00024' -or @($m.scripts).Count -ne 24) {
+if ($m.database_revision -cne 'MI00025' -or @($m.scripts).Count -ne 25) {
     throw 'Unexpected revision'
 }
 foreach ($s in $m.scripts) {
@@ -56,7 +56,7 @@ $selectedIds = @(switch ($Suite) {
     }
 })
 $report = [ordered]@{
-    revision = 'MI00024';
+    revision = 'MI00025';
     version = '0.1.9';
     suite = $Suite;
     status = 'incomplete';

@@ -7,7 +7,7 @@ $dir = Join-Path $PSScriptRoot 'structure'
 $expected = Get-Content (Join-Path $dir 'ExpectedStructure.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $reviewed = Get-Content (Join-Path $dir 'ReviewedPredicates.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $manifest = Get-Content (Join-Path $root 'database/manifest.json') -Raw | ConvertFrom-Json
-if ($manifest.database_revision -cne $expected.revision -or @($manifest.scripts).Count -ne 24) {
+if ($manifest.database_revision -cne $expected.revision -or @($manifest.scripts).Count -ne 25) {
     throw 'Unexpected revision'
 }
 $seen = @();
@@ -185,7 +185,7 @@ try {
         if (@($seedHistory | Where-Object { $_.codigo_script -cnotin $manifest.seeds.code }).Count) {
             throw 'Unknown seed in history'
         }
-        if (@($history | Where-Object categoria -eq 1).Count -ne 24) {
+        if (@($history | Where-Object categoria -eq 1).Count -ne 25) {
             $report.differences += [pscustomobject]@{provider = $p;reason = 'Unexpected history count'}
         }
         Write-Host "$p : $($cols.Count) columns; $($history.Count) history rows"

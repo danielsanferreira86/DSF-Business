@@ -20,7 +20,7 @@ IF (
     SELECT COUNT(*)
     FROM core.historico_script
     WHERE categoria = 1 AND resultado = 2
-) <> 24 OR EXISTS (
+) <> 25 OR EXISTS (
     SELECT 1
     FROM core.implantacao
 )

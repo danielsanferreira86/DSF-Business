@@ -1,6 +1,22 @@
 # Origem de auditoria, equivalência e captura direta na MI00022
 
-## Estado vigente — MI00024 (09/12/2026)
+## Estado vigente — MI00025 (10/12/2026)
+
+Esta seção prevalece sobre os estados históricos abaixo.
+
+### Baseline e aceite técnico — DSF-OC-00017
+
+MI00025 aplicada exclusivamente em SQL Server TEST e PostgreSQL TEST. Conforme evidências da ordem: TS113–TS122, 20/20 execuções aprovadas com rollback e sem resíduos detectados; regressão .NET com cobertura 345/345 (API 17, Domain 146, Infrastructure 176, Migrator 6); auditoria estrutural com seeds sem divergências reportadas, 245 FKs e 287 mapeamentos por provedor. Preservação reportada dos 29 registros históricos anteriores por provedor. Conferência pré-staging: 58 checksums anteriores preservados e 60 atuais compatíveis com o manifesto, conforme conferência registrada. Verificação dos bytes staged e auditoria de segurança ainda pendentes. Não implica homologação de produção.
+
+- PT.007 encerrada no escopo do contrato nominal de OrigemAuditoria (DA-PT007.01); valores 1–8 permanentes. Integração às futuras escritas permanece requisito funcional; produtor, origem e ator distintos.
+- PT.003 aberta: cinco códigos cadastrais com formato ASCII e prefixo reservado DSF_, quatro limites de 1–50 e unidade de medida 1–10; CodigoCatalogo disponível, integração às escritas pendente. Índices preservados; divergência de unicidade por caixa permanece condicionante. Dois CHECKs de histórico reforçados (categorias MI/SE/MT/VD, cinco dígitos não todos zero, SHA-256 hexadecimal ASCII minúsculo).
+- Documentos: preservar texto e zeros à esquerda em toda a cadeia; rejeitar controles na entrada e definir normalização por tipo e emissor. Três estratégias de unicidade preservadas; tabuladores internos e formas Unicode composta/decomposta permanecem condicionantes. Eventual chave canônica depende de análise de colisões e autorização específica.
+- Geografia: MI00024 preservada; aceite físico limitado ao contrato comprovado. Validação antes da persistência, catálogos ISO/IBGE e vínculos comerciais ficam para implementação funcional. Mantida a ressalva sobre a evidência final SQL Server do TS112 não revisada independentemente.
+- PT.004 aberta, próxima ordem específica: política por entidade, produtor, ator, campos protegidos, rollback e deduplicação. Demais pendências anteriores preservadas; Azure adiado até interface apresentável.
+
+Aceite técnico condicionado da DSF-OC-00017.06/.07 aprovado por Daniel em 10/12/2026. A publicação Git ainda não foi homologada. Evidências: pacote DSF-OC-00017-20261210T115037Z.zip; matriz das 13 disposições. Não repetir testes sem alteração relevante ou necessidade justificada.
+
+## Estado histórico — MI00024 (09/12/2026)
 
 Os registros MI00022 abaixo são históricos.
 
@@ -96,3 +112,17 @@ Os dois catálogos e o inventário histórico têm as mesmas 68 tabelas. A matri
 O histórico do migrador e o evento explícito de atualização de parâmetros não demonstram captura automática de escrita arbitrária. A política detalhada da ADR-014 requer definir, por operação de domínio, produtor único, ator, campos permitidos e correlação, inclusive para lotes e tentativas malsucedidas. O inventário inclui 62 tabelas descritas sem emissão automática no DDL e seis com tratamento específico. A captura direta integral, a ausência de duplicidade entre produtores e a atribuição humana permanecem pendentes.
 
 As matrizes detalhadas, vetores, resultados por cenário e inventários estão no pacote local da rodada PT007-003-004-20261209-173900.
+
+## Decisões da DSF-OC-00017 — 10/12/2026
+
+**DA-PT007.01.** Daniel S Ferreira aprovou a associação nominal da tabela PT.007 deste documento. Os códigos de Usuario (1) a Implantacao (8) são permanentes e não podem ser renumerados nem reutilizados. Origem descreve o tipo de operação, produtor identifica o componente que emite o evento e ator identifica a pessoa ou identidade técnica responsável. TS109 e os testes nominais do domínio são as evidências reaproveitadas. A integração do enum às futuras escritas continua pendente. RecordSeedAudit permanece com o comportamento homologado.
+
+**DA-PT003.01.** A MI00025 exige ASCII alfanumérico ou sublinhado nos cinco catálogos. Os quatro tipos aceitam 1–50 caracteres e unidade de medida aceita 1–10. Para personalizados, DSF_ é reservado em todas as combinações de caixa ASCII. Nativos conservam o prefixo canônico. Descrições permanecem Unicode. A validação da entrada está disponível em CodigoCatalogo, e sua integração aos futuros fluxos de gravação permanece pendente. A decisão do responsável foi manter os índices globais e por organização e registrar a diferença de caixa como condicionante. A igualdade desses índices não é uma nova equivalência homologada.
+
+**DA-PT003.02.** O número de documento permanece texto em toda a cadeia, inclusive em JSON, apresentação e intercâmbio. Preservar zeros à esquerda. A entrada deverá rejeitar controles e remover espaços externos, com apresentação separada. Caixa, espaços internos, pontuação e canonicidade dependem do tipo e do emissor. CPF numérico, CNPJ numérico ou alfanumérico conforme o futuro contrato oficial e documentos internacionais precisam de políticas próprias. A MI00025 preservou a coluna, as três estratégias de unicidade e as FKs. O DML mostrou que um tabulador interno ainda pode ser armazenado e que as formas Unicode composta e decomposta podem coexistir. A decisão sobre uma eventual chave física canônica depende do contrato por tipo, de uma análise de colisões em dados representativos e de autorização específica.
+
+**DA-PT003.03.** O histórico armazena MI, SE, MT ou VD conforme a categoria, seguidos de cinco dígitos ASCII diferentes em conjunto de 00000. O checksum tem 64 dígitos hexadecimais ASCII minúsculos. O migrador confere o SHA-256 dos bytes das migrations e seeds do manifesto. A aceitação das categorias MT/VD na tabela não cria um modo de execução no migrador.
+
+**DA-PT003.04.** Preservado o aceite físico de MI00024 para os dois códigos geográficos e a obrigatoriedade de estado na cidade BR. A existência no catálogo ISO/IBGE, a validação antes de conversões, a sincronização e os vínculos de cadastros comerciais ficam para a etapa funcional. A ressalva histórica sobre a revisão independente da evidência SQL Server do TS112 continua registrada.
+
+A implantação desta rodada abrange somente TEST. A matriz detalhada das 13 disposições e as evidências de execução acompanham o pacote DSF-OC-00017. PT.003 continua aberta.

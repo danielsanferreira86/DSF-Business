@@ -105,7 +105,17 @@
     "origens_verificadas",
     "codigos_verificados",
     "vinculos_verificados",
-    "geographic_codes_verified"
+    "geographic_codes_verified",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "historico_verificado",
+    "documento_verificado",
+    "documento_verificado",
+    "documento_verificado",
+    "escopos_verificados"
   ],
   "postgresql": [
     "accepted",
@@ -213,6 +223,16 @@
     "origens_verificadas",
     "codigos_verificados",
     "vinculos_verificados",
-    "geographic_codes_verified"
+    "geographic_codes_verified",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "catalogo_verificado",
+    "historico_verificado",
+    "documento_verificado",
+    "documento_verificado",
+    "documento_verificado",
+    "escopos_verificados"
   ]
 }

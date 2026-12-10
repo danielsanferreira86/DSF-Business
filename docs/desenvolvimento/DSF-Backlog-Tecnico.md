@@ -1,8 +1,24 @@
 # Backlog técnico da fundação de dados
 
-## Estado vigente — MI00024 (09/12/2026)
+## Estado vigente — MI00025 (10/12/2026)
 
-Este registro prevalece sobre os estados históricos abaixo.
+Esta seção prevalece sobre os estados históricos abaixo.
+
+### Baseline e aceite técnico — DSF-OC-00017
+
+MI00025 aplicada exclusivamente em SQL Server TEST e PostgreSQL TEST. Conforme evidências da ordem: TS113–TS122, 20/20 execuções aprovadas com rollback e sem resíduos detectados; regressão .NET com cobertura 345/345 (API 17, Domain 146, Infrastructure 176, Migrator 6); auditoria estrutural com seeds sem divergências reportadas, 245 FKs e 287 mapeamentos por provedor. Preservação reportada dos 29 registros históricos anteriores por provedor. Conferência pré-staging: 58 checksums anteriores preservados e 60 atuais compatíveis com o manifesto, conforme conferência registrada. Verificação dos bytes staged e auditoria de segurança ainda pendentes. Não implica homologação de produção.
+
+- PT.007 encerrada no escopo do contrato nominal de OrigemAuditoria (DA-PT007.01); valores 1–8 permanentes. Integração às futuras escritas permanece requisito funcional; produtor, origem e ator distintos.
+- PT.003 aberta: cinco códigos cadastrais com formato ASCII e prefixo reservado DSF_, quatro limites de 1–50 e unidade de medida 1–10; CodigoCatalogo disponível, integração às escritas pendente. Índices preservados; divergência de unicidade por caixa permanece condicionante. Dois CHECKs de histórico reforçados (categorias MI/SE/MT/VD, cinco dígitos não todos zero, SHA-256 hexadecimal ASCII minúsculo).
+- Documentos: preservar texto e zeros à esquerda em toda a cadeia; rejeitar controles na entrada e definir normalização por tipo e emissor. Três estratégias de unicidade preservadas; tabuladores internos e formas Unicode composta/decomposta permanecem condicionantes. Eventual chave canônica depende de análise de colisões e autorização específica.
+- Geografia: MI00024 preservada; aceite físico limitado ao contrato comprovado. Validação antes da persistência, catálogos ISO/IBGE e vínculos comerciais ficam para implementação funcional. Mantida a ressalva sobre a evidência final SQL Server do TS112 não revisada independentemente.
+- PT.004 aberta, próxima ordem específica: política por entidade, produtor, ator, campos protegidos, rollback e deduplicação. Demais pendências anteriores preservadas; Azure adiado até interface apresentável.
+
+Aceite técnico condicionado da DSF-OC-00017.06/.07 aprovado por Daniel em 10/12/2026. A publicação Git ainda não foi homologada. Evidências: pacote DSF-OC-00017-20261210T115037Z.zip; matriz das 13 disposições. Não repetir testes sem alteração relevante ou necessidade justificada.
+
+## Estado histórico — MI00024 (09/12/2026)
+
+Registro histórico, sucedido pelo estado vigente MI00025.
 
 Baseline MI00024 em TEST (SQL Server e PostgreSQL): 24 migrations e cinco seeds por provedor; 58/58 checksums e filtros Git conferidos na auditoria pré-commit. MI00001–MI00022 e seeds históricos preservados. Regressão .NET: 330/330 (API 17, Domain 131, Infrastructure 176, Migrator 6). Não implica homologação de produção.
 

@@ -109,13 +109,13 @@
   },
   "cadastro.tipo_contato.ck_tipo_contato_prefixo": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "disposition": "equivalência física verificada",
+    "basis": "MI00025 e TS113–TS117: alfabeto e prefixo ASCII, comprimento próprio e nativos. A unicidade por caixa dos índices continua condicionada e os índices foram preservados.",
     "sqlserver": {
       "table": "cadastro.tipo_contato",
       "name": "ck_tipo_contato_prefixo",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "definition": "(datalength([codigo])>(0) AND CONVERT([varbinary](128),translate(([codigo]) collate Latin1_General_100_BIN2,N'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_',replicate(N'0',(63))))=CONVERT([varbinary](128),replicate(N'0',datalength([codigo])/(2))) AND ([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND NOT (left([codigo],(4))) collate Latin1_General_100_BIN2 like N'[Dd][Ss][Ff][_]'))",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -123,19 +123,19 @@
       "table": "cadastro.tipo_contato",
       "name": "ck_tipo_contato_prefixo",
       "contype": "c",
-      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "definition": "CHECK (((octet_length((codigo)::text) > 0) AND (((codigo)::text COLLATE \"C\") !~ '[^A-Za-z0-9_]'::text) AND ((nativo AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((NOT nativo) AND (((codigo)::text COLLATE \"C\") !~ '^[Dd][Ss][Ff]_'::text)))))",
       "convalidated": true
     }
   },
   "cadastro.tipo_documento.ck_tipo_documento_prefixo": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "disposition": "equivalência física verificada",
+    "basis": "MI00025 e TS113–TS117: alfabeto e prefixo ASCII, comprimento próprio e nativos. A unicidade por caixa dos índices continua condicionada e os índices foram preservados.",
     "sqlserver": {
       "table": "cadastro.tipo_documento",
       "name": "ck_tipo_documento_prefixo",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "definition": "(datalength([codigo])>(0) AND CONVERT([varbinary](128),translate(([codigo]) collate Latin1_General_100_BIN2,N'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_',replicate(N'0',(63))))=CONVERT([varbinary](128),replicate(N'0',datalength([codigo])/(2))) AND ([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND NOT (left([codigo],(4))) collate Latin1_General_100_BIN2 like N'[Dd][Ss][Ff][_]'))",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -143,19 +143,19 @@
       "table": "cadastro.tipo_documento",
       "name": "ck_tipo_documento_prefixo",
       "contype": "c",
-      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "definition": "CHECK (((octet_length((codigo)::text) > 0) AND (((codigo)::text COLLATE \"C\") !~ '[^A-Za-z0-9_]'::text) AND ((nativo AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((NOT nativo) AND (((codigo)::text COLLATE \"C\") !~ '^[Dd][Ss][Ff]_'::text)))))",
       "convalidated": true
     }
   },
   "cadastro.tipo_endereco.ck_tipo_endereco_prefixo": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "disposition": "equivalência física verificada",
+    "basis": "MI00025 e TS113–TS117: alfabeto e prefixo ASCII, comprimento próprio e nativos. A unicidade por caixa dos índices continua condicionada e os índices foram preservados.",
     "sqlserver": {
       "table": "cadastro.tipo_endereco",
       "name": "ck_tipo_endereco_prefixo",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "definition": "(datalength([codigo])>(0) AND CONVERT([varbinary](128),translate(([codigo]) collate Latin1_General_100_BIN2,N'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_',replicate(N'0',(63))))=CONVERT([varbinary](128),replicate(N'0',datalength([codigo])/(2))) AND ([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND NOT (left([codigo],(4))) collate Latin1_General_100_BIN2 like N'[Dd][Ss][Ff][_]'))",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -163,19 +163,19 @@
       "table": "cadastro.tipo_endereco",
       "name": "ck_tipo_endereco_prefixo",
       "contype": "c",
-      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "definition": "CHECK (((octet_length((codigo)::text) > 0) AND (((codigo)::text COLLATE \"C\") !~ '[^A-Za-z0-9_]'::text) AND ((nativo AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((NOT nativo) AND (((codigo)::text COLLATE \"C\") !~ '^[Dd][Ss][Ff]_'::text)))))",
       "convalidated": true
     }
   },
   "cadastro.tipo_relacionamento.ck_tipo_relacionamento_prefixo": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "disposition": "equivalência física verificada",
+    "basis": "MI00025 e TS113–TS117: alfabeto e prefixo ASCII, comprimento próprio e nativos. A unicidade por caixa dos índices continua condicionada e os índices foram preservados.",
     "sqlserver": {
       "table": "cadastro.tipo_relacionamento",
       "name": "ck_tipo_relacionamento_prefixo",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "definition": "(datalength([codigo])>(0) AND CONVERT([varbinary](128),translate(([codigo]) collate Latin1_General_100_BIN2,N'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_',replicate(N'0',(63))))=CONVERT([varbinary](128),replicate(N'0',datalength([codigo])/(2))) AND ([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND NOT (left([codigo],(4))) collate Latin1_General_100_BIN2 like N'[Dd][Ss][Ff][_]'))",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -183,19 +183,19 @@
       "table": "cadastro.tipo_relacionamento",
       "name": "ck_tipo_relacionamento_prefixo",
       "contype": "c",
-      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "definition": "CHECK (((octet_length((codigo)::text) > 0) AND (((codigo)::text COLLATE \"C\") !~ '[^A-Za-z0-9_]'::text) AND ((nativo AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((NOT nativo) AND (((codigo)::text COLLATE \"C\") !~ '^[Dd][Ss][Ff]_'::text)))))",
       "convalidated": true
     }
   },
   "cadastro.unidade_medida.ck_unidade_medida_prefixo": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "disposition": "equivalência física verificada",
+    "basis": "MI00025 e TS113–TS117: alfabeto e prefixo ASCII, comprimento próprio e nativos. A unicidade por caixa dos índices continua condicionada e os índices foram preservados.",
     "sqlserver": {
       "table": "cadastro.unidade_medida",
       "name": "ck_unidade_medida_prefixo",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2='DSF_' OR [nativo]=(0) AND upper((left([codigo],(4))) collate Latin1_General_100_BIN2)<>'DSF_')",
+      "definition": "(datalength([codigo])>(0) AND CONVERT([varbinary](128),translate(([codigo]) collate Latin1_General_100_BIN2,N'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_',replicate(N'0',(63))))=CONVERT([varbinary](128),replicate(N'0',datalength([codigo])/(2))) AND ([nativo]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND NOT (left([codigo],(4))) collate Latin1_General_100_BIN2 like N'[Dd][Ss][Ff][_]'))",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -203,19 +203,19 @@
       "table": "cadastro.unidade_medida",
       "name": "ck_unidade_medida_prefixo",
       "contype": "c",
-      "definition": "CHECK ((((nativo = true) AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((nativo = false) AND (upper((\"left\"((codigo)::text, 4) COLLATE \"C\")) <> 'DSF_'::text))))",
+      "definition": "CHECK (((octet_length((codigo)::text) > 0) AND (((codigo)::text COLLATE \"C\") !~ '[^A-Za-z0-9_]'::text) AND ((nativo AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((NOT nativo) AND (((codigo)::text COLLATE \"C\") !~ '^[Dd][Ss][Ff]_'::text)))))",
       "convalidated": true
     }
   },
   "core.historico_script.ck_historico_script_checksum": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "O migrador valida código/categoria e SHA hexadecimal ASCII sobre os bytes reais. CHECKs físicos usam LIKE binário ou regex. Falta prova para inserções manuais contendo caracteres de controle.",
+    "disposition": "equivalência física verificada",
+    "basis": "MI00025 e TS118: formato ASCII armazenado, categoria e limites. O migrador valida o hash dos bytes.",
     "sqlserver": {
       "table": "core.historico_script",
       "name": "ck_historico_script_checksum",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "(datalength([checksum])=(128) AND NOT ([checksum]) collate Latin1_General_100_BIN2 like '%[^0-9a-f]%')",
+      "definition": "(datalength([checksum])=(128) AND CONVERT([varbinary](128),translate(([checksum]) collate Latin1_General_100_BIN2,N'0123456789abcdef',replicate(N'0',(16))))=CONVERT([varbinary](128),replicate(N'0',datalength([checksum])/(2))))",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -223,19 +223,19 @@
       "table": "core.historico_script",
       "name": "ck_historico_script_checksum",
       "contype": "c",
-      "definition": "CHECK (((checksum)::text ~ '^[0-9a-f]{64}$'::text))",
+      "definition": "CHECK (((octet_length((checksum)::text) = 64) AND (((checksum)::text COLLATE \"C\") !~ '[^0-9a-f]'::text)))",
       "convalidated": true
     }
   },
   "core.historico_script.ck_historico_script_codigo": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "O migrador valida código/categoria e SHA hexadecimal ASCII sobre os bytes reais. CHECKs físicos usam LIKE binário ou regex. Falta prova para inserções manuais contendo caracteres de controle.",
+    "disposition": "equivalência física verificada",
+    "basis": "MI00025 e TS118: formato ASCII armazenado, categoria e limites. O migrador valida o hash dos bytes.",
     "sqlserver": {
       "table": "core.historico_script",
       "name": "ck_historico_script_codigo",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "(datalength([codigo_script])=(14) AND ([codigo_script]) collate Latin1_General_100_BIN2 like case [categoria] when (1) then 'MI' when (2) then 'SE' when (3) then 'MT' when (4) then 'VD'  end+'[0-9][0-9][0-9][0-9][0-9]' AND right([codigo_script],(5))<>'00000')",
+      "definition": "(datalength([codigo_script])=(14) AND (left([codigo_script],(2))) collate Latin1_General_100_BIN2=case [categoria] when (1) then 'MI' when (2) then 'SE' when (3) then 'MT' when (4) then 'VD'  end AND CONVERT([varbinary](128),translate((right([codigo_script],(5))) collate Latin1_General_100_BIN2,N'0123456789',replicate(N'0',(10))))=CONVERT([varbinary](128),replicate(N'0',datalength(right([codigo_script],(5)))/(2))) AND (right([codigo_script],(5))) collate Latin1_General_100_BIN2<>N'00000')",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -243,7 +243,7 @@
       "table": "core.historico_script",
       "name": "ck_historico_script_codigo",
       "contype": "c",
-      "definition": "CHECK ((((codigo_script)::text ~ (('^'::text ||\nCASE categoria\n    WHEN 1 THEN 'MI'::text\n    WHEN 2 THEN 'SE'::text\n    WHEN 3 THEN 'MT'::text\n    WHEN 4 THEN 'VD'::text\n    ELSE NULL::text\nEND) || '[0-9]{5}$'::text)) AND (\"right\"((codigo_script)::text, 5) <> '00000'::text)))",
+      "definition": "CHECK (((octet_length((codigo_script)::text) = 7) AND ((\"left\"((codigo_script)::text, 2) COLLATE \"C\") =\nCASE categoria\n    WHEN 1 THEN 'MI'::text\n    WHEN 2 THEN 'SE'::text\n    WHEN 3 THEN 'MT'::text\n    WHEN 4 THEN 'VD'::text\n    ELSE NULL::text\nEND) AND ((\"right\"((codigo_script)::text, 5) COLLATE \"C\") ~ '^[0-9]{5}$'::text) AND ((\"right\"((codigo_script)::text, 5) COLLATE \"C\") <> '00000'::text)))",
       "convalidated": true
     }
   },
@@ -424,7 +424,7 @@
   "cadastro.pessoa_documento.ux_documento_estrategia_3": {
     "category": "INDEX",
     "disposition": "equivalência condicionada",
-    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode.",
+    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode. TS119 confirma por DML a igualdade textual, inclusive zeros iniciais, e os diagnósticos de espaço final. A chave canônica por tipo/emissor depende de contrato posterior.",
     "sqlserver": [
       {
         "table": "cadastro.pessoa_documento",
@@ -497,7 +497,7 @@
   "cadastro.pessoa_documento.ux_documento_estrategia_4": {
     "category": "INDEX",
     "disposition": "equivalência condicionada",
-    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode.",
+    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode. TS120 confirma por DML a igualdade textual, inclusive zeros iniciais, e os diagnósticos de espaço final. A chave canônica por tipo/emissor depende de contrato posterior.",
     "sqlserver": [
       {
         "table": "cadastro.pessoa_documento",
@@ -570,7 +570,7 @@
   "cadastro.pessoa_documento.ux_documento_estrategia_5": {
     "category": "INDEX",
     "disposition": "equivalência condicionada",
-    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode.",
+    "basis": "ck_documento_abrangencia exclui NULL na coluna de emissor da estratégia. A comparação textual de numero depende da collation. Falta contrato comum de normalização para caixa, acentos e Unicode. TS121 confirma por DML a igualdade textual, inclusive zeros iniciais, e os diagnósticos de espaço final. A chave canônica por tipo/emissor depende de contrato posterior.",
     "sqlserver": [
       {
         "table": "cadastro.pessoa_documento",
