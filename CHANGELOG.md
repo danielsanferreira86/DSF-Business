@@ -5,6 +5,21 @@ documentadas neste arquivo.
 
 ## [Unreleased]
 
+### MI00024 — Consolidação técnica (09/12/2026)
+
+Baseline MI00024 em TEST (SQL Server e PostgreSQL): 24 migrations e cinco seeds por provedor; 58/58 checksums e filtros Git conferidos na auditoria pré-commit. MI00001–MI00022 e seeds históricos preservados. Regressão .NET: 330/330 (API 17, Domain 131, Infrastructure 176, Migrator 6). Não implica homologação de produção.
+
+MI00023: códigos de perfil de 1 a 50 caracteres ASCII (A–Z, a–z, 0–9, sublinhado); prefixo DSF_ reservado sem distinção de caixa ASCII para personalizados, prefixo canônico nos nativos protegidos. Descrições Unicode preservadas. TS110/TS111 aprovados em TEST. Preservar unicidade existente; diferença de caixa do sufixo nativo global registrada, sem ampliar o aceite para outras collations.
+
+MI00024: país e país da cidade armazenados com dois caracteres ASCII maiúsculos; cidade brasileira exige estado. Validador de domínio com 31 casos adicionais. TS112 PostgreSQL aprovado; SQL Server aprovado conforme confirmação local após reorganização das fixtures negativas antes das positivas, sem alterar migration. Evidência JSON final do SQL Server ainda não revisada independentemente. CHECK não garante rejeição de toda entrada bruta antes de conversão/truncamento; validação de entrada no backend e integração do validador ao fluxo de gravação permanecem necessárias. Catálogo ISO oficial e IBGE ficam para os cadastros funcionais.
+
+Inventário MI00024 conforme, zero diferenças estruturais; 245 relacionamentos FK e 287 mapeamentos de colunas por provedor, cobertura completa. 638 comparações equivalentes e 37 encaminhadas à revisão manual. PT.003 permanece aberta. PT.007: TS109 e mapeamento nominal 1–8 validados; aceite formal da adoção do enum na persistência ainda não registrado. PT.004 permanece aberta: política por entidade, produtor único, ator, campos protegidos, rollback e deduplicação. MT.01 encerrada no escopo autorizado; Azure adiado até interface apresentável. PT.001, PT.002, PT.005, PT.006, PT.010, TM08 isolado e revisão comercial SNI preservados; TM04 condicionado à política de bloqueio.
+
+
+### Auditoria e equivalência na MI00022 (09/12/2026)
+
+TS109 verifica a persistência dos oito códigos de origem, a rejeição dos limites inválidos e o rollback nos dois provedores. A rodada identificou uma diferença Unicode no prefixo de perfil e verificou a imutabilidade das três tabelas de auditoria em TEST. PT.003 e PT.004 seguem abertas. [Registro técnico](docs/banco-de-dados/PT007-PT003-PT004-Saneamento.md).
+
 ### MT.01.08 — xUnit v3 (09/12/2026)
 
 PT.008 encerrada no escopo técnico. Os quatro projetos usam xunit.v3.mtp-off 4.0.4 e runner 4.0.2 em VSTest. A baseline preserva 281 testes. Termo de referência: DSF-TH-MT0108.

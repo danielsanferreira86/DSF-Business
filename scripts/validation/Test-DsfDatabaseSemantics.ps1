@@ -1,8 +1,8 @@
-# DSF semantic tests v0.1.15 - TEST only
+# DSF semantic tests v0.1.18 - TEST only
 [CmdletBinding()]
 param(
     [ValidateSet('SqlServer', 'PostgreSql', 'All')][string]$Provider='All',
-    [ValidateSet('All', 'Complementary', 'Baseline', 'Correction', 'Geography', 'Organization', 'Security', 'TokenHash', 'AdministrativeSlots', 'LocalizedDiagnostics', 'Login', 'Parameters', 'Modules', 'Audit', 'Seeds', 'Performance')][string]$Suite='All'
+    [ValidateSet('All', 'Complementary', 'Baseline', 'Correction', 'Geography', 'Organization', 'Security', 'TokenHash', 'AdministrativeSlots', 'LocalizedDiagnostics', 'Login', 'Parameters', 'Modules', 'Audit', 'AuditOrigin', 'ProfileCodes', 'ProfileLinks', 'GeographicCodes', 'Seeds', 'Performance')][string]$Suite='All'
 )
 $selectedProviders = @(switch ($Provider) {
     'SqlServer' {
@@ -15,7 +15,7 @@ $selectedProviders = @(switch ($Provider) {
     }
 })
 # TS47/TS48, TS87/TS88 and TS99 belong to the concurrency runner.
-$allIds = @(1 .. 46;49 .. 86;89 .. 98;100;101;102;103;105;106;107;108)
+$allIds = @(1 .. 46;49 .. 86;89 .. 98;100;101;102;103;105;106;107;108;109;110;111;112)
 $ids = @(switch ($Suite) {
     'All' {
         $allIds
@@ -37,7 +37,15 @@ $ids = @(switch ($Suite) {
     } 'Seeds' {
         105
     } 'Audit' {
-        103;108
+        103;108;109
+    } 'AuditOrigin' {
+        109
+    } 'ProfileCodes' {
+        110;111
+    } 'GeographicCodes' {
+        112
+    } 'ProfileLinks' {
+        111
     } 'Modules' {
         102;106
     } 'Performance' {
@@ -59,7 +67,7 @@ Import-Module (Join-Path $root 'scripts/common/DsfEnvironmentGuard.psm1') -Force
 $dir = Join-Path $PSScriptRoot 'semantics'
 $expected = Get-Content (Join-Path $dir 'Expected.json') -Raw | ConvertFrom-Json
 $manifest = Get-Content (Join-Path $root 'database/manifest.json') -Raw | ConvertFrom-Json
-if ($manifest.database_revision -cne 'MI00022' -or @($manifest.scripts).Count -ne 22) {
+if ($manifest.database_revision -cne 'MI00024' -or @($manifest.scripts).Count -ne 24) {
     throw 'Unexpected revision'
 }
 foreach ($s in $manifest.scripts) {
@@ -78,8 +86,8 @@ foreach ($v in 'SQLCMDPASSWORD', 'PGPASSWORD', 'PGHOSTADDR', 'PGSERVICE', 'PGOPT
 $reportDir = Join-Path $root '_local/reports/structure';
 New-Item -ItemType Directory -Force $reportDir | Out-Null
 $report = [ordered]@{
-    revision = 'MI00022';
-    executorVersion = '0.1.15';
+    revision = 'MI00024';
+    executorVersion = '0.1.18';
     selectedProviders = $selectedProviders;
     expectedCount = $expectedCount;
     status = 'incomplete';

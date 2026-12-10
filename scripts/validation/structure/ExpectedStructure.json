@@ -1,5 +1,5 @@
 {
-  "revision": "MI00022",
+  "revision": "MI00024",
   "loginCheck": {
     "sqlserver": "(datalength([login])>(0) AND CONVERT([varbinary](200),translate(([login]) collate Latin1_General_100_BIN2,N'abcdefghijklmnopqrstuvwxyz0123456789._-',replicate(N'a',(39))))=CONVERT([varbinary](200),replicate(N'a',datalength([login])/(2))))",
     "postgresql": "CHECK (((char_length((login)::text) > 0) AND (translate((login)::text, 'abcdefghijklmnopqrstuvwxyz0123456789._-'::text, ''::text) = (''::text COLLATE \"C\"))))"

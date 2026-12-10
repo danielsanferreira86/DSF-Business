@@ -403,13 +403,13 @@
   },
   "seguranca.perfil.ck_perfil_codigo_nativo": {
     "category": "CHECK",
-    "disposition": "equivalência condicionada",
-    "basis": "Prefixo nativo DSF_ literal, reserva sem distinção de caixa para os códigos ASCII. UPPER e a collation podem divergir em caracteres Unicode; a política de equivalência Unicode requer decisão de negócio.",
+    "disposition": "equivalência comprovada para o código de perfil",
+    "basis": "MI00023 e TS110: ASCII explícito, prefixo reservado por caixa ASCII, nativo protegido com prefixo canônico. A exceção aprovada de unicidade por caixa do sufixo pertence ao índice de perfis nativos globais.",
     "sqlserver": {
       "table": "seguranca.perfil",
       "name": "ck_perfil_codigo_nativo",
       "type_desc": "CHECK_CONSTRAINT",
-      "definition": "([nativo]=(1) AND [protegido]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND (left(upper([codigo]),(4))) collate Latin1_General_100_BIN2<>N'DSF_')",
+      "definition": "([seguranca].[codigo_perfil_ascii]([codigo])=(1) AND ([nativo]=(1) AND [protegido]=(1) AND (left([codigo],(4))) collate Latin1_General_100_BIN2=N'DSF_' OR [nativo]=(0) AND NOT (left([codigo],(4))) collate Latin1_General_100_BIN2 like N'[Dd][Ss][Ff][_]'))",
       "is_disabled": false,
       "is_not_trusted": false
     },
@@ -417,7 +417,7 @@
       "table": "seguranca.perfil",
       "name": "ck_perfil_codigo_nativo",
       "contype": "c",
-      "definition": "CHECK ((((nativo = true) AND (protegido = true) AND (\"left\"((codigo)::text, 4) = 'DSF_'::text)) OR ((nativo = false) AND (\"left\"(upper((codigo)::text), 4) <> 'DSF_'::text))))",
+      "definition": "CHECK (((octet_length((codigo)::text) > 0) AND (((codigo)::text COLLATE \"C\") !~ '[^A-Za-z0-9_]'::text) AND ((nativo AND protegido AND ((\"left\"((codigo)::text, 4) COLLATE \"C\") = 'DSF_'::text)) OR ((NOT nativo) AND (((codigo)::text COLLATE \"C\") !~ '^[Dd][Ss][Ff]_'::text)))))",
       "convalidated": true
     }
   },
@@ -1110,6 +1110,46 @@
       "indisready": true,
       "indnullsnotdistinct": false,
       "filter_definition": "((ativo = true) AND (estrategia = ANY (ARRAY[1, 2])))"
+    }
+  },
+  "cadastro.pais.ck_pais_iso2_formato": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Formato ASCII de dois caracteres armazenados; testes TS112 pendentes. Não valida catálogo oficial nem conversões anteriores ao CHECK.",
+    "sqlserver": {
+      "table": "cadastro.pais",
+      "name": "ck_pais_iso2_formato",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(datalength([iso2])=(4) AND (unicode(substring(([iso2]) collate Latin1_General_100_BIN2,(1),(1)))>=(65) AND unicode(substring(([iso2]) collate Latin1_General_100_BIN2,(1),(1)))<=(90)) AND (unicode(substring(([iso2]) collate Latin1_General_100_BIN2,(2),(1)))>=(65) AND unicode(substring(([iso2]) collate Latin1_General_100_BIN2,(2),(1)))<=(90)))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.pais",
+      "name": "ck_pais_iso2_formato",
+      "contype": "c",
+      "definition": "CHECK (((char_length((iso2)::text) = 2) AND (((iso2)::text COLLATE \"C\") ~ '^[A-Z]{2}$'::text)))",
+      "convalidated": true
+    }
+  },
+  "cadastro.cidade.ck_cidade_pais_iso2_formato": {
+    "category": "CHECK",
+    "disposition": "equivalência condicionada",
+    "basis": "Formato ASCII de dois caracteres armazenados; testes TS112 pendentes. Não valida catálogo oficial nem conversões anteriores ao CHECK.",
+    "sqlserver": {
+      "table": "cadastro.cidade",
+      "name": "ck_cidade_pais_iso2_formato",
+      "type_desc": "CHECK_CONSTRAINT",
+      "definition": "(datalength([pais_iso2])=(4) AND (unicode(substring(([pais_iso2]) collate Latin1_General_100_BIN2,(1),(1)))>=(65) AND unicode(substring(([pais_iso2]) collate Latin1_General_100_BIN2,(1),(1)))<=(90)) AND (unicode(substring(([pais_iso2]) collate Latin1_General_100_BIN2,(2),(1)))>=(65) AND unicode(substring(([pais_iso2]) collate Latin1_General_100_BIN2,(2),(1)))<=(90)))",
+      "is_disabled": false,
+      "is_not_trusted": false
+    },
+    "postgresql": {
+      "table": "cadastro.cidade",
+      "name": "ck_cidade_pais_iso2_formato",
+      "contype": "c",
+      "definition": "CHECK (((char_length((pais_iso2)::text) = 2) AND (((pais_iso2)::text COLLATE \"C\") ~ '^[A-Z]{2}$'::text)))",
+      "convalidated": true
     }
   }
 }

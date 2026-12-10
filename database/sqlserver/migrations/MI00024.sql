@@ -1,0 +1,19 @@
+-- MI00024 - Geographic ISO2 format integrity.
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+
+ALTER TABLE cadastro.pais WITH CHECK
+ADD CONSTRAINT ck_pais_iso2_formato
+CHECK (
+    DATALENGTH(iso2) = 4
+    AND UNICODE(SUBSTRING(iso2 COLLATE Latin1_General_100_BIN2, 1, 1)) BETWEEN 65 AND 90
+    AND UNICODE(SUBSTRING(iso2 COLLATE Latin1_General_100_BIN2, 2, 1)) BETWEEN 65 AND 90
+);
+
+ALTER TABLE cadastro.cidade WITH CHECK
+ADD CONSTRAINT ck_cidade_pais_iso2_formato
+CHECK (
+    DATALENGTH(pais_iso2) = 4
+    AND UNICODE(SUBSTRING(pais_iso2 COLLATE Latin1_General_100_BIN2, 1, 1)) BETWEEN 65 AND 90
+    AND UNICODE(SUBSTRING(pais_iso2 COLLATE Latin1_General_100_BIN2, 2, 1)) BETWEEN 65 AND 90
+);

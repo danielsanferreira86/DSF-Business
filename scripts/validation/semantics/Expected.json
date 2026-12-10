@@ -101,7 +101,11 @@
     "parametro_incompativel",
     "capacidade_requerida",
     "accepted",
-    "contexto_auditoria_invalido"
+    "contexto_auditoria_invalido",
+    "origens_verificadas",
+    "codigos_verificados",
+    "vinculos_verificados",
+    "geographic_codes_verified"
   ],
   "postgresql": [
     "accepted",
@@ -205,6 +209,10 @@
     "parametro_incompativel",
     "capacidade_requerida",
     "accepted",
-    "contexto_auditoria_invalido"
+    "contexto_auditoria_invalido",
+    "origens_verificadas",
+    "codigos_verificados",
+    "vinculos_verificados",
+    "geographic_codes_verified"
   ]
 }

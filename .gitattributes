@@ -40,3 +40,7 @@
 *.ico binary
 *.pdf binary
 *.zip binary
+
+# MI00023 - Preserve applied migration bytes
+/database/sqlserver/migrations/MI00023.sql -text !eol
+/database/postgresql/migrations/MI00023.sql -text !eol

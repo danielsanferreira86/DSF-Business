@@ -1,5 +1,18 @@
 # Backlog técnico da fundação de dados
 
+## Estado vigente — MI00024 (09/12/2026)
+
+Este registro prevalece sobre os estados históricos abaixo.
+
+Baseline MI00024 em TEST (SQL Server e PostgreSQL): 24 migrations e cinco seeds por provedor; 58/58 checksums e filtros Git conferidos na auditoria pré-commit. MI00001–MI00022 e seeds históricos preservados. Regressão .NET: 330/330 (API 17, Domain 131, Infrastructure 176, Migrator 6). Não implica homologação de produção.
+
+MI00023: códigos de perfil de 1 a 50 caracteres ASCII (A–Z, a–z, 0–9, sublinhado); prefixo DSF_ reservado sem distinção de caixa ASCII para personalizados, prefixo canônico nos nativos protegidos. Descrições Unicode preservadas. TS110/TS111 aprovados em TEST. Preservar unicidade existente; diferença de caixa do sufixo nativo global registrada, sem ampliar o aceite para outras collations.
+
+MI00024: país e país da cidade armazenados com dois caracteres ASCII maiúsculos; cidade brasileira exige estado. Validador de domínio com 31 casos adicionais. TS112 PostgreSQL aprovado; SQL Server aprovado conforme confirmação local após reorganização das fixtures negativas antes das positivas, sem alterar migration. Evidência JSON final do SQL Server ainda não revisada independentemente. CHECK não garante rejeição de toda entrada bruta antes de conversão/truncamento; validação de entrada no backend e integração do validador ao fluxo de gravação permanecem necessárias. Catálogo ISO oficial e IBGE ficam para os cadastros funcionais.
+
+Inventário MI00024 conforme, zero diferenças estruturais; 245 relacionamentos FK e 287 mapeamentos de colunas por provedor, cobertura completa. 638 comparações equivalentes e 37 encaminhadas à revisão manual. PT.003 permanece aberta. PT.007: TS109 e mapeamento nominal 1–8 validados; aceite formal da adoção do enum na persistência ainda não registrado. PT.004 permanece aberta: política por entidade, produtor único, ator, campos protegidos, rollback e deduplicação. MT.01 encerrada no escopo autorizado; Azure adiado até interface apresentável. PT.001, PT.002, PT.005, PT.006, PT.010, TM08 isolado e revisão comercial SNI preservados; TM04 condicionado à política de bloqueio.
+
+
 Baseline de trabalho: MI00022. A ST.01 recebeu homologação técnica condicionada. Os itens abaixo permanecem abertos na pausa da Ordem 05.03.
 
 | Pendência | Critério para encerramento |
@@ -17,7 +30,7 @@ Os [contratos da MI00022](../banco-de-dados/MI00022-Encerramento-ST01.md) descre
 
 - **Origem:** ST.02.03.03.
 - **Componente:** DSF.Core.Domain.
-- **Situação:** Pendente.
+- **Situação:** Registro anterior à rodada PT.007 abaixo.
 - **Descrição:** Os códigos numéricos de OrigemAuditoria foram conferidos quanto aos valores aceitos pelas constraints dos dois provedores. A associação nominal dos códigos ainda necessita de confirmação.
 - **Ação necessária:** Conferir as migrations, documentação arquitetural e mecanismos de contexto transacional de auditoria, incluindo a MI00020.
 - **Critério de aceite:** Correspondência nominal e numérica confirmada entre C#, SQL Server e PostgreSQL, com testes específicos.
@@ -174,3 +187,11 @@ PT.008 encerrada no escopo técnico. Os quatro projetos usam xunit.v3.mtp-off 4.
 Restore e build aprovados; 281/281 testes com cobertura e Full 29/29. O Migrator confirmou 15/15 verificações em cada provedor TEST, com rollback e histórico preservado. A MT.01.12 fica adiada até existir uma interface visual apresentável; o encerramento geral aguarda homologação humana.
 
 Pendências: TM08 com Apply bem-sucedido em instância TEST descartável, PT.010, termos comerciais do SNI e retomada da publicação após a interface visual. TM04 com senha incorreta depende de avaliação da política de bloqueio. [Termo consolidado](../homologacao/DSF-TH-MT0113.md).
+
+## Rodada consolidada de 09/12/2026
+
+- PT.007 candidata à homologação. O mapeamento nominal dos oito códigos foi confrontado com os modelos e validado nos testes de domínio e persistência. A gravação pelo enum depende do aceite.
+- PT.003 aberta. A política Unicode do prefixo de perfil requer decisão. As três estratégias documentais rejeitam o espaço final com diagnósticos diferentes quando há colisão.
+- PT.004 aberta. O inventário foi reconciliado e as proteções de contexto, evento e detalhe foram exercitadas. Falta aprovar a política por entidade e verificar os produtores e a deduplicação por operação.
+
+[Resultados, matriz nominal e limites dos ensaios](../banco-de-dados/PT007-PT003-PT004-Saneamento.md)

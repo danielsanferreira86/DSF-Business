@@ -97,6 +97,15 @@ public sealed class EnumerationTests
     public void AuditOrigin_ShouldPreserveNumericDomain()
     {
         short[] expected = [1, 2, 3, 4, 5, 6, 7, 8];
+        OrigemAuditoria[] nominal =
+        [
+            OrigemAuditoria.Usuario, OrigemAuditoria.Automatica, OrigemAuditoria.Atualizacao,
+            OrigemAuditoria.Migracao, OrigemAuditoria.Integracao, OrigemAuditoria.Sincronizacao,
+            OrigemAuditoria.BancoDireto, OrigemAuditoria.Implantacao
+        ];
+        Assert.Equal(expected, nominal.Select(value => (short)value).ToArray());
+        Assert.False(Enum.IsDefined((OrigemAuditoria)0));
+        Assert.False(Enum.IsDefined((OrigemAuditoria)9));
 
         var actual = Enum.GetValues<OrigemAuditoria>()
             .Select(value => (short)value)
