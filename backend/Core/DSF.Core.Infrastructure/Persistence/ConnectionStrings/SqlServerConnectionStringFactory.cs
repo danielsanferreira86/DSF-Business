@@ -2,11 +2,20 @@ using DSF.Core.Domain.Enumerations;
 using DSF.Core.Infrastructure.Configuration.Options;
 using Microsoft.Data.SqlClient;
 
+using Microsoft.Extensions.Options;
+
 namespace DSF.Core.Infrastructure.Persistence.ConnectionStrings;
 
 internal sealed class SqlServerConnectionStringFactory
     : IDatabaseConnectionStringFactory
 {
+    private readonly IOptions<EnvironmentOptions>? _environment;
+
+    public SqlServerConnectionStringFactory(IOptions<EnvironmentOptions>? environment = null)
+    {
+        _environment = environment;
+    }
+
     public DatabaseProvider Provider =>
         DatabaseProvider.SqlServer;
 
@@ -36,7 +45,8 @@ internal sealed class SqlServerConnectionStringFactory
             PersistSecurityInfo = false,
 
             Encrypt = SqlConnectionEncryptOption.Mandatory,
-            TrustServerCertificate = false,
+            TrustServerCertificate = LocalDatabaseTlsPolicy.AllowsUnverifiedCertificate(
+                _environment?.Value, options),
 
             Pooling = true,
 

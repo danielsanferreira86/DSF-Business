@@ -2,11 +2,20 @@ using DSF.Core.Domain.Enumerations;
 using DSF.Core.Infrastructure.Configuration.Options;
 using Npgsql;
 
+using Microsoft.Extensions.Options;
+
 namespace DSF.Core.Infrastructure.Persistence.ConnectionStrings;
 
 internal sealed class PostgreSqlConnectionStringFactory
     : IDatabaseConnectionStringFactory
 {
+    private readonly IOptions<EnvironmentOptions>? _environment;
+
+    public PostgreSqlConnectionStringFactory(IOptions<EnvironmentOptions>? environment = null)
+    {
+        _environment = environment;
+    }
+
     public DatabaseProvider Provider =>
         DatabaseProvider.PostgreSql;
 
@@ -42,7 +51,8 @@ internal sealed class PostgreSqlConnectionStringFactory
 
             PersistSecurityInfo = false,
 
-            SslMode = SslMode.VerifyFull,
+            SslMode = LocalDatabaseTlsPolicy.AllowsUnverifiedCertificate(
+                _environment?.Value, options) ? SslMode.Require : SslMode.VerifyFull,
 
             Pooling = true,
 
