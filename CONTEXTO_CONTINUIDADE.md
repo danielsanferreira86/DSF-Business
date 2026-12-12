@@ -208,6 +208,35 @@ integridade do conteúdo dos arquivos previamente modificados.
 - Nenhuma necessidade de build ou testes para esta manutenção.
 - Manutenção concluída.
 
+### 17.03 — Regularização e sincronização do repositório
+
+**Data:** 12/12/2026  
+**Branch:** develop  
+**Checkpoint:** ce8fd09  
+**Situação:** Concluída.
+
+Foram organizadas, revisadas e versionadas as implementações anteriormente pendentes, distribuídas em seis commits independentes.
+
+- G00 — Limpeza dos arquivos .gitkeep redundantes.
+- G01 — Atualização do SDK .NET para 10.0.405.
+- G02 — Política de segurança TLS para ambientes locais.
+- G03 — SecurityManager, Argon2id e auditoria transacional.
+- G04 — Frontend demonstrativo.
+- G05 — Documento de continuidade.
+
+A inconsistência apresentada pelo Git no documento DSF-0009 foi regularizada mediante comprovação da equivalência dos hashes HEAD, INDEX e LOCAL, sem descarte de conteúdo.
+
+A sincronização da branch develop com o GitHub foi realizada.
+
+**Decisões complementares:**
+
+- O CONTEXTO_CONTINUIDADE.md permanecerá versionado no Git até a disponibilização da primeira versão utilizável do sistema.
+- A regularização do repositório não substitui a homologação funcional das implementações.
+- Não foram executados novos builds, testes ou operações nos bancos de dados durante esta regularização.
+- Durante a resolução de problemas técnicos, priorizar a compreensão das causas e o aprendizado, evitando fornecer apenas soluções prontas.
+
+**Próxima atividade:** retomada da homologação funcional da auditoria de criação do Implantador — HI09.
+
 ## 18. Histórico deste documento
 
 | Versão | Data | Alteração | Aceite |
