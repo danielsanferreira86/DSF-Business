@@ -1,13 +1,14 @@
 namespace DSF.Core.Infrastructure.Persistence.Validation;
 
-internal sealed class DatabaseEnvironmentException : Exception
+public sealed class DatabaseEnvironmentException : Exception
 {
     public string Code { get; }
 
     public DatabaseEnvironmentException(
         string code,
-        string message)
-        : base(message)
+        string message,
+        Exception? innerException = null)
+        : base(message, innerException)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(code);
 

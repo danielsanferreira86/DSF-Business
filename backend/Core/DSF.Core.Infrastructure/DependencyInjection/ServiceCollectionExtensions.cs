@@ -9,6 +9,9 @@ using DSF.Core.Infrastructure.Persistence.Providers;
 using DSF.Core.Infrastructure.Persistence.Providers.SqlServer;
 using DSF.Core.Infrastructure.Persistence.Providers.PostgreSql;
 using DSF.Core.Infrastructure.Persistence.Validation;
+using DSF.Core.Application.Security.Abstractions;
+using DSF.Core.Infrastructure.Security.Passwords;
+using DSF.Core.Infrastructure.Security.Repositories;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -76,6 +79,18 @@ public static class ServiceCollectionExtensions
         // Validação inicial da persistência.
 
         services.TryAddSingleton<DatabaseStartupValidator>();
+
+        // Servicos criptograficos.
+
+        services.TryAddSingleton<
+            IPasswordHasher,
+            Argon2idPasswordHasher>();
+
+        // Repositorios de seguranca.
+
+        services.TryAddSingleton<
+            IImplantadorRepository,
+            ImplantadorRepository>();
 
         return services;
     }

@@ -55,13 +55,14 @@ internal sealed class DatabaseEnvironmentValidator
         {
             throw;
         }
-        catch (DbException)
+        catch (DbException exception)
         {
             cancellationToken.ThrowIfCancellationRequested();
 
             throw new DatabaseEnvironmentException(
                 "DBENV012",
-                "Não foi possível consultar a identidade persistente do ambiente.");
+                "Não foi possível consultar a identidade persistente do ambiente.",
+                exception);
         }
 
         cancellationToken.ThrowIfCancellationRequested();

@@ -595,6 +595,25 @@
           "sha256": "465986f2aa9eb6adaabf0d515c9ae918ae9cf6f390aa092986abc6fe56beb53e"
         }
       }
+    },
+    {
+      "code": "SE00006",
+      "category": "SE",
+      "description": "Evento nativo de criacao de usuario",
+      "dependencies": [
+        "MI00025",
+        "SE00005"
+      ],
+      "providers": {
+        "sqlserver": {
+          "path": "sqlserver/seeds/SE00006.sql",
+          "sha256": "f9dc3092676e11b1ea5e6550c9960917dcbe757beba5378a3eb6ce3089e513ba"
+        },
+        "postgresql": {
+          "path": "postgresql/seeds/SE00006.sql",
+          "sha256": "f00c9b097e06f26b3879ecf3cbfc1fe46874caa07e58c66ea1e3f300b6be8181"
+        }
+      }
     }
   ]
 }
